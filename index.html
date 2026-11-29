@@ -72,6 +72,7 @@ ul.clean{margin:0; padding-left:1.1em} ul.clean li{margin:3px 0}
 .chipbtn{border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px; padding:4px 10px; font-size:.8rem; font-weight:600; cursor:pointer}
 .chipbtn.main{background:var(--ink); color:var(--paper); border-color:var(--ink)}
 .drawer{border-top:1px dashed var(--line); padding-top:10px; padding-bottom:4px}
+@media (max-width:700px){ .sel{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none} .sel::-webkit-scrollbar{display:none} .sel .chipbtn{flex:none} .top .wrap{gap:4px; padding-block:6px} .drawer{max-height:60vh; overflow-y:auto} }
 .fields{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px}
 .field{display:grid; gap:3px; min-width:0}
 .field label{font-size:.74rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
@@ -168,7 +169,7 @@ table.t tr.click:hover td{background:var(--surface-2)}
 
 /* Builder */
 .builder{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:14px; align-items:start}
-@media (max-width:900px){ .builder{grid-template-columns:1fr} }
+@media (max-width:900px){ .builder{grid-template-columns:1fr} .builder > .grid[style]{position:static!important} }
 .stop{display:grid; gap:8px}
 .stop-head{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center}
 .stepper{display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:8px; overflow:hidden}
@@ -224,6 +225,11 @@ table.t tr.click:hover td{background:var(--surface-2)}
 footer{padding-block:30px 50px; border-top:1px solid var(--line); color:var(--muted); font-size:.84rem}
 footer ul{padding-left:1.1em; columns:2; column-gap:30px}
 @media (max-width:700px){ footer ul{columns:1} }
+.cf{font:600 .62rem/1.2 var(--f-mono); letter-spacing:.02em; padding:1px 5px; border-radius:4px; vertical-align:middle; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.cf-C{color:var(--good); border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.cf-L{color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.cf-G{color:var(--bad); border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.mkrow td{vertical-align:top}
 </style>
 </head>
 <body>
@@ -237,7 +243,7 @@ footer ul{padding-left:1.1em; columns:2; column-gap:30px}
       <div class="fields">
         <div class="field"><label for="s-month">Month</label><select id="s-month"></select></div>
         <div class="field"><label for="s-day">Start day</label><select id="s-day"></select></div>
-        <div class="field"><label for="s-len">Trip length (ready trips)</label><select id="s-len"><option value="10">10 nights</option><option value="14">14 nights</option><option value="18">18 nights</option></select></div>
+        <div class="field"><label for="s-len">Trip length (ready trips)</label><select id="s-len"><option value="10">10 nights</option><option value="14">14 nights</option><option value="18">18 nights</option><option value="22">22 nights</option></select></div>
         <div class="field"><label for="s-style">Spending style</label><select id="s-style"><option value="saver">Saver</option><option value="balanced">Balanced</option><option value="comfort">Comfort</option></select></div>
         <div class="field"><label for="s-pace">Mornings</label><select id="s-pace"><option value="mix">Mix: early only when it pays off</option><option value="late">Mostly late (10–11 am)</option><option value="early">Early birds every day</option></select></div>
         <div class="field"><label for="s-trav">Travellers</label><input id="s-trav" type="number" min="1" max="6" value="2"></div>
@@ -307,15 +313,16 @@ var CO = {
  IT:{n:"Italy", idx:1.0, ref:12.7, app:"VFS Global, Bangalore (Italian consulate Bangalore)", sch:true},
  CH:{n:"Switzerland", idx:1.5, ref:13.6, app:"VFS Global, Bangalore", sch:true, roam:true},
  DE:{n:"Germany", idx:0.95, ref:10.5, app:"VFS Global, Bangalore (German consulate Bangalore)", sch:true},
- AT:{n:"Austria", idx:0.95, ref:null, refT:"above the India average", app:"VFS Global, Bangalore", sch:true},
- NL:{n:"Netherlands", idx:1.1, ref:null, refT:"above the India average", app:"VFS Global, Bangalore", sch:true},
+ AT:{n:"Austria", idx:0.95, ref:21.6, app:"VFS Global, Bangalore", sch:true},
+ NL:{n:"Netherlands", idx:1.1, ref:20.6, app:"VFS Global, Bangalore", sch:true},
  BE:{n:"Belgium", idx:1.0, ref:null, refT:"no reliable figure", app:"VFS Global, Bangalore", sch:true},
  CZ:{n:"Czechia", idx:0.7, ref:null, refT:"no reliable figure", app:"VFS Global, Bangalore", sch:true},
  HU:{n:"Hungary", idx:0.65, ref:null, refT:"no reliable figure", app:"VFS Global, Bangalore", sch:true},
+ PL:{n:"Poland", idx:0.6, ref:null, refT:"no 2025 figure found", app:"VFS Global, Bangalore", sch:true},
  ES:{n:"Spain", idx:0.9, ref:null, refT:"no reliable figure", app:"BLS International, Bangalore", sch:true},
  PT:{n:"Portugal", idx:0.8, ref:null, refT:"no reliable figure", app:"VFS Global, Bangalore", sch:true},
  GR:{n:"Greece", idx:0.85, ref:33, app:"VFS Global, Bangalore", sch:true},
- HR:{n:"Croatia", idx:0.85, ref:null, refT:"no reliable figure", app:"VFS Global, Bangalore", sch:true},
+ HR:{n:"Croatia", idx:0.85, ref:27.1, app:"VFS Global, Bangalore", sch:true},
  NO:{n:"Norway", idx:1.5, ref:null, refT:"no reliable figure", app:"VFS Global, Bangalore", sch:true},
  GB:{n:"United Kingdom", idx:1.25, ref:null, refT:"separate UK visa", app:"UK visa via VFS, Bangalore", sch:false, roam:true}
 };
@@ -550,9 +557,59 @@ city("budapest","Budapest","HU",47.50,19.04,1,[3,6,11,17,22,25,28,27,22,16,9,4],
  season:[{m:[11,12,1,2,3],t:"Winter baths: steaming outdoor pools at Széchenyi (open all year) and the Rudas rooftop pool, best on a cold evening. Gellért is closed for renovation until about 2028."},{m:[11,12],t:"Christmas markets on Vörösmarty Square and at the Basilica"},{m:[9],t:"Budapest Wine Festival at Buda Castle"},{m:[5,6,7,8],t:"Night bath parties, Margaret Island, Danube cruises"}],
  days:[
   {s:"L",t:"Buda Castle and Széchenyi baths",am:"Buda Castle, then Fisherman’s Bastion (quiet before 10, or at night).",pm:"Széchenyi Baths: outdoor pools at about 36°C that steam in winter. Allow 2–3 hours.",ev:"Dinner at a csárda (traditional inn), then the view from Gellért Hill.",g:"exclusive city",b:"Széchenyi about €30–45 (more at weekends). Bring flip-flops and a towel, or rent them."},
-  {s:"L",t:"Parliament and Pest",am:"Parliament guided tour (book ahead).",pm:"The Great Market Hall for lángos, then Andrássy Avenue and the Opera House tour.",ev:"A Danube cruise after dark, then the Rudas rooftop pool on late-opening nights (check).",g:"city"},
+  {s:"L",t:"Parliament and Pest",closed:[0],am:"Parliament guided tour (book ahead).",pm:"The Great Market Hall for lángos, then Andrássy Avenue and the Opera House tour.",ev:"A Danube cruise after dark, then the Rudas rooftop pool on late-opening nights (check).",g:"city"},
   {s:"E",t:"Danube Bend",am:"Out by 8:30. HÉV train to the artists' village of Szentendre.",pm:"Visegrád citadel views over the bend of the Danube.",ev:"Back by boat (summer) or train.",g:"trip nature"},
   {s:"L",t:"Local Budapest",am:"Margaret Island (running track and musical fountain).",pm:"The cave church, then Memento Park (communist statues).",ev:"A concert at the Liszt Academy.",g:"offbeat"}
+ ]});
+
+city("krakow","Kraków","PL",50.06,19.94,1,[1,3,8,14,19,22,24,24,19,13,7,2],[-5,-4,-1,3,8,11,13,13,9,4,0,-3],"111233223223",95,"central",["city","winter","value"],2,2,{
+ fly:"One stop to Kraków (KRK) via a Gulf hub, Istanbul or a European hub. More often you arrive by train from Budapest, Vienna or Prague.",
+ arr:"The Main Square and the Cloth Hall at dusk, the trumpet call (hejnał) from St Mary’s tower on the hour, then dinner at a milk bar.",
+ stay:"The Old Town or Kazimierz. Both are walkable; Kazimierz is better value and livelier at night. Accor (ibis, Novotel) and Marriott (Sheraton, Courtyard) both have central hotels.",
+ local:"Walk the centre. Trams and buses: buy tickets in an app or at the machines and validate on board. The airport train to Kraków Główny takes about 20 minutes.",
+ food:"Pierogi, obwarzanek bread rings, zapiekanka (an open toasted baguette), and milk bars (bar mleczny): cheap canteens serving home-style Polish food.",
+ hidden:["Zakrzówek, a turquoise quarry lake","Nowa Huta, the planned communist-era district","Krakus Mound at sunset","Podgórze and Ghetto Heroes Square"],
+ exclusive:"St Kinga’s Chapel, 100 m underground in the Wieliczka salt mine: chandeliers, altar and floor all carved from salt.",
+ trips:"Wieliczka salt mine 30 min · Auschwitz-Birkenau 1½ h · Zakopane and the Tatra mountains 2–2½ h · Ojców national park 45 min",
+ season:[{m:[11],t:"The Main Square market opens in the last week (about 26 Nov 2027, projected)"},{m:[12],t:"Christmas market on the Main Square, and the szopki nativity-scene contest on the first Thursday of December (2 Dec 2027, 10:00)"},{m:[1,2],t:"Snow in the Tatras: Zakopane day trips"},{m:[6,7],t:"Jewish Culture Festival in Kazimierz (late June to early July)"},{m:[5,6,7,8,9],t:"Vistula riverbanks and beer gardens"}],
+ days:[
+  {s:"L",t:"Wawel and the Old Town",am:"Wawel Castle and cathedral (timed tickets).",pm:"The Royal Road to the Main Square, St Mary’s Basilica and its carved altarpiece, the Cloth Hall.",ev:"The Main Square after dark, with the trumpet call on the hour.",g:"city"},
+  {s:"E",t:"Auschwitz-Birkenau",am:"Out by 7:30. Bus or train to Oświęcim (about 1½ h).",pm:"A guided visit of Auschwitz I and Birkenau, about 3½ hours.",ev:"A quiet evening in Kazimierz. It’s a heavy day, so keep the evening light.",g:"trip",b:"Book a guided entry slot on visit.auschwitz.org as soon as you have dates; they go weeks ahead."},
+  {s:"L",t:"Wieliczka salt mine and Kazimierz",am:"Train or bus to Wieliczka (30 min). The tourist route goes about 135 m down, past chapels and lakes carved in salt (2–3 h).",pm:"Back to Kazimierz: the old synagogues and Plac Nowy for a zapiekanka.",ev:"A klezmer or chamber concert.",g:"exclusive trip",b:"Wieliczka English tours run at fixed times; book online."},
+  {s:"E",t:"Zakopane and the Tatras",am:"Out by 7:30. Train or bus to Zakopane (2–2½ h).",pm:"The funicular up Gubałówka for the Tatra panorama, then Krupówki street and the wooden villas.",ev:"Back by 20:00.",g:"nature trip offbeat"}
+ ]});
+
+city("strasbourg","Strasbourg","FR",48.58,7.75,1,[5,7,12,16,20,24,26,26,21,15,9,5],[-1,-1,2,5,9,13,15,14,11,7,3,0],"112233223223",160,"central",["city","winter"],2,1,{
+ fly:"No long-haul flights. Fly to Paris (Air France nonstop) and take the TGV from CDG airport or Paris Est (about 2 h), or fly one stop to Frankfurt (about 2 h by train) or Basel EuroAirport (about 1 h 30).",
+ arr:"Petite France at dusk: timbered houses over the canals, then the cathedral lit up and, in Advent, the market on Place Broglie.",
+ stay:"The Grande Île (old town) or near the station, which is a 10-minute walk from the cathedral. Accor is strong here (ibis, Mercure, Novotel). Marriott options are limited. In Advent, book early: this is the most expensive stop of the season.",
+ local:"Walk the old town. CTS trams and buses: tickets from machines or the app. The station is a hub for Colmar (30 min) and the wine villages.",
+ food:"Flammekueche (tarte flambée), choucroute, baeckeoffe, bredele Christmas biscuits, Alsace riesling and crémant.",
+ hidden:["Ponts Couverts and the Vauban Dam roof terrace","La Krutenau quarter","The European Parliament and Orangerie park","Kaysersberg and Riquewihr wine villages"],
+ exclusive:"The cathedral’s astronomical clock at 12:30, when the apostles parade past Christ, then the 332 steps to the platform for a view across the Rhine to the Black Forest.",
+ trips:"Colmar 30 min · Riquewihr and Kaysersberg 1 h · Haut-Kœnigsbourg castle 1 h · Freiburg 1 h 30",
+ season:[{m:[11],t:"Christkindelsmärik, one of Europe’s oldest markets, opens in the last week (about 26 Nov 2027, projected)"},{m:[12],t:"“Capital of Christmas”: markets across the old town until 24 Dec. Hotels at their highest.",x:{12:1.25}},{m:[9,10],t:"Wine harvest along the Alsace Wine Route"},{m:[5,6],t:"Storks nesting, long evenings on the canals"}],
+ days:[
+  {s:"L",t:"Grande Île and the cathedral",am:"Cathedral, then the astronomical clock show at 12:30 (buy the clock ticket in the morning).",pm:"Petite France, the Ponts Couverts and the Vauban Dam terrace.",ev:"A boat on the Ill, or the Christmas markets on Place Broglie and the cathedral square in Advent.",g:"city",b:"Astronomical clock show about €4; cathedral platform about €8."},
+  {s:"L",t:"Colmar",am:"Train to Colmar (30 min).",pm:"Little Venice, the Koïfhus and the timbered old town; the Unterlinden museum’s Isenheim Altarpiece.",ev:"Colmar’s markets lit up in Advent (from about 22 Nov), then the train back.",g:"trip"},
+  {s:"E",t:"Wine villages and Haut-Kœnigsbourg",am:"Out by 8:30. A small-group tour or train and bus to Riquewihr and Kaysersberg.",pm:"Haut-Kœnigsbourg castle above the Rhine plain, or Eguisheim’s circular streets.",ev:"Back to Strasbourg. Village markets are often weekend-only in Advent.",g:"trip nature offbeat"}
+ ]});
+
+city("freiburg","Freiburg","DE",47.99,7.85,1,[5,7,13,17,21,25,27,27,22,16,9,5],[-1,-1,2,5,9,13,14,14,11,7,3,0],"112333323223",128,"central",["city","nature","winter"],2,0,{
+ fly:"No long-haul flights. Fly one stop to Basel EuroAirport (about 1 h by bus and train), Zurich (about 2 h by train) or Frankfurt (about 2 h by ICE).",
+ arr:"The Münster square, the Bächle (little water channels running down the streets), then dinner in the old town.",
+ stay:"The Altstadt, or near the Hauptbahnhof for Black Forest trains. Accor has central hotels; Marriott has almost none here. Hotel guests get the KONUS card: free regional buses and trains across most of the Black Forest.",
+ local:"Trams (VAG). With the KONUS guest card, regional trains to Titisee, Hinterzarten and much of the Black Forest are free.",
+ food:"Flammkuchen, Baden wine, Black Forest cake, Schäufele, and the Münstermarkt’s morning stalls.",
+ hidden:["Schlossberg tower view","The Augustinerplatz steps on a mild evening","Staufen, the town of the Faust legend","St Peter monastery library"],
+ exclusive:"The Ravenna Gorge Christmas market (Advent, Thursday to Sunday): stalls in a forest gorge under a lit railway viaduct.",
+ trips:"Titisee and Hinterzarten 40 min · Ravenna Gorge 45 min · Triberg waterfalls 1 h 30 · Gengenbach 1 h 15 · Colmar 1 h 15 · Basel 45 min",
+ season:[{m:[11,12],t:"Rathausplatz market from about 18 Nov 2027; the Ravenna Gorge market Thursday to Sunday, about 25 Nov – 19 Dec (projected)"},{m:[12],t:"Gengenbach’s town hall becomes a giant Advent calendar"},{m:[9,10],t:"New wine (Neuer Wein) and onion tart in the Kaiserstuhl"},{m:[1,2],t:"Snow on the Feldberg: winter walks and cross-country skiing"},{m:[5,6,7,8],t:"Black Forest hiking and lake swims at Titisee and Schluchsee"}],
+ days:[
+  {s:"L",t:"Freiburg old town",am:"The Münstermarkt (Mon–Sat mornings) and the Münster.",pm:"The Bächle, the Augustiner Museum, then the Schlossberg path or funicular for the view.",ev:"The Christmas market on Rathausplatz in Advent, or a Baden wine tavern.",g:"city"},
+  {s:"L",t:"Titisee and the Ravenna Gorge market",closed:[1,2,3],mo:[11,12],am:"Late morning train up the Höllental line to Titisee (40 min): the lake and cuckoo-clock shops.",pm:"On to Hinterzarten, then the shuttle bus down into the Ravenna Gorge.",ev:"The market under the lit railway viaduct, then the train back by about 21:00.",g:"seasonal exclusive nature",b:"Thursday to Sunday only, about 25 Nov – 19 Dec 2027 (projected). Check whether shuttle or entry tickets must be booked ahead.",alt:{s:"L",t:"Titisee and the Feldberg",am:"Höllental train to Titisee (40 min) and a walk around the lake.",pm:"Bus up to the Feldberg, the Black Forest’s highest peak, for the view to the Alps on a clear day.",ev:"Back to Freiburg for dinner.",g:"nature"}},
+  {s:"E",t:"Triberg falls and Gengenbach",am:"Out by 8:30. Train via Offenburg to Triberg (about 1 h 30): Germany’s highest waterfalls and cuckoo-clock country.",pm:"Back down to Gengenbach, a timbered town. In Advent its town hall is a giant Advent calendar, with one window opened each evening.",ev:"The window opening in the early evening, then the train back to Freiburg.",g:"trip nature offbeat",b:"Triberg falls about €8."},
+  {s:"L",t:"Staufen and the wine villages",am:"Train to Staufen (40 min), the town of the Faust legend.",pm:"Walk up to the castle ruin through the vineyards.",ev:"Back for a tasting of Baden Spätburgunder.",g:"offbeat"}
  ]});
 
 city("zurich","Zurich","CH",47.37,8.54,1,[3,5,10,14,19,22,24,24,19,14,8,4],[-2,-2,1,4,8,12,14,13,10,6,2,-1],"111223333212",230,"alpine",["city"],2,2,{
@@ -903,6 +960,9 @@ city("tromso","Tromsø (Arctic)","NO",69.65,18.96,1,[-2,-2,0,3,7,12,15,14,10,4,1
 
 /* ================= VEG (NO EGG) + MUST-DO ================= */
 var VEG = {
+ strasbourg:{t:["Vegetarian flammekueche (tarte flambée): a thin crust with crème fraîche, onion and cheese or mushrooms. Ask for it without lardons.","Munster cheese with jacket potatoes","Roasted chestnuts and vin chaud at the markets","Bretzels (pretzels) from a bakery","A riesling or crémant tasting"],s:["Christmas market stalls on Place Broglie","Winstubs in Petite France (ask for the vegetarian flammekueche)"],x:["Choucroute and baeckeoffe (pork)","Kougelhopf, bredele biscuits and spaetzle (egg)","Quiche lorraine (egg and bacon)"]},
+ freiburg:{t:["Flammkuchen with cheese, onion or mushrooms, without bacon","Bratkartoffeln (fried potatoes) with a salad","Pretzels and sugared almonds (gebrannte Mandeln) at the market","Bread, cheese and fruit from the Münstermarkt","Baden wine, and fresh grape must (Neuer Wein) in autumn"],s:["Münstermarkt (Mon–Sat mornings)","Vegan and vegetarian cafés near the university (search HappyCow)"],x:["Black Forest cake and Spätzle (egg)","Lange Rote sausage and Schäufele (pork)","Maultaschen (meat in egg pasta)"]},
+ krakow:{t:["Obwarzanek, Kraków’s ring-shaped bread from the street carts (egg-free)","Zapiekanka with mushrooms and cheese at Plac Nowy (ask for no mayonnaise)","Grilled oscypek (smoked highland cheese) with cranberry at the markets","Vegan pierogi at vegan places, since ordinary pierogi dough often contains egg","Christmas-Eve style barszcz (beetroot soup), made without meat; ask for it"],s:["Plac Nowy food hatches in Kazimierz","Vegan restaurants (search HappyCow)","Indian restaurants around the Old Town"],x:["Placki (potato pancakes, egg)","Most pierogi and naleśniki pancakes (egg in the dough)","Żurek soup (sausage and egg)"]},
  paris:{t:["Buckwheat galette without egg ('sans œuf'). The batter is just buckwheat, water and salt. Sweet crêpes contain egg.","Falafel in Le Marais (Rue des Rosiers). Skip the mayo-based sauces.","Ratatouille or soupe au pistou at a bistro (ask whether the stock is vegetable)","Berthillon fruit sorbets on Île Saint-Louis (the sorbets are egg-free; the ice creams contain yolk)","Baguette tradition with cheese from a fromagerie"],s:["Passage Brady, Paris’s 'Little India', for thalis and dosas","Le Potager du Marais (vegan)","Marché des Enfants Rouges food stalls"],x:["Sweet crêpes, quiche, macarons, mayonnaise, and croissants (often glazed with egg)"]},
  nice:{t:["Socca, a chickpea pancake that’s egg-free","Panisse (chickpea fries)","Pan bagnat without egg or tuna ('sans œuf ni thon')","Ratatouille niçoise","Lemon or fruit sorbet"],s:["Cours Saleya market stalls","Socca counters in the old town"],x:["Salade niçoise (egg and tuna)","Pissaladière (anchovies)"]},
  amsterdam:{t:["Dutch fries with curry ketchup or peanut satay sauce (Dutch fries mayo contains egg)","Vegetarian Indonesian rijsttafel, asking for no egg (gado-gado usually comes with boiled egg)","Aged Gouda tasting at a cheese shop","Surinamese vegetable roti, asking for it without the boiled egg"],s:["Albert Cuyp market","Foodhallen at De Hallen","Surinamese roti shops in De Pijp"],x:["Poffertjes and pancakes (egg)","Bitterballen (meat)"]},
@@ -940,6 +1000,9 @@ var VEG = {
  tromso:{t:["Brunost on flatbread","Lefse flatbread (often egg-free; ask)"],s:["Tell your tour operator when you book; they’ll arrange a veg meal at the camp"],x:["Waffles (egg)"]}
 };
 var MUST = {
+ strasbourg:["The astronomical clock in the cathedral","Petite France at dusk","Colmar’s Little Venice"],
+ freiburg:["The Bächle and the Münster square","The Schlossberg view over the rooftops","A Black Forest waterfall or gorge"],
+ krakow:["The Main Square and the hejnał trumpet call","Wawel Hill above the Vistula","St Kinga’s Chapel in the Wieliczka salt mine"],
  paris:["The Eiffel Tower sparkling on the hour, seen from Trocadéro","A sunset walk along the Seine from the Louvre to Notre-Dame","Montmartre’s back streets","Versailles' Hall of Mirrors"],
  nice:["Promenade des Anglais at sunset","Èze village above the sea","Monaco’s harbour"],
  amsterdam:["An open-boat canal cruise","The Night Watch at the Rijksmuseum","Cycling the canal ring"],
@@ -1001,6 +1064,7 @@ var PHRASES = [
  ["Dutch","Ik ben vegetariër: geen vlees, geen vis en geen ei, alstublieft."],
  ["Czech","Jsem vegetarián(ka): bez masa, bez ryb a bez vajec, prosím."],
  ["Hungarian","Vegetáriánus vagyok: hús, hal és tojás nélkül, kérem."],
+ ["Polish","Jestem wegetarianinem / wegetarianką: bez mięsa, bez ryb i bez jajek, proszę."],
  ["Greek","Είμαι χορτοφάγος: χωρίς κρέας, ψάρι ή αυγά, παρακαλώ. (Eímai chortofágos: chorís kréas, psári í avgá, parakaló.)"],
  ["Croatian","Ja sam vegetarijanac/vegetarijanka: bez mesa, ribe i jaja, molim."],
  ["Norwegian","Jeg er vegetarianer: ikke kjøtt, fisk eller egg, takk."]
@@ -1071,6 +1135,20 @@ leg("bergen","tromso",{mode:"Flight",op:"Norwegian, SAS or Widerøe (direct or v
 leg("athens","santorini",{mode:"Ferry or flight",op:"SeaJets or Blue Star ferry from Piraeus (5–8 h), or a 45 min flight",h:6,eur:[60,150],book:"ferryhopper.com or the airline sites",opens:"Months ahead",lug:"ferry"});
 leg("dubrovnik","split",{mode:"Bus or catamaran",op:"FlixBus or Croatian buses (4 h), or a Jadrolinija/Krilo catamaran (about 4½ h, summer)",h:4.3,eur:[20,45],book:"flixbus.com or the ferry sites",opens:"Weeks ahead",lug:"bus"});
 
+leg("budapest","krakow",{mode:"Night train",op:"EuroNight sleeper, Budapest-Keleti 19:30 → Kraków Główny 07:17 (2026 times; it runs the other way overnight too)",h:12,dh:1,eur:[26,59],book:"The Hungarian (MÁV), Czech (ČD) or Polish rail sites, once the 2027 timetable is published",opens:"About 2–3 months ahead",lug:"de",night:"The sleeper leaves around 19:30 the night before, after a full last day in the previous city, and arrives around 07:17. Leave your bags at the hotel, have breakfast, and keep the morning gentle.",tip:"2026 fares: a seat €25.50, or €58.50 each for a bed in a two-bed sleeper (Certain). The 2027 timetable isn’t out, and the through coaches weren’t confirmed for the timetable starting 13 Dec 2026, so keep a fallback: a daytime train with changes (7–10 h), a direct bus (7–8 h) or a short flight. The sleeper night isn’t counted as a hotel night."});
+leg("krakow","prague",{mode:"Train",op:"Direct train, Kraków Główny to Praha hlavní nádraží via Ostrava",h:6,eur:[20,40],book:"cd.cz, regiojet.com or intercity.pl",opens:"Months ahead",lug:"de",tip:"Leave around 08:00–09:00 to arrive for the evening market. Fares are a guess."});
+leg("krakow","vienna",{mode:"Train",op:"Train via Ostrava or Katowice (some direct)",h:6.5,eur:[25,50],book:"oebb.at, cd.cz or intercity.pl",opens:"Months ahead",lug:"de",tip:"Times and fares are a guess; check the ÖBB journey planner."});
+leg("prague","salzburg",{mode:"Shuttle",op:"Door-to-door minibus shuttle via Český Krumlov, with a 2–3 h stop to see the castle and river loop",h:5.5,eur:[40,60],book:"The shuttle operators’ sites, a few weeks ahead",opens:"Weeks ahead",lug:"bus",tip:"The train goes via Linz and takes about 6–7 h with changes. Fares are a guess."});
+leg("strasbourg","freiburg",{mode:"Train",op:"TER or ICE via Offenburg",h:1.5,eur:[15,35],book:"sncf-connect.com or bahn.de",opens:"No booking needed for regional trains",lug:"de"});
+leg("strasbourg","paris",{mode:"Train",op:"TGV INOUI, Strasbourg to Paris Est",h:1.9,eur:[30,100],book:"SNCF Connect",opens:"About 6 months ahead",lug:"tgv"});
+leg("strasbourg","munich",{mode:"Train",op:"Direct TGV (about 3 h 40, few a day), or ICE via Karlsruhe and Stuttgart",h:4,eur:[35,90],book:"bahn.de or SNCF Connect",opens:"About 6 months ahead",lug:"tgv"});
+leg("freiburg","munich",{mode:"Train",op:"ICE via Karlsruhe or Mannheim (one change), or via Basel and Zurich",h:4.5,eur:[30,80],book:"bahn.de",opens:"About 6 months ahead",lug:"de",tip:"Sparpreis fares on bahn.de are the cheapest when booked early."});
+leg("freiburg","salzburg",{mode:"Train",op:"ICE to Munich, then Railjet to Salzburg",h:6,eur:[40,95],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("freiburg","zurich",{mode:"Train",op:"ICE or regional to Basel, then SBB IC to Zurich",h:1.8,eur:[25,45],book:"bahn.de or sbb.ch",opens:"Months ahead",lug:"ch"});
+leg("freiburg","lucerne",{mode:"Train",op:"Via Basel, then SBB IR to Lucerne",h:2.2,eur:[30,50],book:"bahn.de or sbb.ch",opens:"Months ahead",lug:"ch"});
+function legH(L){ return L.dh!=null?L.dh:L.h; }
+function nightOut(stops,i){ return i<stops.length-1 && !!getLeg(stops[i][0],stops[i+1][0]).night; }
+
 function hav(a,b){ var R=6371, r=Math.PI/180, dLat=(b.lat-a.lat)*r, dLon=(b.lon-a.lon)*r; var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)*Math.sin(dLon/2); return 2*R*Math.asin(Math.sqrt(x)); }
 function getLeg(aId,bId){
   var k=aId+"|"+bId; if(LEGS[k]) return LEGS[k];
@@ -1113,8 +1191,23 @@ var ROUTES = [
   why:"Canals, medieval Bruges, Paris, then the Alps, almost entirely by fast train.", trade:"Cooler and greyer outside summer; northern Europe closes earlier in the evening."},
  {id:"markets", name:"Christmas Markets & Snow", tag:"Winter special", sum:"Munich, Nuremberg, Salzburg and Vienna (plus Prague or Budapest on longer trips) in Advent. The markets come alive after dark, which suits late starters.",
   v:{10:[["munich",3],["nuremberg",2],["salzburg",2],["vienna",3]],14:[["munich",4],["nuremberg",2],["salzburg",2],["vienna",3],["prague",3]],18:[["munich",4],["nuremberg",2],["salzburg",2],["vienna",3],["budapest",3],["prague",4]]},
+  when:{mi:3, day:26, why:"From 26 Nov every market on this route is open."},
   why:"Markets, mulled wine, concerts, snowy Alpine scenery, and Budapest’s steaming baths.", trade:"About 0°C and only 6–7 hours of daylight. Best from late November to 22 December."}
 ];
+ ROUTES.push({id:"advent", name:"Advent Capitals, Kraków & Alps", tag:"Late Nov – mid Dec", sum:"Vienna, Budapest, Kraków and Prague, then Salzburg and Munich for snow. Go east first: Vienna and Budapest open their markets first, and the Zugspitze reopens last. Budapest to Kraków by sleeper.",
+  v:{10:[["vienna",3],["budapest",2],["krakow",2],["prague",3]],14:[["vienna",3],["budapest",2],["krakow",3],["prague",3],["munich",3]],18:[["vienna",3],["budapest",3],["krakow",3],["prague",4],["salzburg",2],["munich",3]]},
+  when:{mi:3, day:24, why:"Starting Wed 24 Nov, every market is open by the time you reach it."},
+  why:"The most varied first trip in Advent: palaces, thermal baths, Wawel and Wieliczka, Prague’s old town, Alpine snow, and a market every evening after a full day of sights.", trade:"Austria can end up as your main visa country (21.6% refused in 2025). The trip page suggests a night shift that fixes it. The Budapest–Kraków sleeper isn’t confirmed for 2027 yet."});
+ ROUTES.push({id:"westadvent", name:"Alsace, Black Forest & Danube", tag:"Fairytale west · Advent", sum:"The Black Forest from Freiburg, Strasbourg and Colmar, then Munich, Salzburg, Vienna and Prague. Fly into Basel or Zurich (or Frankfurt) and home from Prague. Germany is the main visa country by design.",
+  v:{10:[["freiburg",3],["strasbourg",2],["munich",3],["salzburg",2]],14:[["freiburg",3],["strasbourg",2],["munich",3],["vienna",3],["prague",3]],18:[["freiburg",3],["strasbourg",2],["munich",4],["salzburg",2],["vienna",3],["prague",4]]},
+  when:{mi:3, day:26, why:"Starting Fri 26 Nov, your Black Forest day falls on Saturday, when the Thursday-to-Sunday Ravenna Gorge market is open, and Strasbourg’s market is open by the time you get there."},
+  why:"The most fairytale scenery: Alsace’s timbered villages, Black Forest gorges and waterfalls, a market under a railway viaduct, Bavarian castles and snow, then two imperial capitals. Germany has the lowest published refusal rate (10.5%).", trade:"Strasbourg is the most expensive stop in Advent. No thermal baths and no Kraków. The way in is a short train from Basel or Zurich airport."});
+ ROUTES.push({id:"grandarc", name:"Grand Arc: Alsace to Kraków", tag:"Everything · 18–22 nights", sum:"Both halves in one long trip: the Black Forest and Alsace, the Bavarian Alps and Salzburg, then Vienna, Budapest’s baths, Kraków by sleeper, and Prague.",
+  v:{18:[["freiburg",3],["strasbourg",2],["munich",3],["vienna",3],["budapest",2],["krakow",2],["prague",3]],22:[["freiburg",3],["strasbourg",2],["munich",3],["salzburg",2],["vienna",3],["budapest",3],["krakow",3],["prague",3]]},
+  when:{mi:3, day:25, why:"Starting Thu 25 Nov, the Ravenna Gorge day falls on a Friday, and every market is open when you reach it. Kraków and Prague come last, after they open."},
+  why:"The widest mix of any route: Alsace, the Black Forest, Alpine snow, three imperial capitals, thermal baths, Wawel and the salt mine. Germany stays the main visa country.", trade:"The longest and most expensive route: about 17 leave days at 22 nights, and 7–8 hotel changes. Only 18 and 22 nights make sense."});
+function rv(r,len){ len=len||S.len; if(r.v[len]) return r.v[len]; var ks=Object.keys(r.v).map(Number).sort(function(a,b){return a-b;}), k=ks[0]; ks.forEach(function(x){ if(x<=len) k=x; }); return r.v[k]; }
+function rvLen(r){ return rv(r).reduce(function(a,x){return a+x[1];},0); }
 var RMAP = {}; ROUTES.forEach(function(r){ RMAP[r.id]=r; });
 
 /* ================= MONTH INFO (calendar month) ================= */
@@ -1132,6 +1225,47 @@ var MI = [
  {crowds:"Lowest", prices:"Lowest", good:["The cheapest month for hotels and flights","Empty museums","Christmas markets open in the last week","Budapest’s baths at their most atmospheric"], watch:["Grey, rainy, short days","Mountain resorts between seasons","Coasts and islands closed"]},
  {crowds:"Weekend crowds at the markets", prices:"Moderate, then very high from 20 December", good:["Christmas markets after dark","Old towns lit up, snow in the Alps","Opera, concerts and Advent music"], watch:["About 0°C in central Europe","Only 6 hours of daylight after 10:30","Prices jump from 20 December to New Year","Many markets close on 23–24 December"]}
 ];
+
+/* ================= ADVENT 2027 (projected from the 2026 calendar) ================= */
+function dt(m,d,y){ return new Date(y||2027,m,d); }
+var MK = {
+ vienna:{list:[["Schönbrunn and Stephansplatz markets",dt(10,5)],["Rathausplatz and Spittelberg markets",dt(10,12)]], close:dt(11,26)},
+ budapest:{list:[["Vörösmarty Square and Basilica markets",dt(10,12)]], close:dt(0,1,2028)},
+ salzburg:{list:[["Christkindlmarkt at the cathedral",dt(10,18)]], close:dt(11,26)},
+ munich:{list:[["Marienplatz Christkindlmarkt",dt(10,19)],["Tollwood winter festival (free entry)",dt(10,24)]], close:dt(11,24), shut:[dt(10,21)]},
+ nuremberg:{list:[["Christkindlesmarkt",dt(10,26)]], close:dt(11,24)},
+ strasbourg:{list:[["Christkindelsmärik, Place Broglie and the cathedral square",dt(10,26)]], close:dt(11,24)},
+ freiburg:{list:[["Rathausplatz and Kartoffelmarkt markets",dt(10,18)]], close:dt(11,23), shut:[dt(10,21)]},
+ prague:{list:[["Old Town Square and Wenceslas Square markets",dt(10,27)]], close:dt(0,6,2028)},
+ krakow:{list:[["Main Square market",dt(10,26)]], close:dt(11,26)}
+};
+var MK_TRIPS = [["Rothenburg ob der Tauber","day trip from Nuremberg",dt(10,19)],["Regensburg, Thurn und Taxis castle","stop between Nuremberg and Munich",dt(10,19)],["Colmar","Alsace",dt(10,22)],["Dresden Striezelmarkt","day trip from Prague",dt(10,24)],["Bratislava","stop between Vienna and Budapest",dt(10,25)],["Ravenna Gorge (Thu–Sun only, to about 19 Dec)","Black Forest",dt(10,25)]];
+var EVENTS = [
+ {d:dt(10,11), c:["vienna","budapest","prague"], t:"St Martin’s Day: roast goose and the first new wine of the year"},
+ {d:dt(10,21), c:["munich","nuremberg","freiburg"], t:"Totensonntag, the German Sunday of remembrance: the Christmas market is closed today"},
+ {d:dt(10,28), c:"mk", t:"First Sunday of Advent: Advent concerts in many churches"},
+ {d:dt(11,2), c:["krakow"], t:"Szopki contest: Kraków’s glittering nativity-scene models are shown on the Main Square from 10:00 (UNESCO-listed)"},
+ {d:dt(11,5), c:["salzburg"], t:"Krampus run: costumed winter demons in the old town in the evening (6:30 pm in 2026)"},
+ {d:dt(11,5), c:["prague"], t:"St Nicholas eve: “angels” and “devils” roam the Old Town handing sweets to children"},
+ {d:dt(11,8), c:["vienna","salzburg"], t:"Austrian public holiday: many shops are shut, but markets and most sights stay open"},
+ {d:dt(11,12), c:["munich"], t:"Krampus run on the Christmas market (expected, third Sunday of Advent)"}
+];
+var ALERTS = [
+ {c:"freiburg", from:dt(10,1), to:dt(10,24), re:/Ravenna/, all:true, t:"The Ravenna Gorge market isn’t open yet on this date (2027: about 25 Nov – 19 Dec, Thursday to Sunday). Do Titisee and the Feldberg instead.", w:"Freiburg: the Ravenna Gorge market (about 25 Nov – 19 Dec, Thu–Sun) hasn’t opened during your stay."},
+ {c:"freiburg", from:dt(11,20), to:dt(11,31), re:/Ravenna/, all:true, t:"The Ravenna Gorge market has closed by this date (2027: about 25 Nov – 19 Dec). Do Titisee and the Feldberg instead.", w:"Freiburg: the Ravenna Gorge market (about 25 Nov – 19 Dec) has closed by your stay."},
+ {c:"munich", from:dt(10,22), to:dt(10,26), re:/Zugspitze/, t:"The Zugspitze lifts shut for maintenance on 23–26 Nov in 2026, and the 2027 dates aren’t out. If this day falls in that window, swap it with the Neuschwanstein day or go to Innsbruck.", w:"Munich: the Zugspitze lifts may be shut for maintenance on your dates (23–26 Nov in 2026; the 2027 dates aren’t out). Keep Neuschwanstein or Innsbruck as the backup."}
+];
+function cf(k){ return ' <span class="cf cf-'+k+'" title="How sure this is">'+{C:"Certain",L:"Likely",G:"Guessing"}[k]+'</span>'; }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+function fmtDM(d){ return d.getDate()+" "+MON[d.getMonth()]; }
+function mkOpen(id,date){ var k=MK[id]; if(!k) return null; if(k.shut&&k.shut.some(function(x){return sameDay(x,date);})) return {shut:true}; var open=k.list.filter(function(x){ return date>=x[1] && date<=k.close; }); return open.length?{names:open.map(function(x){return x[0];})}:null; }
+function eventsOn(id,date){ return EVENTS.filter(function(e){ return sameDay(e.d,date) && (e.c==="mk"?!!MK[id]:e.c.indexOf(id)>-1); }); }
+function alertsFor(id,date,title){ return ALERTS.filter(function(a){ return a.c===id && date>=a.from && date<=a.to && (!a.re||a.re.test(title||"")); }); }
+function stayDates(stops, mi){ var d=startDate(mi), out=[]; stops.forEach(function(s){ out.push({id:s[0], from:d, to:addDays(d,s[1]-1), n:s[1]}); d=addDays(d,s[1]); }); return out; }
+function mkStay(st){ var k=MK[st.id]; if(!k) return null; var first=k.list[0][1], ev=0, open=0; for(var q=0;q<st.n;q++){ var d=addDays(st.from,q); ev++; if(d>=first&&d<=k.close&&!(k.shut&&k.shut.some(function(x){return sameDay(x,d);}))) open++; } return {open:open, ev:ev, first:first, close:k.close, name:k.list[0][0]}; }
+/* Advent hotel tiers (brief, for central-Europe city hotels), relative to the 19–25 Nov level */
+function advTier(date){ var m=date.getMonth(), d=date.getDate(); if(m===10) return d<19?0.72:(d<26?0.85:1.0); if(m===11) return d<=2?1.0:(d<=16?1.08:1.25); return null; }
+function nightlyAt(c, date, m, style){ var t=advTier(date); if(t==null || (c.prof!=="central"&&c.prof!=="city")) return nightly(c,m,style); var dm=date.getMonth(); return c.base*t*(PROF[c.prof][10]/0.85)*evMult(c,dm)*STYLE[style||S.style].h; }
 
 /* ================= SUN ================= */
 function sun(c,m){
@@ -1156,7 +1290,7 @@ var S = JSON.parse(JSON.stringify(DEF));
 function load(){ try{ var raw=localStorage.getItem("eu-plan-v2"); if(raw){ var o=JSON.parse(raw); for(var k in DEF){ if(o[k]!==undefined) S[k]=o[k]; } } }catch(e){} }
 function save(){ try{ localStorage.setItem("eu-plan-v2", JSON.stringify(S)); }catch(e){} }
 
-function tripStops(id){ id=id||S.trip; if(id==="custom") return S.custom; var r=RMAP[id]; return r? r.v[S.len] : S.custom; }
+function tripStops(id){ id=id||S.trip; if(id==="custom") return S.custom; var r=RMAP[id]; return r? rv(r) : S.custom; }
 function tripName(id){ id=id||S.trip; return id==="custom"?"Your custom trip":RMAP[id].name; }
 function M(mi){ return OPTS[mi==null?S.mi:mi].m; }
 
@@ -1170,16 +1304,43 @@ function rCls(r){ return ["bad","warn","","good"][r]; }
 
 function visaFor(stops){
   var by={}, first=null, hasUK=false;
-  stops.forEach(function(s){ var cc=CITIES[s[0]].cc; if(cc==="GB"){ hasUK=true; return; } if(!first) first=cc; by[cc]=(by[cc]||0)+s[1]; });
+  var sleeper=false;
+  stops.forEach(function(s,i){ var cc=CITIES[s[0]].cc; if(cc==="GB"){ hasUK=true; return; } if(!first) first=cc; var no=nightOut(stops,i); if(no) sleeper=true; by[cc]=(by[cc]||0)+s[1]-(no?1:0); });
   var max=0, tops=[]; for(var k in by){ if(by[k]>max){ max=by[k]; tops=[k]; } else if(by[k]===max) tops.push(k); }
   if(!tops.length) return {cc:null, hasUK:hasUK, reason:"UK only"};
-  if(tops.length===1) return {cc:tops[0], nights:max, reason:"most nights ("+max+")", hasUK:hasUK, by:by};
-  return {cc:first, nights:by[first], reason:"tie between "+tops.map(function(t){return CO[t].n;}).join(" and ")+" at "+max+" nights, so the country you enter first applies", hasUK:hasUK, by:by, tie:true};
+  var sl=sleeper?"; the sleeper night isn’t counted in any country":"";
+  if(tops.length===1) return {cc:tops[0], nights:max, reason:"most hotel nights ("+max+")"+sl, hasUK:hasUK, by:by};
+  return {cc:first, nights:by[first], reason:"tie between "+tops.map(function(t){return CO[t].n;}).join(" and ")+" at "+max+" nights, so the country you enter first applies"+sl, hasUK:hasUK, by:by, tie:true};
+}
+function visaFix(stops){
+  var v=visaFor(stops); if(!v.cc) return null; var cur=CO[v.cc].ref; if(cur==null) return null;
+  var ccs=[]; stops.forEach(function(x){ var cc=CITIES[x[0]].cc; if(cc!=="GB"&&ccs.indexOf(cc)<0) ccs.push(cc); });
+  var targets=ccs.filter(function(cc){ return cc!==v.cc && CO[cc].ref!=null && CO[cc].ref<=cur-3; }).sort(function(a,b){ return CO[a].ref-CO[b].ref; });
+  var n=stops.length;
+  var tryMoves=function(moves,X){ var st=stops.map(function(x){return [x[0],x[1]];}); for(var q=0;q<moves.length;q++){ st[moves[q][0]][1]--; st[moves[q][1]][1]++; } for(q=0;q<n;q++){ if(st[q][1]<1) return null; } return visaFor(st).cc===X? st:null; };
+  var score=function(moves,st){ var sc=0, seen={}; moves.forEach(function(mv){ if(seen[mv[0]]) return; seen[mv[0]]=1; if(CITIES[stops[mv[0]][0]].cc!==v.cc) sc+=1; var left=st[mv[0]][1]; sc+= left<=1?2:(left===2?0.3:0); }); return sc+moves.length*0.01; };
+  for(var t=0;t<targets.length;t++){
+    var X=targets[t], idxX=[], best=null, i, j, k, l, r;
+    for(i=0;i<n;i++) if(CITIES[stops[i][0]].cc===X) idxX.push(i);
+    for(i=0;i<n;i++) for(j=0;j<idxX.length;j++){ if(i===idxX[j]) continue; var m1=[[i,idxX[j]]]; r=tryMoves(m1,X); if(r){ var sc1=score(m1,r); if(!best||sc1<best.sc) best={sc:sc1,moves:m1,stops:r}; } }
+    if(!best){ for(i=0;i<n;i++) for(k=i;k<n;k++) for(j=0;j<idxX.length;j++) for(l=0;l<idxX.length;l++){ if(i===idxX[j]||k===idxX[l]) continue; var m2=[[i,idxX[j]],[k,idxX[l]]]; r=tryMoves(m2,X); if(r){ var sc2=score(m2,r); if(!best||sc2<best.sc) best={sc:sc2,moves:m2,stops:r}; } } }
+    if(best){ best.to=X; best.from=v.cc; best.base=stops; return best; }
+  }
+  return null;
+}
+function fixTxt(fx){
+  var agg={}, order=[]; fx.moves.forEach(function(mv){ var key=mv[0]+">"+mv[1]; if(!agg[key]){ agg[key]=0; order.push(mv); } agg[key]++; });
+  var parts=order.map(function(mv){ var n=agg[mv[0]+">"+mv[1]]; return n+" night"+(n>1?"s":"")+" from "+CITIES[fx.base[mv[0]][0]].name+" to "+CITIES[fx.base[mv[1]][0]].name; });
+  return "Move "+parts.join(" and ")+", and "+CO[fx.to].n+" becomes your main destination: "+CO[fx.to].ref+"% refused in 2025, against "+CO[fx.from].ref+"% for "+CO[fx.from].n+".";
+}
+function fixBlock(stops, key, label){
+  var fx=visaFix(stops); if(!fx) return '';
+  return '<div class="sugg"><div class="between"><b>Visa tip</b><button class="btn sm" type="button" data-fix="'+key+'">'+(label||"Apply in Build your own")+'</button></div><div class="small">'+fixTxt(fx)+cf("L")+'</div><div class="tiny muted">The country with the most hotel nights decides; day trips don’t move nights. Book hotels that match these night counts.</div></div>';
 }
 
-function allocate(stops, m, style, trav, payOverride){
-  var rooms=Math.ceil(trav/2), A=S.accor, R=S.mar, rows=[];
-  stops.forEach(function(s,i){ var c=CITIES[s[0]], p=nightly(c,m,style); rows.push({i:i, c:c, n:s[1], p:p, cost:p*rooms*s[1], acc:0, mar:0, accPts:0, marPts:0, marN:0, pay:(payOverride&&payOverride[i])||"auto"}); });
+function allocate(stops, m, style, trav, payOverride, d0){
+  var rooms=Math.ceil(trav/2), A=S.accor, R=S.mar, rows=[], cum=0;
+  stops.forEach(function(s,i){ var c=CITIES[s[0]], hn=s[1]-(nightOut(stops,i)?1:0), p=d0? nightlyAt(c, addDays(d0, cum+Math.floor((s[1]-1)/2)), m, style) : nightly(c,m,style); cum+=s[1]; rows.push({i:i, c:c, n:hn, nights:s[1], sleeper:hn<s[1], p:p, cost:p*rooms*hn, acc:0, mar:0, accPts:0, marPts:0, marN:0, pay:(payOverride&&payOverride[i])||"auto"}); });
   function doMar(r){ if(R<=0) return; var ppn=Math.ceil(r.p*rooms/0.0065/1000)*1000; var best=0; for(var k=1;k<=r.n;k++){ var need=(k-Math.floor(k/5))*ppn; if(need<=R) best=k; } if(!best) return; var pts=(best-Math.floor(best/5))*ppn; R-=pts; r.marPts=pts; r.marN=best; r.mar=Math.min(r.cost, r.p*rooms*best); }
   function doAcc(r){ if(A<2000) return; var left=r.cost-r.mar; if(left<=0) return; var blocks=Math.min(Math.floor(A/2000), Math.ceil(left/40)); var eur=Math.min(blocks*40,left); A-=blocks*2000; r.accPts=blocks*2000; r.acc=eur; }
   rows.forEach(function(r){ if(r.pay==="marriott") doMar(r); });
@@ -1193,9 +1354,9 @@ function allocate(stops, m, style, trav, payOverride){
 
 function cost(stops, mi, style, trav, len){
   var m=OPTS[mi].m; style=style||S.style; trav=trav||S.trav;
-  var al=allocate(stops,m,style,trav, stops===S.custom?S.pay:null);
+  var al=allocate(stops,m,style,trav, stops===S.custom?S.pay:null, startDate(mi));
   var hotelEUR=0, ptsEUR=0, dailyEUR=0, trEUR=0, nights=0;
-  al.rows.forEach(function(r){ hotelEUR+=r.cost; ptsEUR+=r.acc+r.mar; dailyEUR+=STYLE[style].d*CO[r.c.cc].idx*r.n*trav; nights+=r.n; });
+  al.rows.forEach(function(r){ hotelEUR+=r.cost; ptsEUR+=r.acc+r.mar; dailyEUR+=STYLE[style].d*CO[r.c.cc].idx*r.nights*trav; nights+=r.nights; });
   for(var i=1;i<stops.length;i++){ var L=getLeg(stops[i-1][0],stops[i][0]); trEUR+=(L.eur[0]+L.eur[1])/2*trav; }
   trEUR+=2*25*trav;
   var flights=S.flight*FLM[m]*trav, v=visaFor(stops);
@@ -1215,12 +1376,12 @@ function fitScore(stops, mi){
 }
 
 /* ================= ROUTE OPTIMISER ================= */
-function orderTotals(stops){ var h=0,e=0; for(var i=1;i<stops.length;i++){ var L=getLeg(stops[i-1][0],stops[i][0]); h+=L.h; e+=(L.eur[0]+L.eur[1])/2; } return {h:h,e:e}; }
+function orderTotals(stops){ var h=0,e=0; for(var i=1;i<stops.length;i++){ var L=getLeg(stops[i-1][0],stops[i][0]); h+=legH(L); e+=(L.eur[0]+L.eur[1])/2; } return {h:h,e:e}; }
 function sameOrder(a,b){ if(a.length!==b.length) return false; for(var i=0;i<a.length;i++){ if(a[i][0]!==b[i][0]) return false; } return true; }
 function bestOrder(stops, metric, fixFirst, fixLast){
   var n=stops.length; if(n<3) return stops.slice();
   var T=[], E=[], a, b;
-  for(a=0;a<n;a++){ T[a]=[]; E[a]=[]; for(b=0;b<n;b++){ if(a===b){ T[a][b]=0; E[a][b]=0; continue; } var L=getLeg(stops[a][0],stops[b][0]); T[a][b]=L.h; E[a][b]=(L.eur[0]+L.eur[1])/2; } }
+  for(a=0;a<n;a++){ T[a]=[]; E[a]=[]; for(b=0;b<n;b++){ if(a===b){ T[a][b]=0; E[a][b]=0; continue; } var L=getLeg(stops[a][0],stops[b][0]); T[a][b]=legH(L); E[a][b]=(L.eur[0]+L.eur[1])/2; } }
   var P=metric==="time"?T:E, Q=metric==="time"?E:T;
   function W(x,y){ return P[x][y]+0.001*Q[x][y]; }
   function total(p){ var s=0; for(var i=1;i<p.length;i++) s+=W(p[i-1],p[i]); return s; }
@@ -1303,7 +1464,7 @@ function pickMods(c, count, m, date0){
     var d=addDays(date0,k);
     if(out[k].closed && out[k].closed.indexOf(d.getDay())>-1){
       for(var q=k+1;q<out.length;q++){ var d2=addDays(date0,q); var okHere=!(out[q].closed&&out[q].closed.indexOf(d.getDay())>-1); var okThere=!(out[k].closed&&out[k].closed.indexOf(d2.getDay())>-1); if(okHere&&okThere){ var t=out[k]; out[k]=out[q]; out[q]=t; out[k]=Object.assign({},out[k],{moved:true}); break; } }
-      if(out[k].closed && out[k].closed.indexOf(d.getDay())>-1) out[k]=Object.assign({},out[k],{closedWarn:true});
+      if(out[k].closed && out[k].closed.indexOf(d.getDay())>-1) out[k]=out[k].alt? Object.assign({},out[k].alt,{swapped:true}) : Object.assign({},out[k],{closedWarn:true});
     }
   }
   return out;
@@ -1316,6 +1477,7 @@ function buildDays(stops, mi){
     else days.push({no:no++, date:d, c:c, kind:"travel", from:CITIES[stops[k-1][0]], leg:getLeg(stops[k-1][0],s[0])});
     var mods=pickMods(c, s[1]-1, m, addDays(d,1));
     for(var j=0;j<mods.length;j++) days.push({no:no++, date:addDays(d,j+1), c:c, kind:"plan", mod:mods[j], j:j});
+    if(nightOut(stops,k)){ var nx=CITIES[stops[k+1][0]]; days[days.length-1].nightOut={to:nx, leg:getLeg(s[0],nx.id)}; }
     d=addDays(d,s[1]);
   });
   if(stops.length) days.push({no:no++, date:d, c:CITIES[stops[stops.length-1][0]], kind:"out"});
@@ -1341,7 +1503,7 @@ var STEPS = [["home","Start"],["months","Month"],["trips","Trips"],["build","Bui
 
 function viewHome(){
   var st=tripStops(), c=cost(st,S.mi), f=fitScore(st,S.mi), v=c.visaInfo, o=OPTS[S.mi];
-  var ranked=ROUTES.map(function(r){ var s=r.v[S.len]; return {r:r, f:fitScore(s,S.mi), c:cost(s,S.mi)}; }).sort(function(a,b){ return b.f.fit-a.f.fit || a.c.total-b.c.total; });
+  var ranked=ROUTES.map(function(r){ var s=rv(r); return {r:r, f:fitScore(s,S.mi), c:cost(s,S.mi)}; }).sort(function(a,b){ return b.f.fit-a.f.fit || a.c.total-b.c.total; });
   var h='<div class="vhead"><div class="eyebrow">Europe 2027 · from Bangalore or Mumbai</div><h1>Your first Europe trip, planned step by step</h1>'+
    '<p class="lede">Pick a month and a trip length at the top. Every page then updates: weather, sunsets, hotel and flight prices, events and closures, day-by-day plans, train details, budget, visa country and your application timeline. Work through the steps in order, or jump straight to any of them.</p></div>';
   h+='<div class="board" role="region" aria-label="Current plan"><div class="board-head"><span>Current plan</span><span>'+o.long+(o.out?' · outside your window':'')+'</span></div><table>'+
@@ -1395,6 +1557,18 @@ function dayChart(stops){
   s+='<text x="'+(sx(10.5)+4)+'" y="'+(T+rowH*rows+16)+'" font-size="11" fill="var(--accent)" font-family="JetBrains Mono, monospace">10:30 start</text></svg>';
   return s;
 }
+function adventBlock(st){
+  var stays=stayDates(st,S.mi), byId={}; stays.forEach(function(x){ byId[x.id]=x; });
+  var rows=Object.keys(MK).map(function(id){ var k=MK[id], c=CITIES[id], x=byId[id], status='<span class="muted">not on this trip</span>';
+    if(x){ var ms=mkStay(x); status=fmtDM(x.from)+'–'+fmtDM(addDays(x.to,1))+': '+(ms.open===ms.ev?pill('open every evening','good'):ms.open===0?pill('not open yet','bad'):pill(ms.open+' of '+ms.ev+' evenings','warn')); }
+    return '<tr class="mkrow"><td><a href="#city-'+id+'">'+c.name+'</a></td><td>'+k.list.map(function(y){return y[0]+' <span class="mono tiny">'+fmtDM(y[1])+'</span>';}).join('<br>')+'</td><td class="n">'+fmtDM(k.close)+'</td><td>'+status+'</td></tr>'; }).join('');
+  rows+=MK_TRIPS.map(function(y){ return '<tr class="mkrow"><td>'+y[0]+'<div class="tiny muted">'+y[1]+'</div></td><td><span class="mono tiny">'+fmtDM(y[2])+'</span></td><td class="n">—</td><td class="muted small">day trip or stop</td></tr>'; }).join('');
+  var evs=EVENTS.map(function(e){ var where=(e.c==="mk"?Object.keys(MK):e.c), here=stays.filter(function(x){ return where.indexOf(x.id)>-1 && e.d>=x.from && e.d<=x.to; });
+    return '<li><span class="mono tiny">'+fmtD(e.d)+'</span> · '+(e.c==="mk"?'Everywhere':e.c.map(function(id){return CITIES[id].name;}).join(', '))+': '+e.t+(here.length?' '+pill('you’re in '+CITIES[here[0].id].name,'acc'):'')+'</li>'; }).join('');
+  return '<div class="sec"><h2>Advent 2027: markets and dated events'+cf("L")+'</h2><p class="small muted">Projected from the published 2026 dates. Closing dates are rough. Recheck everything in mid-2027. Your trip dates come from Plan settings (start day '+S.day+').</p>'+
+   '<div class="grid g2" style="margin-top:10px"><div class="card"><h3>When each market opens</h3><div class="tbl" style="margin-top:8px; border:0"><table class="t" style="min-width:520px"><thead><tr><th>Where</th><th>Opens</th><th>Closes</th><th>On your dates</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+   '<div class="card" style="display:grid; gap:8px"><h3>Dated events</h3><ul class="clean small">'+evs+'</ul><div class="callout small"><b>Which way round?</b> Starting before about 26 Nov, go east first and end in the Alps: Vienna and Budapest open first, while Kraków, Prague and Strasbourg open last and the Zugspitze reopens around then. From 26 Nov everything is open, so just follow the map.</div><div class="small"><b>Light:</b> about 8–9 hours, with sunset around 16:00. Do palaces, mountains and old towns from 9:00 to 15:30, and the markets after dark. Day trips over 2 hours each way should leave by 08:00.</div><div class="small"><b>Hotels by date</b>'+cf("G")+': before 19 Nov ×0.72, 19–25 Nov ×0.85, 26 Nov–2 Dec ×1.0, 3–16 Dec ×1.08, from 17 Dec ×1.25. This site’s budget uses these tiers for city hotels in Nov and Dec. Flights home after about 17 Dec cost more.</div></div></div></div>';
+}
 function viewMonths(){
   var st=tripStops(), o=OPTS[S.mi], m=o.m, info=MI[m], f=fitScore(st,S.mi);
   var h='<div class="vhead"><div class="eyebrow">Step 1 · Month</div><h2>When to go: '+tripName()+'</h2><p class="lede">Each tile shows this trip in that month: fit for your style, average high and low, daylight after a 10:30 start, and total cash cost. Click a month to make it your plan. May to July are greyed out because they’re outside your window.</p></div>';
@@ -1403,50 +1577,61 @@ function viewMonths(){
   h+='<div class="card"><h3>This trip in '+MON[m]+', stop by stop</h3><div class="tbl" style="margin-top:8px; border:0"><table class="t" style="min-width:520px"><thead><tr><th>Stop</th><th>Status</th><th>°C</th><th>Sunset</th><th>€/night</th></tr></thead><tbody>'+
    st.map(function(s){ var c=CITIES[s[0]], r=rating(c,m), ev=evMult(c,m); return '<tr><td><a href="#city-'+c.id+'">'+c.name+'</a><div class="tiny muted">'+seasonFor(c,m).map(function(x){return x.t;}).join(' · ')+'</div></td><td>'+pill(rLabel(r),rCls(r))+'</td><td class="n">'+c.hi[m]+' / '+c.lo[m]+'</td><td class="n">'+sunTxt(c,m)+'</td><td class="n">'+Math.round(nightly(c,m))+(ev>1.15?' <span class="pill bad">event</span>':'')+'</td></tr>'; }).join('')+'</tbody></table></div></div></div>';
   h+='<div class="card" style="margin-top:14px"><h3>Daylight after your 10:30 start, every month</h3><p class="small muted">Averaged over this trip’s stops, weighted by nights. The pale bar is the morning light you’d miss by starting late; on early days you get that back.</p><div class="chart">'+dayChart(st)+'</div><div class="legend"><span><i class="sw" style="background:var(--sun)"></i>Daylight after 10:30</span><span><i class="sw" style="background:var(--sun); opacity:.35"></i>Light before 10:30</span><span><i class="sw" style="background:var(--night); opacity:.6"></i>Evening to 23:00</span></div></div>';
+  if(m===10||m===11) h+=adventBlock(st);
   h+='<div class="callout" style="margin-top:14px"><b>Jet lag works for you.</b> Europe runs 3½ hours behind India in summer time (4½ from 31 October). For the first 3–4 days your body will wake up early, so put your early-start days there.</div>';
   return h+pager("months");
 }
 
 function tripCard(r){
-  var s=r.v[S.len], f=fitScore(s,S.mi), c=cost(s,S.mi), v=c.visaInfo, early=buildDays(s,S.mi).filter(function(d){return d.kind==="plan"&&d.mod.s==="E";}).length;
+  var s=rv(r), f=fitScore(s,S.mi), c=cost(s,S.mi), v=c.visaInfo, early=buildDays(s,S.mi).filter(function(d){return d.kind==="plan"&&d.mod.s==="E";}).length;
+  var nn=rvLen(r);
   return '<article class="card" style="display:grid; gap:10px"><div class="between"><div><h3>'+r.name+'</h3><div class="tiny muted">'+r.tag+'</div></div><span class="pill '+(f.fit>=8?'good':f.fit>=6?'':'warn')+'">fit '+f.fit+'/10</span></div>'+
-   '<p class="small">'+r.sum+'</p>'+legsStrip(s)+
-   '<div class="pills">'+pill(f.hi+'° / '+f.lo+'°')+pill(f.d.toFixed(1)+' h light')+pill(early+' early starts','sun')+(v.cc?pill('Visa: '+CO[v.cc].n, refCls(v.cc)):'')+'</div>'+
+   '<p class="small">'+r.sum+'</p>'+(nn!==S.len?'<div class="tiny" style="color:var(--warn)">No '+S.len+'-night version; showing '+nn+' nights.</div>':'')+legsStrip(s)+
+   '<div class="pills">'+pill(f.hi+'° / '+f.lo+'°')+pill(f.d.toFixed(1)+' h light')+pill(early+' early starts','sun')+(v.cc?pill('Visa: '+CO[v.cc].n, refCls(v.cc)):'')+(r.when?pill('Best from '+r.when.day+' '+MON[OPTS[r.when.mi].m],'acc'):'')+'</div>'+
    '<div class="between"><span class="cell '+bandCls(c.total)+'" style="padding:6px 12px">'+inr(c.total)+' cash</span><span class="tiny muted">'+inr(c.totalNo)+' without points</span></div>'+
    '<div class="row"><a class="btn sm" href="#trip-'+r.id+'">Day-by-day itinerary →</a><button class="btn ghost sm" type="button" data-custom="'+r.id+'">Customise</button></div></article>';
 }
-function lenBtns(){ return '<div class="lenbtns" role="group" aria-label="Trip length">'+[10,14,18].map(function(n){return '<button type="button" data-len="'+n+'" aria-pressed="'+(S.len===n)+'">'+n+' nights</button>';}).join('')+'</div>'; }
+function lenBtns(r){ var L=r?Object.keys(r.v).map(Number):[10,14,18,22]; return '<div class="lenbtns" role="group" aria-label="Trip length">'+L.map(function(n){return '<button type="button" data-len="'+n+'" aria-pressed="'+((r?rvLen(r):S.len)===n)+'">'+n+' nights</button>';}).join('')+'</div>'; }
 function viewTrips(){
   var o=OPTS[S.mi];
-  var h='<div class="vhead"><div class="eyebrow">Step 2 · Trips</div><h2>Eight ready trips for '+o.long+'</h2><p class="lede">Each trip comes in 10, 14 and 18 nights. Fit, costs and visa country follow your month and spending style. Open any trip for its full day-by-day plan, or click Customise to adjust it in step 3.</p><div class="row">'+lenBtns()+'<span class="small muted">Spending style: <b>'+STYLE[S.style].n+'</b> · Budget band '+inr(S.bmin)+'–'+inr(S.bmax)+'</span></div></div>';
+  var h='<div class="vhead"><div class="eyebrow">Step 2 · Trips</div><h2>'+["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"][ROUTES.length]+' ready trips for '+o.long+'</h2><p class="lede">Most trips come in 10, 14 and 18 nights; the longer ones go to 22. Fit, costs and visa country follow your month and spending style. Open any trip for its full day-by-day plan, or click Customise to adjust it in step 3.</p><div class="row">'+lenBtns()+'<span class="small muted">Spending style: <b>'+STYLE[S.style].n+'</b> · Budget band '+inr(S.bmin)+'–'+inr(S.bmax)+'</span></div></div>';
   h+='<div class="grid g2">'+ROUTES.map(tripCard).join('')+'</div>';
   return h+pager("trips");
 }
 
+function dayExtra(d){
+  var id=d.c.id, ev=eventsOn(id,d.date), mk=d.kind==="out"?null:mkOpen(id,d.date), al=d.kind==="plan"?alertsFor(id,d.date,d.mod.t):[], p='', sl='';
+  if(mk&&mk.shut) sl+='<div class="slot"><em>Market</em><span class="small">'+d.c.name+'’s market is closed today.</span></div>';
+  else if(mk){ p+=pill("Market open tonight","acc"); sl+='<div class="slot"><em>After dark</em><span class="small">'+mk.names.join(' · ')+cf("L")+'</span></div>'; }
+  ev.forEach(function(e){ sl+='<div class="slot"><em>Today</em><span class="small">'+e.t+cf("L")+'</span></div>'; });
+  al.forEach(function(a){ sl+='<div class="slot"><em>Check</em><span class="small" style="color:var(--warn)">'+a.t+'</span></div>'; });
+  if(d.nightOut) sl+='<div class="slot"><em>Tonight</em><span class="small"><b>Sleeper to '+d.nightOut.to.name+'</b>, leaving around 19:30. Check out in the morning and leave your bags at the hotel or in station lockers.</span></div>';
+  return {p:p, s:sl};
+}
 function dayHTML(d, mi){
-  var m=OPTS[mi].m, h='';
+  var m=OPTS[mi].m, h='', X=dayExtra(d);
   if(d.kind==="in"){
-    h='<article class="day travel"><div class="d"><b>'+d.no+'</b><span>'+fmtD(d.date)+'</span></div><div><div class="pills">'+pill("Fly in","night")+pill(d.c.name)+'</div><h3 style="margin-top:6px">Arrive in '+d.c.name+'</h3><div class="slots"><div class="slot"><em>Flight</em><span>'+(d.c.fly||HUB1)+'</span></div><div class="slot"><em>Day</em><span>Most overnight flights land between 06:00 and 09:00. Leave your bags at the hotel (most hold them before check-in), then nap until about 14:00.</span></div><div class="slot"><em>Evening</em><span>'+d.c.arr+'</span></div></div></div></article>';
+    h='<article class="day travel"><div class="d"><b>'+d.no+'</b><span>'+fmtD(d.date)+'</span></div><div><div class="pills">'+pill("Fly in","night")+pill(d.c.name)+X.p+'</div><h3 style="margin-top:6px">Arrive in '+d.c.name+'</h3><div class="slots"><div class="slot"><em>Flight</em><span>'+(d.c.fly||HUB1)+'</span></div><div class="slot"><em>Day</em><span>Most overnight flights land between 06:00 and 09:00. Leave your bags at the hotel (most hold them before check-in), then nap until about 14:00.</span></div><div class="slot"><em>Evening</em><span>'+d.c.arr+'</span></div>'+X.s+'</div></div></article>';
   } else if(d.kind==="travel"){
     var L=d.leg;
-    h='<article class="day travel"><div class="d"><b>'+d.no+'</b><span>'+fmtD(d.date)+'</span></div><div><div class="pills">'+pill("Travel day","night")+pill(d.from.name+' → '+d.c.name)+(L.est?pill("estimated","warn"):"")+'</div><h3 style="margin-top:6px">'+d.from.name+' to '+d.c.name+'</h3>'+
+    h='<article class="day travel"><div class="d"><b>'+d.no+'</b><span>'+fmtD(d.date)+'</span></div><div><div class="pills">'+pill("Travel day","night")+pill(d.from.name+' → '+d.c.name)+(L.est?pill("estimated","warn"):"")+(L.night?pill("Night train","night"):"")+X.p+'</div><h3 style="margin-top:6px">'+d.from.name+' to '+d.c.name+'</h3>'+
      '<div class="legbox"><div><b>'+L.mode+':</b> '+L.op+'</div><div class="mono small">About '+L.h+' h door to door · €'+L.eur[0]+'–'+L.eur[1]+' per person</div><div><b>Book:</b> '+L.book+' · <span class="muted">'+L.opens+'</span></div><div class="small"><b>Luggage:</b> '+LUG[L.lug]+'</div>'+(L.tip?'<div class="small"><b>Tip:</b> '+L.tip+'</div>':'')+'</div>'+
-     '<div class="slots"><div class="slot"><em>Morning</em><span>A relaxed check-out and a train around 10:00–11:00. Buy lunch at the station for the journey.</span></div><div class="slot"><em>Evening</em><span>'+d.c.arr+'</span></div></div></div></article>';
+     '<div class="slots"><div class="slot"><em>Morning</em><span>'+(L.night||'A relaxed check-out and a train around 10:00–11:00. Buy lunch at the station for the journey.')+'</span></div><div class="slot"><em>Evening</em><span>'+d.c.arr+'</span></div>'+X.s+'</div></div></article>';
   } else if(d.kind==="out"){
     h='<article class="day travel"><div class="d"><b>'+d.no+'</b><span>'+fmtD(d.date)+'</span></div><div><div class="pills">'+pill("Fly home","night")+'</div><h3 style="margin-top:6px">Fly home from '+d.c.name+'</h3><div class="slots"><div class="slot"><em>Plan</em><span>One-stop flights to Bangalore or Mumbai usually leave late morning to evening, and nonstops around midday to night, landing the next morning IST. Allow 3 h at the airport, plus time for the EES exit scan. Claim the VAT refund at the airport if you shopped (look for Tax Free forms).</span></div></div></div></article>';
   } else {
     var md=d.mod, stt=startTxt(md.s), tags=(md.g||"").split(" ").filter(Boolean).map(function(g){return pill(GL[g]||g, g==="exclusive"?"acc":g==="offbeat"?"sun":"");}).join("");
-    h='<article class="day"><div class="d"><b>'+d.no+'</b><span>'+fmtD(d.date)+'</span></div><div><div class="pills">'+pill(stt.t, stt.cls)+pill(d.c.name)+tags+(md.swapped?pill("seasonal swap","warn"):"")+'</div><h3 style="margin-top:6px">'+md.t+'</h3><div class="slots"><div class="slot"><em>Morning</em><span>'+md.am+'</span></div><div class="slot"><em>Afternoon</em><span>'+md.pm+'</span></div><div class="slot"><em>Evening</em><span>'+md.ev+'</span></div>'+(d.c.veg&&d.c.veg.t.length?'<div class="slot"><em>Veg pick</em><span class="small">'+d.c.veg.t[d.j%d.c.veg.t.length]+'</span></div>':'')+(md.b?'<div class="slot"><em>Book</em><span class="small">'+md.b+'</span></div>':'')+(md.closedWarn?'<div class="slot"><em>Note</em><span class="small" style="color:var(--bad)">The main sight is closed on '+DOW[d.date.getDay()]+'s. Swap this day with another in '+d.c.name+'.</span></div>':'')+(md.moved?'<div class="slot"><em>Note</em><span class="small muted">Reordered to avoid a weekly closing day.</span></div>':'')+'</div></div></article>';
+    h='<article class="day"><div class="d"><b>'+d.no+'</b><span>'+fmtD(d.date)+'</span></div><div><div class="pills">'+pill(stt.t, stt.cls)+pill(d.c.name)+tags+(md.swapped?pill("seasonal swap","warn"):"")+X.p+'</div><h3 style="margin-top:6px">'+md.t+'</h3><div class="slots"><div class="slot"><em>Morning</em><span>'+md.am+'</span></div><div class="slot"><em>Afternoon</em><span>'+md.pm+'</span></div><div class="slot"><em>Evening</em><span>'+md.ev+'</span></div>'+(d.c.veg&&d.c.veg.t.length?'<div class="slot"><em>Veg pick</em><span class="small">'+d.c.veg.t[d.j%d.c.veg.t.length]+'</span></div>':'')+(md.b?'<div class="slot"><em>Book</em><span class="small">'+md.b+'</span></div>':'')+(md.closedWarn?'<div class="slot"><em>Note</em><span class="small" style="color:var(--bad)">The main sight is closed on '+DOW[d.date.getDay()]+'s. Swap this day with another in '+d.c.name+'.</span></div>':'')+(md.moved?'<div class="slot"><em>Note</em><span class="small muted">Reordered to avoid a weekly closing day.</span></div>':'')+X.s+'</div></div></article>';
   }
   return h;
 }
 function stopSummary(stops, mi, al){
   var m=OPTS[mi].m;
   return '<div class="grid g2">'+stops.map(function(s,i){ var c=CITIES[s[0]], r=rating(c,m), row=al.rows[i];
-    var pay = row.marN? 'Marriott points for '+row.marN+' night'+(row.marN>1?'s':'')+' (≈ '+Math.round(row.marPts/1000)+'k points)' : row.acc? 'Accor points take €'+Math.round(row.acc)+' off ('+(row.accPts/1000)+'k points)' : 'Pay cash';
+    var pay = row.sleeper && row.n===0 ? 'No hotel: the night is on the sleeper' : row.marN? 'Marriott points for '+row.marN+' night'+(row.marN>1?'s':'')+' (≈ '+Math.round(row.marPts/1000)+'k points)' : row.acc? 'Accor points take €'+Math.round(row.acc)+' off ('+(row.accPts/1000)+'k points)' : 'Pay cash';
     return '<div class="card" style="display:grid; gap:6px"><div class="between"><h3><a href="#city-'+c.id+'">'+c.name+'</a> · '+s[1]+' nights</h3>'+pill(rLabel(r),rCls(r))+'</div><div class="stats"><div class="stat"><div class="eyebrow">°C</div><b>'+c.hi[m]+' / '+c.lo[m]+'</b></div><div class="stat"><div class="eyebrow">Sunset</div><b>'+sunTxt(c,m)+'</b></div><div class="stat"><div class="eyebrow">€/night</div><b>'+Math.round(row.p)+'</b></div></div>'+
     (seasonFor(c,m).length?'<div class="small"><b>This month:</b> '+seasonFor(c,m).map(function(x){return x.t;}).join(' · ')+'</div>':'')+
-    '<div class="small"><b>Stay:</b> '+c.stay+'</div><div class="small"><b>Hotel payment:</b> '+pay+'</div><div class="small"><b>Getting around:</b> '+c.local+'</div><div class="small"><b>Hidden:</b> '+c.hidden.join(' · ')+'</div><div class="small"><b>Must-do:</b> '+c.must.join(' · ')+'</div><div class="small"><b>Special:</b> '+c.exclusive+'</div><div class="small"><b>Veg (no egg):</b> '+c.veg.t.slice(0,3).join(' · ')+'</div></div>'; }).join('')+'</div>';
+    '<div class="small"><b>Stay:</b> '+c.stay+'</div><div class="small"><b>Hotel payment:</b> '+pay+(row.sleeper&&row.n>0?' · '+row.n+' hotel night'+(row.n>1?'s':'')+' plus the sleeper':'')+'</div><div class="small"><b>Getting around:</b> '+c.local+'</div><div class="small"><b>Hidden:</b> '+c.hidden.join(' · ')+'</div><div class="small"><b>Must-do:</b> '+c.must.join(' · ')+'</div><div class="small"><b>Special:</b> '+c.exclusive+'</div><div class="small"><b>Veg (no egg):</b> '+c.veg.t.slice(0,3).join(' · ')+'</div></div>'; }).join('')+'</div>';
 }
 function costBlock(c){
   var parts=[["Flights (return)",c.flights],["Hotels (cash part)",c.hotelCash],["Food, entries, local",c.daily],["Trains & transfers",c.transport],["Visa & insurance",c.visa]];
@@ -1461,12 +1646,21 @@ function warnings(stops, mi){
     if(r===0) w.push(["bad",c.name+" is mostly closed in "+MONL[m]+". Swap it, or pick another month."]);
     if(s[1]===1) w.push(["",c.name+" has 1 night, which means half a day there. Give it 2, or drop it."]);
     if(evMult(c,m)>=1.4) w.push(["",c.name+": "+seasonFor(c,m).filter(function(x){return x.x;}).map(function(x){return x.t;}).join("; ")+". Use points here, or shift your dates."]);
-    if(i>0){ var L=getLeg(stops[i-1][0],s[0]); if(L.h>=6) w.push(["",CITIES[stops[i-1][0]].name+" → "+c.name+" is about "+L.h+" h. Consider a stop in between."]); }
+    if(i>0){ var L=getLeg(stops[i-1][0],s[0]); if(legH(L)>=6) w.push(["",CITIES[stops[i-1][0]].name+" → "+c.name+" is about "+L.h+" h. Consider a stop in between."]); }
     var su=sun(c,m); if(su.polar==="night") w.push(["",c.name+": polar night, so there’s no sunrise. Plan for the evening northern lights."]);
   });
   if(stops.length>Math.ceil(n/2.6)) w.push(["","There are "+stops.length+" bases in "+n+" nights. Aim for 3–4 nights per base."]);
   if(n>21) w.push(["","Over 3 weeks: check your leave and show a larger bank balance."]);
   var f=fitScore(stops,mi); if(f.d<7 && !o.out) w.push(["","Short days ("+f.d.toFixed(1)+" h after 10:30). Do indoor sights at midday, and markets, baths, concerts and dinners after dark."]);
+  stayDates(stops,mi).forEach(function(st){ var c=CITIES[st.id], k=mkStay(st);
+    if(k && (st.from.getMonth()>=10 || st.to.getMonth()>=10 || st.from.getMonth()===0)){
+      var vb=/markets$/.test(k.name)?" open":" opens";
+      if(k.open===0 && st.to<k.first) w.push(["",c.name+": "+k.name+vb+" about "+fmtDM(k.first)+" (projected), after you leave on "+fmtDM(addDays(st.to,1))+". Shift the start date or the order."]);
+      else if(k.open===0 && st.from>k.close) w.push(["",c.name+": the market has closed by then (about "+fmtDM(k.close)+")."]);
+      else if(k.open<k.ev && st.from<k.first) w.push(["",c.name+": "+k.name+vb+" about "+fmtDM(k.first)+" (projected), so "+k.open+" of your "+k.ev+" evenings there "+(k.open===1?"has":"have")+" it."]);
+    }
+    ALERTS.forEach(function(a){ if(a.c===st.id && (a.all ? (st.from>=a.from && st.to<=a.to) : (st.from<=a.to && st.to>=a.from))) w.push(["",a.w]); });
+  });
   if(visaFor(stops).hasUK) w.push(["bad","The UK needs a separate UK visit visa (about ₹16k per person), on top of Schengen."]);
   return w;
 }
@@ -1477,11 +1671,11 @@ function itineraryBlock(stops, mi){
 function viewTrip(id){
   var r=RMAP[id]; if(!r) return viewTrips();
   S.trip=id; save();
-  var st=r.v[S.len], c=cost(st,S.mi), f=fitScore(st,S.mi), v=c.visaInfo, o=OPTS[S.mi], idx=ROUTES.indexOf(r);
+  var st=rv(r), c=cost(st,S.mi), f=fitScore(st,S.mi), v=c.visaInfo, o=OPTS[S.mi], idx=ROUTES.indexOf(r);
   var w=warnings(st,S.mi);
-  var h='<div class="vhead"><div class="eyebrow"><a href="#trips">Trips</a> / '+r.tag+'</div><h2>'+r.name+'</h2><p class="lede">'+r.sum+'</p><div class="row">'+lenBtns()+'<span class="pill">'+o.long+', starting '+fmtD(startDate())+'</span><span class="pill '+(f.fit>=8?'good':'')+'">fit '+f.fit+'/10</span><button class="btn ghost sm" type="button" data-custom="'+r.id+'">Customise this trip</button></div></div>';
+  var h='<div class="vhead"><div class="eyebrow"><a href="#trips">Trips</a> / '+r.tag+'</div><h2>'+r.name+'</h2><p class="lede">'+r.sum+'</p><div class="row">'+lenBtns(r)+'<span class="pill">'+o.long+', starting '+fmtD(startDate())+'</span><span class="pill '+(f.fit>=8?'good':'')+'">fit '+f.fit+'/10</span><button class="btn ghost sm" type="button" data-custom="'+r.id+'">Customise this trip</button>'+(r.when&&!(S.mi===r.when.mi&&S.day===r.when.day)?'<button class="btn ghost sm" type="button" data-when="'+r.id+'">Use the best start: '+fmtD(new Date(OPTS[r.when.mi].y,OPTS[r.when.mi].m,r.when.day))+'</button>':'')+'</div>'+(r.when?'<p class="small muted" style="margin-top:6px">'+r.when.why+cf("L")+'</p>':'')+'</div>';
   h+=legsStrip(st);
-  h+='<div class="grid g2" style="margin-top:14px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Visa, weather, points</h3><dl class="kv"><dt>Apply to</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Where</dt><dd>'+(v.cc?CO[v.cc].app:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'° average</dd><dt>Daylight</dt><dd class="mono">'+f.d.toFixed(1)+' h after 10:30</dd><dt>Points</dt><dd>Accor left '+Math.round(c.alloc.accLeft/1000)+'k · Marriott left '+Math.round(c.alloc.marLeft/1000)+'k</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'')+'<p class="small"><b>Why this trip:</b> '+r.why+'</p><p class="small"><b>Trade-off:</b> '+r.trade+'</p></div></div>';
+  h+='<div class="grid g2" style="margin-top:14px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Visa, weather, points</h3><dl class="kv"><dt>Apply to</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Where</dt><dd>'+(v.cc?CO[v.cc].app:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'° average</dd><dt>Daylight</dt><dd class="mono">'+f.d.toFixed(1)+' h after 10:30</dd><dt>Points</dt><dd>Accor left '+Math.round(c.alloc.accLeft/1000)+'k · Marriott left '+Math.round(c.alloc.marLeft/1000)+'k</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'')+fixBlock(st, r.id)+'<p class="small"><b>Why this trip:</b> '+r.why+'</p><p class="small"><b>Trade-off:</b> '+r.trade+'</p></div></div>';
   h+='<div class="sec">'+itineraryBlock(st,S.mi)+'</div>';
   h+='<div class="sec"><h2>Your stops in '+MONL[o.m]+'</h2>'+stopSummary(st,S.mi,c.alloc)+'</div>';
   var prev=ROUTES[(idx+ROUTES.length-1)%ROUTES.length], next=ROUTES[(idx+1)%ROUTES.length];
@@ -1503,7 +1697,7 @@ function viewBuild(){
      '<div class="tiny muted">'+(row.marN?'Marriott: '+row.marN+' nights ≈ '+Math.round(row.marPts/1000)+'k pts':row.acc?'Accor: €'+Math.round(row.acc)+' off ('+(row.accPts/1000)+'k pts)':'Paid in cash')+(ci.acc===0&&row.pay==="accor"?' · few Accor hotels here':'')+(ci.mar===0&&row.pay==="marriott"?' · few Marriott hotels here':'')+'</div></div>';
   });
   h+='<div class="card"><div class="field"><label for="addCity">Add a city</label><div class="row"><select id="addCity" style="flex:1; min-width:0">'+Object.keys(CO).map(function(cc){ var list=CITY_ORDER.filter(function(id){return CITIES[id].cc===cc;}); if(!list.length) return ''; return '<optgroup label="'+CO[cc].n+'">'+list.map(function(id){ var ci=CITIES[id]; return '<option value="'+id+'">'+ci.name+' · '+rLabel(rating(ci,m))+' in '+MON[m]+'</option>'; }).join('')+'</optgroup>'; }).join('')+'</select><button class="btn sm" type="button" id="addBtn">Add</button></div></div></div>';
-  h+='</div><div class="grid" style="position:sticky; top:120px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Summary</h3><dl class="kv"><dt>Visa</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Fit</dt><dd class="mono">'+f.fit+'/10 in '+OPTS[S.mi].label+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'°</dd><dt>Points left</dt><dd>Accor '+Math.round(c.alloc.accLeft/1000)+'k · Marriott '+Math.round(c.alloc.marLeft/1000)+'k</dd><dt>Between stops</dt><dd class="mono">'+orderTotals(st).h.toFixed(1)+' h · €'+Math.round(orderTotals(st).e)+' pp</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'<p class="small" style="color:var(--good)">No issues found.</p>')+'</div></div></div>';
+  h+='</div><div class="grid" style="position:sticky; top:120px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Summary</h3><dl class="kv"><dt>Visa</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Fit</dt><dd class="mono">'+f.fit+'/10 in '+OPTS[S.mi].label+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'°</dd><dt>Points left</dt><dd>Accor '+Math.round(c.alloc.accLeft/1000)+'k · Marriott '+Math.round(c.alloc.marLeft/1000)+'k</dd><dt>Between stops</dt><dd class="mono">'+orderTotals(st).h.toFixed(1)+' h · €'+Math.round(orderTotals(st).e)+' pp</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'<p class="small" style="color:var(--good)">No issues found.</p>')+fixBlock(st,"custom","Apply this change")+'</div></div></div>';
   if(st.length) h+='<div class="sec">'+itineraryBlock(st,S.mi)+'</div>';
   return h+pager("build");
 }
@@ -1524,7 +1718,7 @@ function viewCity(id){
   var c=CITIES[id]; if(!c) return viewCities();
   var m=M();
   var h='<div class="vhead"><div class="eyebrow"><a href="#cities">Cities</a> / '+CO[c.cc].n+'</div><h2>'+c.name+'</h2><div class="pills">'+pill(rLabel(rating(c,m))+' in '+MON[m],rCls(rating(c,m)))+pill(c.hi[m]+'° / '+c.lo[m]+'°')+pill('☀ '+sunTxt(c,m))+pill('€'+Math.round(nightly(c,m))+'/night ('+STYLE[S.style].n+')')+'</div><div class="row"><button class="btn sm" type="button" data-add="'+c.id+'">+ Add to custom trip</button></div></div>';
-  h+='<div class="grid g2"><div class="card" style="display:grid; gap:8px"><h3>Essentials</h3><div class="small"><b>Getting there from India:</b> '+(c.fly||HUB1)+'</div><div class="small"><b>Where to stay:</b> '+c.stay+'</div><div class="small"><b>Getting around:</b> '+c.local+'</div><div class="small"><b>Food:</b> '+c.food+'</div>'+vegBlock(c)+'<div class="small"><b>Day trips:</b> '+c.trips+'</div><div class="small"><b>Visa:</b> '+(CO[c.cc].sch?'Schengen':'Separate UK visa')+(CO[c.cc].roam?' · not covered by EU mobile roaming, so check that your eSIM includes it':'')+'</div></div><div class="card" style="display:grid; gap:8px"><h3>Off the usual path</h3><ul class="clean small">'+c.hidden.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><div class="callout"><b>Special experience:</b> '+c.exclusive+'</div><h4>Must-do</h4><ul class="clean small">'+c.must.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><h4>Seasons</h4><ul class="clean small">'+c.season.map(function(s){return '<li><span class="mono tiny">'+s.m.map(function(x){return MON[x-1];}).join(', ')+'</span>: '+s.t+'</li>';}).join('')+'</ul></div></div>';
+  h+='<div class="grid g2"><div class="card" style="display:grid; gap:8px"><h3>Essentials</h3><div class="small"><b>Getting there from India:</b> '+(c.fly||HUB1)+'</div><div class="small"><b>Where to stay:</b> '+c.stay+'</div><div class="small"><b>Getting around:</b> '+c.local+'</div><div class="small"><b>Food:</b> '+c.food+'</div>'+vegBlock(c)+(MK[c.id]?'<div class="small"><b>Advent 2027:</b> '+MK[c.id].list.map(function(x){return x[0]+' from about '+fmtDM(x[1]);}).join(' · ')+'; open to about '+fmtDM(MK[c.id].close)+cf("L")+'</div>':'')+'<div class="small"><b>Day trips:</b> '+c.trips+'</div><div class="small"><b>Visa:</b> '+(CO[c.cc].sch?'Schengen':'Separate UK visa')+(CO[c.cc].roam?' · not covered by EU mobile roaming, so check that your eSIM includes it':'')+'</div></div><div class="card" style="display:grid; gap:8px"><h3>Off the usual path</h3><ul class="clean small">'+c.hidden.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><div class="callout"><b>Special experience:</b> '+c.exclusive+'</div><h4>Must-do</h4><ul class="clean small">'+c.must.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><h4>Seasons</h4><ul class="clean small">'+c.season.map(function(s){return '<li><span class="mono tiny">'+s.m.map(function(x){return MON[x-1];}).join(', ')+'</span>: '+s.t+'</li>';}).join('')+'</ul></div></div>';
   h+='<div class="sec"><h2>All 12 months</h2><div class="tbl"><table class="t"><thead><tr><th>Month</th><th>Status</th><th>High / low °C</th><th>Sunrise</th><th>Sunset</th><th>Light after 10:30</th><th>€/night</th></tr></thead><tbody>'+
    OPTS.map(function(o){ var mm=o.m, s=sun(c,mm), r=rating(c,mm); return '<tr class="click'+(o.i===S.mi?' hl':'')+'" data-mi="'+o.i+'"><td><b>'+o.label+'</b>'+(o.out?' <span class="tiny muted">(not your window)</span>':'')+'</td><td>'+pill(rLabel(r),rCls(r))+'</td><td class="n">'+c.hi[mm]+' / '+c.lo[mm]+'</td><td class="n">'+(s.polar?'—':hm(s.rise))+'</td><td class="n">'+sunTxt(c,mm)+'</td><td class="n">'+dl(c,mm).toFixed(1)+' h</td><td class="n">'+Math.round(nightly(c,mm))+'</td></tr>'; }).join('')+'</tbody></table></div><p class="tiny muted">Click a row to switch the whole plan to that month.</p></div>';
   h+='<div class="sec"><h2>Day ideas</h2><div class="grid g2">'+c.days.map(function(d){ var use=(d.mo&&d.mo.indexOf(m+1)<0&&d.alt)?Object.assign({},d.alt,{swapped:true}):d, stt=startTxt(use.s); return '<div class="card" style="display:grid; gap:6px"><div class="pills">'+pill(stt.t,stt.cls)+(use.swapped?pill("winter / off-season version","warn"):"")+'</div><h3>'+use.t+'</h3><div class="small"><b>Morning:</b> '+use.am+'</div><div class="small"><b>Afternoon:</b> '+use.pm+'</div><div class="small"><b>Evening:</b> '+use.ev+'</div>'+(use.b?'<div class="tiny muted">'+use.b+'</div>':'')+'</div>'; }).join('')+'</div></div>';
@@ -1539,7 +1733,7 @@ function viewTransport(){
    [["Emirates","25 kg (Saver) / 30 kg (Flex) / 35 kg (Flex Plus), by weight","7 kg","Weight system from India; no single bag over 32 kg"],["Qatar Airways","About 30 kg (Classic), 35 kg (Convenience)","7 kg","Promotions sometimes allow more"],["Lufthansa","1 × 23 kg on Classic; Light fares have no checked bag","8 kg","Piece system"],["Air France / KLM","1 × 23 kg on most fares (not Light or Basic)","12 kg total (cabin bag + accessory)","Piece system"],["British Airways / Air India","Usually 1–2 × 23 kg depending on fare","7–8 kg","Check your fare’s terms"]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td class="small">'+r[1]+'</td><td class="small">'+r[2]+'</td><td class="small">'+r[3]+'</td></tr>';}).join('')+'</tbody></table></div><div class="callout sun" style="margin-top:10px"><b>Pack for the trains, not the plane.</b> On a multi-city trip you’ll lift bags onto racks and carry them up station steps and Venetian bridges. Aim for one medium suitcase (about 15–18 kg, 65–70 cm) plus a daypack each. French TGVs fine you for more than 2 large bags plus a hand bag each, and low-cost flights charge for anything bigger than an under-seat bag.</div></div>';
   h+='<div class="sec"><h2>Trains, country by country</h2><div class="tbl"><table class="t"><thead><tr><th>Country</th><th>Main operators</th><th>Book on</th><th>Sales open</th><th>Luggage</th></tr></thead><tbody>'+
    [["France","SNCF TGV INOUI, OUIGO (low-cost), TGV Lyria to Switzerland","SNCF Connect app","3–6 months","2 large + 1 hand bag each (fines). OUIGO charges for extras."],["Italy","Trenitalia (Frecciarossa), Italo; Trenord regional","trenitalia.com, italotreno.com","About 4 months","No enforced limit at present"],["Switzerland","SBB, BLS, MGB (Zermatt, Glacier Express)","SBB app","No booking needed except panoramic trains","No limit; station-to-station bag forwarding"],["Germany","DB ICE and regional; Bayern-Ticket for groups","DB Navigator app","About 6 months","No fixed limit (DB suggests up to 3 items)"],["Austria","ÖBB Railjet, WESTbahn","ÖBB app","About 6 months","No fixed limit"],["Czechia / Hungary","ČD, RegioJet, MÁV","cd.cz, regiojet.com","Months ahead","No fixed limit"],["Netherlands / Belgium","NS, SNCB; Eurostar between countries","NS app; eurostar.com","Eurostar about 11 months","Eurostar: 2 large + 1 small"],["Spain","Renfe AVE, Iryo, OUIGO","renfe.com, iryo.eu","3–6 months","AVE up to 3 pieces (about 25 kg); bags X-rayed"],["Portugal","CP Alfa Pendular","cp.pt","About 2 months","No strict limit"],["UK","LNER, Avanti and others","Trainline / operator","About 12 weeks","No fixed limit"]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td class="small">'+r[1]+'</td><td class="small">'+r[2]+'</td><td class="small">'+r[3]+'</td><td class="small">'+r[4]+'</td></tr>';}).join('')+'</tbody></table></div></div>';
-  h+='<div class="sec"><h2>Rail passes: are they worth it?</h2><div class="grid g3"><div class="card"><h3>Swiss Travel Pass</h3><p class="small">About €478 for 8 days in 2nd class (2026 price list). It covers trains, boats, city buses, many mountains free, and 25–50% off Jungfraujoch and Pilatus. <b>Worth it</b> for 4+ days of moving around Switzerland. For 2–3 days, the Half Fare Card (about CHF 150–190) plus point-to-point tickets often works out cheaper.</p></div><div class="card"><h3>Eurail Global Pass</h3><p class="small">About €381 for 7 travel days within 1 month (2nd class, 2026). You still pay seat reservations on TGVs, Frecciarossa and AVE (€10–35 each). It usually <b>isn’t worth it</b> for 4–6 legs booked in advance, where advance fares are cheaper.</p></div><div class="card"><h3>Regional day tickets</h3><p class="small">The <b>Bayern-Ticket</b> covers a whole day of regional trains in Bavaria for up to 5 people, and reaches Salzburg. Ideal for Neuschwanstein and Zugspitze. Italy’s regional trains have fixed fares with no need to book. Validate paper tickets before you board.</p></div></div></div>';
+  h+='<div class="sec"><h2>Rail passes: are they worth it?</h2><div class="grid g3"><div class="card"><h3>Swiss Travel Pass</h3><p class="small">About €478 for 8 days in 2nd class (2026 price list). It covers trains, boats, city buses, many mountains free, and 25–50% off Jungfraujoch and Pilatus. <b>Worth it</b> for 4+ days of moving around Switzerland. For 2–3 days, the Half Fare Card (about CHF 150–190) plus point-to-point tickets often works out cheaper.</p></div><div class="card"><h3>Eurail Global Pass</h3><p class="small">About €381 for 7 travel days within 1 month (2nd class, 2026). You still pay seat reservations on TGVs, Frecciarossa and AVE (€10–35 each). The 4-day version is €283 per person. It usually <b>isn’t worth it</b> for 4–6 legs booked in advance, where saver fares on ÖBB, MÁV, ČD and DB are cheaper. The <b>Central Europe Triangle</b> pass only covers two fixed loops (Vienna–Budapest–Prague or Vienna–Salzburg–Prague), so it doesn’t fit routes through Kraków or Munich.</p></div><div class="card"><h3>Regional day tickets</h3><p class="small">The <b>Bayern-Ticket</b> covers a whole day of regional trains in Bavaria for up to 5 people, and reaches Salzburg. Ideal for Neuschwanstein and Zugspitze. Italy’s regional trains have fixed fares with no need to book. Validate paper tickets before you board.</p></div></div></div>';
   h+='<div class="sec"><h2>Buses, low-cost flights and ferries</h2><div class="grid g3"><div class="card"><h3>Buses</h3><p class="small">'+LUG.flix+'</p><p class="small" style="margin-top:6px">RegioJet (Czechia) is similar and includes a coffee. Use buses for Munich–Prague, Croatia and Spain–Portugal.</p></div><div class="card"><h3>Low-cost flights</h3><p class="small">'+LUG.lcc+'</p><p class="small" style="margin-top:6px">Ryanair needs online check-in and a boarding pass before the airport. Secondary airports can add 1–2 h of transfers.</p></div><div class="card"><h3>Ferries</h3><p class="small">'+LUG.ferry+' Use Ferryhopper for the Greek islands and Croatia. Summer timetables run roughly May to October.</p></div></div></div>';
   h+='<div class="sec"><h2>Phones, maps and apps</h2><div class="grid g3"><div class="card"><h3>Data</h3><p class="small">A Europe eSIM (about 10–20 GB for 2–3 weeks). EU roaming rules cover the EU plus Norway. Switzerland and the UK need a plan that includes them.</p></div><div class="card"><h3>Apps to install</h3><p class="small">Google Maps (download offline areas), SNCF Connect, Trenitalia, Italo, SBB, DB Navigator, ÖBB, Renfe, Citymapper, FlixBus, and the airline apps.</p></div><div class="card"><h3>Day-to-day</h3><p class="small">Most cities take contactless card taps on the metro and buses. Validate paper tickets in Italy. Keep wallets and phones zipped on crowded metros in Barcelona, Rome and Paris.</p></div></div></div>';
   return h+pager("transport");
@@ -1550,7 +1744,7 @@ function viewBudget(){
   var h='<div class="vhead"><div class="eyebrow">Step 7 · Budget</div><h2>What fits ₹'+(S.bmin/100000)+'–'+(S.bmax/100000)+' L in cash</h2><p class="lede">Cash means what you actually pay after Accor and Marriott points cover part of the hotels. The smaller number in each cell is the cost without any points. Green is in your band, teal is under it, red is over it. Everything is for '+S.trav+' travellers in '+o.long+'.</p></div>';
   h+='<div class="card"><div class="fields"><div class="field"><label for="b-fx">₹ per €</label><input id="b-fx" type="number" step="0.5" value="'+S.fx+'"></div><div class="field"><label for="b-fl">Flight ₹ / person (normal month)</label><input id="b-fl" type="number" step="1000" value="'+S.flight+'"></div><div class="field"><label for="b-ac">Accor points</label><input id="b-ac" type="number" step="2000" value="'+S.accor+'"></div><div class="field"><label for="b-ma">Marriott points</label><input id="b-ma" type="number" step="5000" value="'+S.mar+'"></div></div><p class="tiny muted" style="margin-top:8px">Styles: Saver uses budget hotels and €45 a day per person; Balanced uses ibis/Mercure-level hotels and €65; Comfort uses 4★ hotels and €95. Daily spend is adjusted by country (Switzerland and Norway ×1.5, Hungary ×0.65). Marriott points are valued at about €0.0065 each, Accor at €40 per 2,000.</p></div>';
   h+='<div class="sec"><h2>Every trip × style · '+S.len+' nights</h2>'+lenBtns()+'<div class="tbl"><table class="t"><thead><tr><th>Trip</th>'+styles.map(function(s){return '<th>'+STYLE[s].n+'</th>';}).join('')+'</tr></thead><tbody>'+
-   ROUTES.concat([{id:"custom",name:"Your custom trip"}]).map(function(r){ var st=r.id==="custom"?S.custom:r.v[S.len]; if(!st.length) return ''; return '<tr class="'+(S.trip===r.id?'hl':'')+'"><td><a href="'+(r.id==="custom"?'#build':'#trip-'+r.id)+'"><b>'+r.name+'</b></a><div class="tiny muted">'+(r.id==="custom"?st.reduce(function(a,s){return a+s[1];},0)+' nights':'')+'</div></td>'+styles.map(function(s){ var c=cost(st,S.mi,s); return '<td><span class="cell '+bandCls(c.total)+'">'+inr(c.total)+'</span><div class="tiny muted mono" style="text-align:center">'+inr(c.totalNo)+' no pts</div></td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></div>';
+   ROUTES.concat([{id:"custom",name:"Your custom trip"}]).map(function(r){ var st=r.id==="custom"?S.custom:rv(r); if(!st.length) return ''; return '<tr class="'+(S.trip===r.id?'hl':'')+'"><td><a href="'+(r.id==="custom"?'#build':'#trip-'+r.id)+'"><b>'+r.name+'</b></a><div class="tiny muted">'+(r.id==="custom"?st.reduce(function(a,s){return a+s[1];},0)+' nights':'')+'</div></td>'+styles.map(function(s){ var c=cost(st,S.mi,s); return '<td><span class="cell '+bandCls(c.total)+'">'+inr(c.total)+'</span><div class="tiny muted mono" style="text-align:center">'+inr(c.totalNo)+' no pts</div></td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></div>';
   var st=tripStops(), lens=S.trip==="custom"?null:[10,14,18];
   if(lens){ h+='<div class="sec"><h2>'+tripName()+': length × style</h2><div class="tbl"><table class="t" style="min-width:480px"><thead><tr><th>Length</th>'+styles.map(function(s){return '<th>'+STYLE[s].n+'</th>';}).join('')+'</tr></thead><tbody>'+lens.map(function(n){ var s2=RMAP[S.trip].v[n]; return '<tr><td><b>'+n+' nights</b></td>'+styles.map(function(s){ var c=cost(s2,S.mi,s); return '<td><span class="cell '+bandCls(c.total)+'">'+inr(c.total)+'</span></td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></div>'; }
   h+='<div class="sec grid g2">'+costBlock(cost(st,S.mi))+'<div class="card"><h3>How to stay inside ₹4–6 L</h3><ul class="clean small"><li>Choose September–October or late November to mid-December: flights and hotels both drop.</li><li>Spend your Accor points on the 9–12 central nights and Marriott on the most expensive city. Together they’re worth about ₹2.5–2.7 L.</li><li>Choose Prague, Vienna, Budapest, Germany or Iberia over Switzerland-heavy routes: daily costs are 30–50% lower.</li><li>Have a supermarket breakfast and picnic lunch on mountain days (Coop and Migros in Switzerland).</li><li>Book trains 6–10 weeks ahead. Advance TGV, Frecciarossa and AVE fares are a fraction of the walk-up price.</li><li>Hotels with points still count as accommodation proof for the visa.</li></ul></div></div>';
@@ -1560,11 +1754,12 @@ function viewBudget(){
 function viewVisa(){
   var st=tripStops(), v=visaFor(st), o=OPTS[S.mi];
   var dep=o.y*12+o.m, apply=dep-((o.m>=4&&o.m<=8)?3:2);
-  var h='<div class="vhead"><div class="eyebrow">Step 8 · Visa</div><h2>One Schengen visa, applied for in Bangalore</h2><p class="lede">France, Italy, Switzerland, Germany, Austria, the Netherlands, Belgium, Czechia, Hungary, Spain, Portugal, Greece, Croatia and Norway are all covered by one short-stay Schengen visa. The UK needs its own visa.</p></div>';
-  h+='<div class="board"><div class="board-head"><span>Your application · '+tripName()+'</span><span>'+o.long+'</span></div><table><tr><td>Apply to</td><td><span class="flap">'+(v.cc?CO[v.cc].n:'—')+'</span><div class="note">'+(v.cc?v.reason:'')+'</div></td></tr><tr><td>Where</td><td><span class="flap">'+(v.cc?CO[v.cc].app:'—')+'</span></td></tr><tr><td>Odds</td><td><span class="flap">'+(v.cc?refTxt(v.cc):'—')+'</span><div class="note">India average in 2025: 15.8%</div></td></tr><tr><td>Submit in</td><td><span class="flap">'+MONL[apply%12]+' '+Math.floor(apply/12)+'</span><div class="note">Slots open 6 months before travel ('+MONL[(dep-6)%12]+' '+Math.floor((dep-6)/12)+')</div></td></tr>'+(v.hasUK?'<tr><td>Also</td><td><span class="flap">UK visit visa</span><div class="note">Separate application, fee and biometrics</div></td></tr>':'')+'</table></div>';
+  var h='<div class="vhead"><div class="eyebrow">Step 8 · Visa</div><h2>One Schengen visa, applied for in Bangalore</h2><p class="lede">France, Italy, Switzerland, Germany, Austria, the Netherlands, Belgium, Czechia, Hungary, Spain, Portugal, Greece, Croatia, Poland and Norway are all covered by one short-stay Schengen visa. The UK needs its own visa.</p></div>';
+  h+='<div class="board"><div class="board-head"><span>Your application · '+tripName()+'</span><span>'+o.long+'</span></div><table><tr><td>Apply to</td><td><span class="flap">'+(v.cc?CO[v.cc].n:'—')+'</span><div class="note">'+(v.cc?v.reason:'')+'</div></td></tr><tr><td>Where</td><td><span class="flap">'+(v.cc?CO[v.cc].app:'—')+'</span></td></tr><tr><td>Odds</td><td><span class="flap">'+(v.cc?refTxt(v.cc):'—')+'</span><div class="note">India average in 2025: 15.8%</div></td></tr><tr><td>Submit in</td><td><span class="flap">'+MONL[apply%12]+' '+Math.floor(apply/12)+'</span><div class="note">Slots open 6 months before travel ('+MONL[(dep-6)%12]+' '+Math.floor((dep-6)/12)+')</div></td></tr>'+(v.hasUK?'<tr><td>Also</td><td><span class="flap">UK visit visa</span><div class="note">Separate application, fee and biometrics</div></td></tr>':'')+'</table></div>'+fixBlock(st, S.trip, S.trip==="custom"?"Apply in Build your own":"Copy to Build your own with this change");
   h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Jurisdiction: you apply in Bangalore</h3><ul class="clean small"><li>Jurisdiction follows <b>where you live now</b>, not the address in your passport. A passport showing an address in another city is fine.</li><li>Prove Bangalore residence with your Aadhaar, the rental agreement, and a utility bill or a bank statement showing the address.</li><li>Some missions want <b>6+ months</b> of residence (reported for Italy’s Bangalore consulate, Switzerland and Spain).</li><li>You can fly out of Mumbai; the departure city doesn’t matter.</li></ul></div>'+
    '<div class="card" style="border:2px solid var(--sun)"><h3>Your lease renewal next month</h3><ul class="clean small"><li>Register or e-stamp the renewed agreement, with both names on it if possible.</li><li><b>Keep the old agreement too</b>, so together they show continuous residence.</li><li>Change your bank KYC address to Bangalore so the statements match.</li><li>Keep 2–3 recent utility bills.</li><li>If you’re married and one of you sponsors the other, carry the marriage certificate.</li></ul></div>'+
-   '<div class="card"><h3>Refusal rates for Indians, 2025</h3><div style="display:grid; gap:7px; margin-top:8px">'+[["Germany",10.5],["Italy",12.7],["Switzerland",13.6],["France",15.7],["India average",15.8],["Greece",33],["Bulgaria",37],["Slovenia",46.1]].map(function(x){ var col=x[1]<=13?"var(--good)":x[1]<=16?"var(--warn)":"var(--bad)"; return '<div class="barrow"><span>'+x[0]+'</span><div class="track"><i style="width:'+(x[1]/50*100)+'%; background:'+col+'"></i></div><span class="v">'+x[1]+'%</span></div>'; }).join('')+'</div><p class="small muted" style="margin-top:8px">The Netherlands and Austria were above average. Most refusals come from weak paperwork, so a strong file matters more than the country.</p></div>'+
+   '<div class="card"><h3>Refusal rates for Indians, 2025'+cf("C")+'</h3><div style="display:grid; gap:7px; margin-top:8px">'+[["Germany",10.5],["Italy",12.7],["Switzerland",13.6],["France",15.7],["India average",15.8],["Netherlands",20.6],["Austria",21.6],["Croatia",27.1],["Greece",33],["Bulgaria",37],["Slovenia",46.1]].map(function(x){ var col=x[1]<=13?"var(--good)":x[1]<=16?"var(--warn)":"var(--bad)"; return '<div class="barrow"><span>'+x[0]+'</span><div class="track"><i style="width:'+(x[1]/50*100)+'%; background:'+col+'"></i></div><span class="v">'+x[1]+'%</span></div>'; }).join('')+'</div><p class="small muted" style="margin-top:8px">No 2025 figure was found for Czechia, Hungary or Poland, so don’t assume they’re low. Most refusals come from weak paperwork, so a strong file matters more than the country.</p></div>'+
+   '<div class="card"><h3>How your main destination is counted'+cf("C")+'</h3><ul class="clean small"><li>It’s the country where you sleep the most nights (EU Visa Code, Article 5). Day trips don’t count: a day trip to Salzburg from Munich is still a Germany night.</li><li>If no country has the most nights, the main purpose decides, and failing that, the country you enter first. On a Vienna-first trip, any tie with Austria goes to Austria.</li><li>Apart from that tie-break, the city you fly into doesn’t matter.</li><li>A night on a sleeper train isn’t a hotel night in any country (Likely).</li><li>Book a hotel for every night, with free cancellation, and make the bookings match the cover letter. A mismatch about the main destination is a refusal risk.</li><li>Earlier US, UK or Schengen visas strengthen the file. A first Schengen visa is usually single-entry for the trip dates.</li></ul></div>'+
    '<div class="card"><h3>Rules that trip people up</h3><ul class="clean small"><li>Your passport must be valid 3 months past your return, issued within 10 years, with 2 blank pages.</li><li>The fee is about €90 per adult plus the VFS charge, and isn’t refunded if you’re refused.</li><li>Apply 6 months to 15 days before travel. Processing usually takes 15 days, up to 45.</li><li>Both of you attend for fingerprints, since it’s your first Schengen visa.</li><li>Insurance must cover at least €30,000 medical, for all of Schengen, for every day.</li><li><b>EES (since April 2026):</b> at your first border crossing you give fingerprints and a face scan instead of getting a passport stamp. Allow extra time at the airport.</li></ul></div></div>';
   return h+pager("visa");
 }
@@ -1575,7 +1770,7 @@ function viewMoney(){
   h+='<div class="grid g3"><div class="card">'+pill("Counts most","good")+'<h3 style="margin-top:8px">Savings account</h3><p class="small">Bank-stamped statements for 3–6 months, plus a balance certificate. For this plan, aim to show about <b>'+inr(showBal(c.total))+'</b> combined (a rule of thumb).</p></div><div class="card">'+pill("Strong support")+'<h3 style="margin-top:8px">FDs, mutual funds, demat</h3><p class="small">Attach FD receipts, the mutual fund CAS and your demat holdings. They show roots and wealth you can reach.</p></div><div class="card">'+pill("Red flag","bad")+'<h3 style="margin-top:8px">A sudden big deposit</h3><p class="small">A lump sum just before you apply looks like borrowed money. Move money from investments <b>at least 3 months before you apply</b>, and keep the redemption statement.</p></div></div>';
   h+='<div class="callout" style="margin-top:14px"><b>Your February–April plan fits.</b> Build the balance from February to April 2027. For travel from September, you apply from June, so your statements will show the money already sitting there. For August travel it’s tighter, so keep the redemption proof handy.</div>';
   h+='<div class="sec grid g2"><div class="card"><h3>Accor ALL · about '+Math.round(S.accor/1000)+'k points</h3><ul class="clean small"><li>2,000 points = €40 off the bill, so you have about <b>€'+Math.floor(S.accor/2000)*40+'</b>.</li><li>Central ibis, ibis Styles, Mercure and Novotel hotels cost about €110–230 a night, so the points cover roughly 9–14 nights.</li><li>Strong in Germany, Austria, Czechia, Hungary, France, Spain, Portugal and the Benelux; thin in the Alps, the islands and Croatia.</li><li>Book on a flexible rate directly with Accor. Keep the account active, since points can expire after 12 months with no activity.</li><li>One 2026 report says Accor is testing variable point values, so check your redemption page.</li></ul></div><div class="card"><h3>Marriott Bonvoy · about '+Math.round(S.mar/1000)+'k points</h3><ul class="clean small"><li>Prices change with demand: about 20k–45k points a night at a city Moxy, AC or Courtyard.</li><li><b>Book 5 nights in a row and the 5th is free.</b></li><li>Use them on the most expensive city or dates: Paris, Zurich, Amsterdam, or Munich during Oktoberfest.</li><li>Rough test: if a point is worth about ₹0.6 or more, use points; otherwise pay cash.</li><li>Marriott lets you combine points between two members’ accounts, so pool them.</li></ul></div></div>';
-  h+='<div class="sec grid g2"><div class="card"><h3>Paying while you travel</h3><ul class="clean small"><li>A zero-markup forex card or credit card for most spending.</li><li>About €200–300 in cash each, plus some CHF for Switzerland, CZK for Czechia and HUF for Hungary (cards work almost everywhere).</li><li>Always pay in the local currency. When a terminal offers INR, decline it.</li><li>TCS: forex card spends are free of TCS up to ₹10 L a year under the LRS. Book flights and hotels separately rather than as a "tour package" (5% TCS). Check the current rules.</li><li>Claim the VAT refund on shopping above the local minimum (Tax Free forms at the airport).</li></ul></div><div class="card"><h3>Documents that prove you’ll return</h3><ul class="clean small"><li>An employer leave letter with your designation and salary</li><li>3 months of salary slips; ITRs for 2–3 years</li><li>Your Bangalore lease, investments, and any property</li><li>A cover letter with a day-by-day itinerary matching your bookings. You can print the day-by-day page of your trip.</li></ul></div></div>';
+  h+='<div class="sec grid g2"><div class="card"><h3>Paying while you travel</h3><ul class="clean small"><li>A zero-markup forex card or credit card for most spending.</li><li>About €200–300 in cash each, plus some CHF for Switzerland, CZK for Czechia and HUF for Hungary (cards work almost everywhere).</li><li>Always pay in the local currency. When a terminal offers INR, decline it.</li><li>TCS: forex card spends are free of TCS up to ₹10 L a year under the LRS. Book flights and hotels separately rather than as a "tour package" (5% TCS). Check the current rules.</li><li>Claim the VAT refund on shopping above the local minimum (Tax Free forms at the airport).</li><li>Christmas-market drinks come in a mug with a deposit. Return it for the refund, or keep it as the souvenir.</li><li>Make lunch the main meal: weekday set lunches (Mittagsmenü, polední menu, napi menü) are the best value. Graze at the markets in the evening.</li><li>Tap water is safe and free; ask for it.</li><li>Markets are free to walk. Set a small souvenir budget per city.</li></ul></div><div class="card"><h3>Documents that prove you’ll return</h3><ul class="clean small"><li>An employer leave letter with your designation and salary</li><li>3 months of salary slips; ITRs for 2–3 years</li><li>Your Bangalore lease, investments, and any property</li><li>A cover letter with a day-by-day itinerary matching your bookings. You can print the day-by-day page of your trip.</li></ul></div></div>';
   return h+pager("money");
 }
 
@@ -1609,6 +1804,21 @@ function viewPlan(){
   var total=0, done=0;
   h+='<div class="sec"><div class="between"><h2>Visa document checklist</h2><span class="mono small muted" id="chkProg"></span></div><div class="grid g2">'+groups.map(function(g,gi){ return '<div class="card"><h3>'+g[0]+'</h3><div class="check" style="margin-top:6px">'+g[1].map(function(it,ii){ total++; var id="c"+gi+"-"+ii; if(S.chk[id]) done++; return '<label for="'+id+'"><input type="checkbox" id="'+id+'" data-chk="'+id+'"'+(S.chk[id]?' checked':'')+'><span class="small">'+it+'</span></label>'; }).join('')+'</div></div>'; }).join('')+'</div></div>';
   h=h.replace('<span class="mono small muted" id="chkProg"></span>','<span class="mono small muted" id="chkProg">'+done+' of '+total+' ready</span>');
+  var ids=st.map(function(x){return x[0];}), has=function(id){ return ids.indexOf(id)>-1; }, adj=function(a,b){ for(var q=1;q<ids.length;q++){ if((ids[q-1]===a&&ids[q]===b)||(ids[q-1]===b&&ids[q]===a)) return true; } return false; };
+  var re=[], be=[];
+  if(o.m===10||o.m===11) re.push(["r-mk","The 2027 Christmas market opening dates (this site projects them from 2026)"]);
+  if(adj("budapest","krakow")) re.push(["r-sleeper","Whether the Budapest–Kraków sleeper runs in the 2027 timetable. Book it only once that’s published."]);
+  if(has("munich")&&(o.m===10||o.m===11)) re.push(["r-zug","Zugspitze maintenance closures in late November 2027 (in 2026: until 26 Nov)"]);
+  if(has("budapest")) re.push(["r-gell","Whether the Gellért baths have reopened (closed until about 2028)"]);
+  re.push(["r-price","Hotel and flight prices, and the euro rate (planned at ₹"+S.fx+")"]);
+  if(has("krakow")) be.push(["b-ausch","Auschwitz-Birkenau guided entry slot"]);
+  if(has("munich")) be.push(["b-neu","Neuschwanstein timed tickets"]);
+  if(has("budapest")) be.push(["b-parl","Budapest Parliament tour"]);
+  if(adj("prague","salzburg")) be.push(["b-shut","Prague–Český Krumlov–Salzburg shuttle"]);
+  if(adj("budapest","krakow")) be.push(["b-sleep","Sleeper berths, once the 2027 timetable is out"]);
+  be.push(["b-visa","The visa appointment, as soon as slots open"]);
+  var lst=function(a){ return '<div class="check" style="margin-top:6px">'+a.map(function(x){ return '<label for="'+x[0]+'"><input type="checkbox" id="'+x[0]+'" data-chk="'+x[0]+'"'+(S.chk[x[0]]?' checked':'')+'><span class="small">'+x[1]+'</span></label>'; }).join('')+'</div>'; };
+  h+='<div class="sec"><h2>Before you pay for anything non-refundable</h2><div class="grid g2"><div class="card"><h3>Recheck in mid-2027</h3>'+lst(re)+'</div><div class="card"><h3>Book early for this trip</h3>'+lst(be)+'</div></div></div>';
   return h+pager("plan");
 }
 
@@ -1649,13 +1859,15 @@ function init(){
   $("#s-month").innerHTML=OPTS.map(function(o){return '<option value="'+o.i+'">'+o.label+(o.out?' (outside window)':'')+'</option>';}).join('');
   var d=''; for(var k=1;k<=28;k++) d+='<option value="'+k+'">'+k+'</option>'; $("#s-day").innerHTML=d;
   document.addEventListener("click", function(e){
-    var t=e.target.closest("[data-mi],[data-len],[data-custom],[data-clear],[data-act],[data-add],[data-filt],[data-go],[data-opt],[data-copy],#togDrawer,#addBtn");
+    var t=e.target.closest("[data-mi],[data-len],[data-custom],[data-clear],[data-act],[data-add],[data-filt],[data-go],[data-opt],[data-copy],[data-when],[data-fix],#togDrawer,#addBtn");
     if(!t) return;
     if(t.id==="togDrawer"){ var dr=$("#drawer"); dr.hidden=!dr.hidden; t.setAttribute("aria-expanded", String(!dr.hidden)); return; }
     if(t.dataset.go && e.target.tagName!=="A"){ location.hash=t.dataset.go; return; }
     if(t.dataset.mi!=null){ S.mi=+t.dataset.mi; render(true); return; }
     if(t.dataset.len){ S.len=+t.dataset.len; render(true); return; }
-    if(t.dataset.custom){ S.custom=JSON.parse(JSON.stringify(RMAP[t.dataset.custom].v[S.len])); S.pay={}; S.trip="custom"; if(route()!=="build") location.hash="#build"; else render(true); return; }
+    if(t.dataset.custom){ S.custom=JSON.parse(JSON.stringify(rv(RMAP[t.dataset.custom]))); S.pay={}; S.trip="custom"; if(route()!=="build") location.hash="#build"; else render(true); return; }
+    if(t.dataset.when){ var wh=RMAP[t.dataset.when].when; S.mi=wh.mi; S.day=wh.day; render(true); return; }
+    if(t.dataset.fix){ var fxs=visaFix(t.dataset.fix==="custom"?S.custom:tripStops(t.dataset.fix)); if(fxs){ S.custom=fxs.stops; S.pay={}; S.trip="custom"; if(route()!=="build") location.hash="#build"; else render(true); } return; }
     if(t.dataset.clear){ S.custom=[]; S.pay={}; S.trip="custom"; render(true); return; }
     if(t.dataset.copy!=null){ var txt=PHRASES[+t.dataset.copy][1], btn=t; var done=function(m){ btn.textContent=m; setTimeout(function(){ btn.textContent="Copy"; },1600); }; try{ navigator.clipboard.writeText(txt).then(function(){ done("Copied"); }, function(){ var r=document.createRange(); r.selectNodeContents(document.getElementById("ph-"+t.dataset.copy)); var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(r); done("Selected"); }); }catch(err){ done("Select the text"); } return; }
     if(t.dataset.opt){ applyOrder(bestOrder(S.custom,t.dataset.opt,S.fixFirst,S.fixLast)); S.optMetric=t.dataset.opt; S.trip="custom"; render(true); return; }
@@ -1673,7 +1885,7 @@ function init(){
   document.addEventListener("change", function(e){
     var t=e.target;
     if(t.dataset.pay!=null){ S.pay[t.dataset.pay]=t.value; S.trip="custom"; render(true); return; }
-    if(t.dataset.chk){ S.chk[t.dataset.chk]=t.checked; save(); var n=document.querySelectorAll("[data-chk]:checked").length, tot=document.querySelectorAll("[data-chk]").length, p=$("#chkProg"); if(p) p.textContent=n+" of "+tot+" ready"; return; }
+    if(t.dataset.chk){ S.chk[t.dataset.chk]=t.checked; save(); var n=document.querySelectorAll("[data-chk^='c']:checked").length, tot=document.querySelectorAll("[data-chk^='c']").length, p=$("#chkProg"); if(p) p.textContent=n+" of "+tot+" ready"; return; }
     if(t.id==="sortSel"){ S.sort=t.value; render(true); return; }
     if(t.dataset.optflag){ S[t.dataset.optflag]=t.checked; if(t.dataset.optflag==="autoOpt"){ S.autoNote=false; } autoOpt(); S.trip="custom"; render(true); return; }
     if(t.id==="optMetric"){ S.optMetric=t.value; autoOpt(); render(true); return; }
@@ -1684,7 +1896,7 @@ function init(){
   render(false);
 }
 if(HAS_DOM) init();
-if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr};
+if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv};
 })();
 </script>
 
