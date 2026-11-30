@@ -2029,6 +2029,89 @@ function wxSet(box,m){
   S.wxm=m; save();
 }
 
+/* ================= FLIGHTS, CANCELLATIONS, INSURANCE ================= */
+function src(t,u){ return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'; }
+function flStrategies(){
+  var st=tripStops(), v=visaFor(st), o=OPTS[S.mi], n=S.trav, saver=S.flSaver||Math.round(S.flight*FLM[o.m]/500)*500;
+  var pDef=v.cc&&CO[v.cc].ref!=null?CO[v.cc].ref:15.8, p=(S.flP!=null?S.flP:pDef)/100, prem=S.flPrem/100, rise=S.flRise/100, fee=S.flFee, taxShare=0.3;
+  var rows=[
+   {k:"A", t:"Buy a cheap Saver fare now", up:saver*n, lose:Math.round(saver*(1-taxShare))*n, extra:p*saver*(1-taxShare)*n, how:"Cheapest ticket, but the base fare is lost if the visa is refused; only taxes come back (about 30% of an India–Europe fare).", cf:"L"},
+   {k:"B", t:"Buy a refundable Flex fare", up:Math.round(saver*(1+prem))*n, lose:0, extra:(1-p)*saver*prem*n, how:"You always pay the Flex premium when you travel; if refused, you get the money back (Lufthansa Flex and Emirates Flex Plus refund free; others charge a small fee).", cf:"L"},
+   {k:"C", t:"Saver fare on an Indian site with visa-denial cover", up:(saver+fee)*n, lose:fee*n, extra:fee*n, how:"Cleartrip’s Visa Denial Cover refunds the full fare minus its convenience fee if the visa is refused; ixigo’s add-on covers cancellation charges. Cancel at least 24 hours before departure, with the refusal letter. Only works if the site offers the cover on your flight and fare at checkout; if not, D is the next best.", cf:"L"},
+   {k:"D", t:"Hold a reservation, buy after the visa", up:0, lose:0, extra:(1-p)*saver*rise*n, how:"No money at risk; you pay any fare rise between applying and the visa decision (about 2–6 weeks). Consulates accept a reservation; the German embassy advises not to buy until the visa is granted.", cf:"L"}
+  ];
+  rows.forEach(function(r){ r.extra=Math.round(r.extra); });
+  var best=rows.slice().sort(function(a,b){return a.extra-b.extra;})[0];
+  return {rows:rows, best:best, p:p, pDef:pDef, v:v, saver:saver, n:n};
+}
+function viewFlights(){
+  var o=OPTS[S.mi], f=flStrategies(), v=f.v, n=f.n;
+  var h='<div class="vhead"><div class="eyebrow">Step '+10+' · Flights & cancellations</div><h2>Book flights so a refusal or a change costs least</h2><p class="lede">Your flights are the biggest single cost you can lose. This page works out the cheapest safe way to book for your trip, then shows each airline’s refund rules, India’s refund law, what insurance really covers, and legal ways to keep rupees from leaking.</p></div>';
+  // 1. calculator
+  h+='<div class="card go" id="flCalc"><div class="between"><h3>Which way of booking costs least for you?</h3><span class="tiny muted">'+tripName()+' · '+n+' travellers · '+o.long+'</span></div>';
+  h+='<div class="small">Your main visa country is <b>'+(v.cc?CO[v.cc].n:'—')+'</b>'+(v.cc&&CO[v.cc].ref!=null?', which refused '+CO[v.cc].ref+'% of Indian applicants in 2025':', with no 2025 figure, so the India average of 15.8% is used')+'. The chance for a strong file is usually lower; change it below if you like.</div>';
+  h+='<div class="go-set"><div class="field"><label for="flSaver">Saver fare, return, ₹ each</label><input class="num fl-in" data-k="flSaver" id="flSaver" type="number" min="10000" step="1000" value="'+f.saver+'"></div><div class="field"><label for="flP">Chance of refusal, %</label><input class="num fl-in" data-k="flP" id="flP" type="number" min="0" max="100" step="0.5" value="'+(Math.round(f.p*1000)/10)+'"></div><div class="field"><label for="flPrem">Flex fare costs more by, %</label><input class="num fl-in" data-k="flPrem" id="flPrem" type="number" min="0" max="200" step="5" value="'+S.flPrem+'"></div><div class="field"><label for="flRise">Fare rise if you wait, %</label><input class="num fl-in" data-k="flRise" id="flRise" type="number" min="0" max="100" step="1" value="'+S.flRise+'"></div><div class="field"><label for="flFee">Booking-site fee for the cover, ₹ each</label><input class="num fl-in" data-k="flFee" id="flFee" type="number" min="0" step="100" value="'+S.flFee+'"></div></div>';
+  h+='<div style="display:grid; gap:8px">'+f.rows.map(function(r){ var b=r===f.best; return '<div class="go-opt'+(b?' best':'')+'"><div class="go-ic" style="font-weight:800">'+r.k+'</div><div style="min-width:0"><div class="pills">'+pill(r.t,b?"acc":"")+(b?pill("Lowest expected cost","good"):'')+'</div><div class="tiny muted" style="margin-top:4px">'+r.how+cf(r.cf)+'</div></div><div class="go-num"><b>'+inr(r.extra)+'</b><span class="tiny muted">expected extra cost</span><span class="tiny mono">pay now '+inr(r.up)+'</span><span class="tiny mono">lose if refused '+inr(r.lose)+'</span></div></div>'; }).join('')+'</div>';
+  h+='<p class="tiny muted">Expected extra cost = what each choice costs you on average, compared with magically knowing the visa outcome in advance: the money lost if refused × the chance of refusal, plus the premium or fare rise you pay when you do travel. Flex premiums and fare rises are your estimates; check real fares on the day.'+cf("G")+'</p></div>';
+  // 2. recommended sequence
+  h+='<div class="sec card"><h3>The sequence that loses least</h3><ol class="small" style="padding-left:18px; display:grid; gap:6px; margin-top:6px">'+
+   '<li><b>Hotels first, all with free cancellation.</b> Points bookings (Accor, Marriott) are usually cancellable too. They match the nights in your visa itinerary.</li>'+
+   '<li><b>Flights for the application:</b> a reservation, a refundable fare, or a Saver fare with a booking site’s visa-denial cover (strategies B–D above). Don’t buy a non-refundable ticket before the visa.</li>'+
+   '<li><b>Insurance:</b> buy the Schengen medical policy (€30,000+) dated to your trip. If the visa is refused, cancel it before the start date with the refusal letter for a premium refund.</li>'+
+   '<li><b>Visa granted:</b> buy or confirm the flights. If you booked a Flex fare, consider switching to a cheaper fare only if the saving beats any change fee.</li>'+
+   '<li><b>Book direct for the DGCA 48-hour window:</b> if you buy on the airline’s own site more than 15 days before departure, you can cancel or change free within 48 hours of booking.</li></ol></div>';
+  // 3. airlines
+  var AL=[
+   ["Emirates","Saver / Special","Flex","Flex Plus: free refund (fare difference only)","Free 24-hour fare hold at checkout on tickets issued from 10 Aug 2026. Refund fees were cut to $50 (Saver) and $25 (Flex) only on flights to Dubai.","https://www.emirates.com/in/english/book/","L"],
+   ["Qatar Airways","Lite: no changes or cancellations","Classic: changes for a fee · Convenience: one free change","Comfort: full flexibility","Lite and Classic are poor choices before a visa.","https://www.qatarairways.com/en-in/homepage.html","L"],
+   ["Lufthansa, Swiss, Austrian","Light / Basic: restrictive, high fees","Basic Plus / Green: lower fees on some routes","Flex: refundable free (tickets issued from 3 June 2026)","Flex is the cleanest refundable fare on the Lufthansa Group.","https://www.lufthansa.com/in/en/homepage","L"],
+   ["Air India","Value: non-refundable to Europe (taxes only)","Classic: cancellation fee","Flex: lowest fee","DGCA caps any cancellation penalty at basic fare plus fuel surcharge. Air India nonstops avoid a Gulf connection.","https://www.airindia.com/in/en/book/smart-fares.html","L"],
+   ["Turkish Airlines","EcoFly: no changes or refunds","ExtraFly: changes for a fee, no refund","PrimeFly: refund with a deduction","Check the fare rules for your exact route on turkishairlines.com.","https://www.turkishairlines.com/en-in/any-questions/fare-rules/","G"],
+   ["Etihad, Air France–KLM, British Airways","Cheapest fares usually non-refundable","Mid fares: change fees","Flex fares: refundable","Not checked in detail here; read the fare rules shown before you pay.","https://www.google.com/travel/flights","G"]
+  ];
+  h+='<div class="sec"><h2>Airline refund rules, India to Europe</h2><p class="small muted">From the airlines’ own pages and 2026 announcements. Fare names and fees change; the fare rules shown at checkout win.</p><div class="tbl" style="margin-top:8px"><table class="t"><thead><tr><th>Airline</th><th>Cheapest fare</th><th>Middle fare</th><th>Most flexible</th><th>Worth knowing</th></tr></thead><tbody>'+
+   AL.map(function(a){ return '<tr><td><b>'+a[0]+'</b><div class="tiny">'+src("Official site",a[5])+cf(a[6])+'</div></td><td class="small">'+a[1]+'</td><td class="small">'+a[2]+'</td><td class="small">'+a[3]+'</td><td class="small">'+a[4]+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+   '<p class="tiny muted">Sources: '+src("Emirates, Aug 2026","https://www.emirates.com/media-centre/five-ways-emirates-is-helping-customers-travel-with-greater-confidence/")+' · '+src("Emirates Hold my fare","https://emirates.com/english/book/about-booking-online/hold-my-fare")+' · '+src("Qatar fare families","https://www.qatarairways.com/tradeportal/en-in/news-updates/2025/adjustments-to-fare-attributes.html")+' · '+src("Lufthansa Group refund fees","https://business.lufthansagroup.com/gb/en/news/lufthansa-group-adjusts-refund-fees---and-largely-restores-famil")+' · '+src("Air India Smart Fares","https://www.airindia.com/in/en/book/smart-fares.html")+' · '+src("Turkish fare rules","https://www.turkishairlines.com/en-int/any-questions/fare-rules/")+'</p></div>';
+  // 4. India's rules
+  h+='<div class="sec grid g2"><div class="card"><h3>India’s refund rules (DGCA, from 26 March 2026)</h3><ul class="clean small" style="margin-top:6px">'+
+   '<li><b>48-hour look-in:</b> cancel or change free within 48 hours of booking, if you booked on the airline’s own website or app. For international flights, only when departure is at least 15 days away.'+cf("L")+'</li>'+
+   '<li><b>Taxes always come back:</b> statutory taxes and airport fees (UDF, ADF, PSF) must be refunded on cancellation or no-show, on every fare, including non-refundable promo fares.'+cf("L")+'</li>'+
+   '<li><b>Refunds within about 14 working days.</b> On agent or booking-site tickets, the airline is still responsible for the refund.'+cf("L")+'</li>'+
+   '<li><b>Free name correction within 24 hours</b> on direct bookings.'+cf("L")+'</li>'+
+   '<li>These rules bind airlines selling in India; foreign airlines’ fare rules can still differ, so read them.'+cf("G")+'</li></ul>'+
+   '<p class="tiny muted" style="margin-top:6px">Sources: '+src("Business Today","https://www.businesstoday.in/latest/corporate/story/air-travel-refund-norms-dgca-introduces-48-hour-free-cancellation-window-tightens-refund-timelines-for-airlines-518183-2026-02-26")+' · '+src("SCC Online","https://www.scconline.com/blog/post/2026/02/27/dgca-new-airline-ticket-refund-rules-2026/")+' · '+src("Khaleej Times","https://www.khaleejtimes.com/business/aviation/india-modifies-flight-ticket-refund-rules-sets-deadline-for-airline")+'</p></div>'+
+   '<div class="card"><h3>What a visa refusal costs, item by item</h3><div class="tbl" style="margin-top:8px; border:0"><table class="t" style="min-width:0"><thead><tr><th>Item</th><th>Each</th><th>Back if refused?</th></tr></thead><tbody>'+
+   '<tr><td class="small">Schengen visa fee</td><td class="n">€90 (about '+inr(90*S.fx)+')</td><td class="small" style="color:var(--bad)">No</td></tr>'+
+   '<tr><td class="small">VFS service charge</td><td class="n">about ₹2,000–2,500</td><td class="small" style="color:var(--bad)">No</td></tr>'+
+   '<tr><td class="small">Schengen travel insurance, 2–3 weeks</td><td class="n">about ₹1,500–4,000</td><td class="small" style="color:var(--good)">Yes, if cancelled before the start date with the refusal letter (small fee may apply)</td></tr>'+
+   '<tr><td class="small">Hotels with free cancellation</td><td class="n">—</td><td class="small" style="color:var(--good)">Yes, before the deadline</td></tr>'+
+   '<tr><td class="small">Non-refundable flight</td><td class="n">'+inr(f.saver)+'</td><td class="small" style="color:var(--warn)">Taxes only (about 30%)</td></tr></tbody></table></div>'+
+   '<p class="tiny muted">Fees: visa fee per the Schengen Visa Code (Certain); VFS and insurance ranges are typical 2026 figures (Likely).</p></div></div>';
+  // 5. insurance
+  h+='<div class="sec grid g2"><div class="card"><h3>Insurance: what the small print says</h3><ul class="clean small" style="margin-top:6px">'+
+   '<li><b>Trip cancellation</b> in Indian travel policies pays only for listed causes: your own or a close family member’s illness, injury or death, and similar events. A visa refusal is usually <b>not</b> one of them, and many single-trip plans don’t offer trip cancellation at all.'+cf("L")+'</li>'+
+   '<li><b>Visa-fee reimbursement:</b> some plans (for example HDFC ERGO Explorer) repay the visa fee on refusal, but not if you skipped the interview, had incomplete documents, a criminal record, a past deportation, or misrepresented anything. Agent fees aren’t covered.'+cf("L")+' '+src("Policy summary","https://www.hdfcergo.com/docs/default-source/downloads/cis/cis---hdfc-ergo-explorer.pdf")+'</li>'+
+   '<li><b>Premium refund on refusal:</b> most insurers cancel the Schengen policy and refund the premium if you cancel before the start date and send the refusal letter; after the start date it’s prorated.'+cf("L")+'</li>'+
+   '<li><b>Credit-card cover:</b> complimentary card insurance is usually air accident and baggage only. Check your card’s terms before relying on it for cancellation.'+cf("G")+'</li>'+
+   '<li><b>Before you buy any policy,</b> read three sections: the list of covered cancellation reasons, the exclusions, and the claim documents and deadlines.</li></ul></div>'+
+   '<div class="card"><h3>Booking-site visa-denial covers</h3><ul class="clean small" style="margin-top:6px">'+
+   '<li><b>Cleartrip Visa Denial Cover:</b> full flight refund minus the convenience fee if a tourist, student or business visa is officially refused. Cancel through Cleartrip with “visa rejection” as the reason, at least 24 hours before departure. One 2026 complaint reports a slow refund, so keep records.'+cf("L")+' '+src("Terms","https://www.cleartrip.com/all-offers/visa-denial-cover/")+'</li>'+
+   '<li><b>ixigo Visa Rejection Protection:</b> a paid add-on that refunds airline and ixigo cancellation charges; Indian residents only; cancel at least 24 hours before departure.'+cf("L")+' '+src("Terms","https://www.ixigo.com/vas/visa-rejection-protection")+'</li>'+
+   '<li><b>MakeMyTrip:</b> its visa-rejection refund covers only e-visa fees (up to ₹5,000) and not the airfare, so it doesn’t help with Schengen.'+cf("L")+' '+src("Terms","https://promos.makemytrip.com/visa-rejection-refund-tncs-270325.html")+'</li>'+
+   '<li>Booking-site tickets don’t get the DGCA 48-hour free window, which is for direct bookings only.</li></ul></div></div>';
+  // 6. rupee-loss hacks
+  h+='<div class="sec card"><h3>Legal ways to stop rupees leaking</h3><ul class="clean small" style="margin-top:6px">'+
+   '<li><b>Pay in rupees to an Indian seller.</b> Book on the airline’s India site (for example emirates.com/in, airindia.com/in) or an Indian booking site, in INR. A refund then comes back as the same rupees, with no forex markup either way. If you pay a foreign site in euros or dollars, the refund returns at that day’s rate, and the 1–3.5% markup plus 18% GST on it is usually not given back.'+cf("L")+'</li>'+
+   '<li><b>Refuse “pay in INR” on foreign checkouts</b> (dynamic currency conversion): it’s typically 4–7% worse than your bank’s rate. Pay in the site’s currency instead, ideally with a zero-markup card.'+cf("L")+'</li>'+
+   '<li><b>Book flights and hotels separately,</b> not as an overseas tour package from an Indian operator, to avoid tax collected at source on packages (adjustable in your return, but it locks up cash).'+cf("L")+'</li>'+
+   '<li><b>Never use a fake “dummy ticket”.</b> Submitting false documents is a ground for refusal under the Schengen Visa Code and can stay on your record. A real reservation, a hold, or a refundable or covered fare does the same job legally.'+cf("L")+'</li>'+
+   '<li><b>Keep the refusal letter, booking emails and payment receipts</b> together: every refund and insurance claim asks for them, often within 24–72 hours.'+cf("C")+'</li>'+
+   '<li><b>Last resort:</b> if an airline or site doesn’t refund within the rules, raise a complaint on the government’s AirSewa portal or ask your card issuer about a chargeback.'+cf("G")+'</li></ul>'+
+   '<p class="tiny muted">Sources: '+src("German Embassy advice via OutboundVisa","https://www.outboundvisa.com/blog/schengen-visa-flight-reservation")+' · '+src("Schengen insurance refunds","https://www.schengen-travel.com/en/frequent-questions/schengen-visa-rejected/")+' · '+src("Forex markup and DCC","https://happyfares.in/blog/dcc-pay-in-inr-or-local-currency-flights-2026/")+' · '+src("Business Standard on Cleartrip","https://www.business-standard.com/immigration/worried-about-your-visa-cleartrip-to-refund-full-ticket-cost-on-denial-125091700934_1.html")+'</p></div>';
+  h+='<div class="callout" style="margin-top:14px"><b>Where to compare fares:</b> '+src("Google Flights","https://www.google.com/travel/flights")+' to find the cheapest dates and airlines, then book on the airline’s India site in rupees for the cleanest refund. One-stop flights via the Gulf or Istanbul are usually cheapest; Lufthansa, Air France–KLM and Air India have nonstops from Bangalore and Mumbai to some hubs. See also '+'<a href="#transport">Transport</a> for monthly fare levels and '+'<a href="#visa">Visa</a> for refusal rates.</div>';
+  return h+pager("flights");
+}
+
 /* ================= SUN ================= */
 function sun(c,m){
   var n=MID[m], rad=Math.PI/180;
@@ -2047,7 +2130,7 @@ function hm(h){ if(h==null) return "—"; var H=Math.floor(h), M=Math.round((h-H
 function sunTxt(c,m){ var s=sun(c,m); if(s.polar==="night") return "Polar night"; if(s.polar==="day") return "Midnight sun"; return hm(s.set); }
 
 /* ================= STATE ================= */
-var DEF = {mi:1, day:10, len:14, style:"balanced", pace:"mix", trav:2, trip:"classic", custom:[["paris",4],["interlaken",3],["venice",2],["florence",2],["rome",3]], pay:{}, fx:100, flight:70000, accor:100000, mar:100000, bmin:400000, bmax:600000, chk:{}, filt:"all", sort:"best", autoOpt:true, optMetric:"time", fixFirst:false, fixLast:false, autoNote:false, wxCity:null, wxm:null, goFrom:null, goTo:null, vot:400, goSort:"best", cmBase:null, cmN:null, cmDays:null, cmTrips:1, cmHubP:null, cmBaseP:null, cmOpt:0};
+var DEF = {mi:1, day:10, len:14, style:"balanced", pace:"mix", trav:2, trip:"classic", custom:[["paris",4],["interlaken",3],["venice",2],["florence",2],["rome",3]], pay:{}, fx:100, flight:70000, accor:100000, mar:100000, bmin:400000, bmax:600000, chk:{}, filt:"all", sort:"best", autoOpt:true, optMetric:"time", fixFirst:false, fixLast:false, autoNote:false, wxCity:null, wxm:null, flSaver:null, flPrem:25, flRise:10, flFee:500, flP:null, goFrom:null, goTo:null, vot:400, goSort:"best", cmBase:null, cmN:null, cmDays:null, cmTrips:1, cmHubP:null, cmBaseP:null, cmOpt:0};
 var S = JSON.parse(JSON.stringify(DEF));
 function load(){ try{ var raw=localStorage.getItem("eu-plan-v2"); if(raw){ var o=JSON.parse(raw); for(var k in DEF){ if(o[k]!==undefined) S[k]=o[k]; } } }catch(e){} }
 function save(){ try{ localStorage.setItem("eu-plan-v2", JSON.stringify(S)); }catch(e){} }
@@ -2271,7 +2354,7 @@ function pill(t,cls){ return '<span class="pill '+(cls||'')+'">'+t+'</span>'; }
 function bandBar(v){ var max=Math.max(S.bmax*1.4, v*1.1), z1=S.bmin/max*100, z2=S.bmax/max*100, mk=Math.min(v/max*100,99); return '<div class="band" aria-hidden="true"><div class="zone" style="left:'+z1+'%; width:'+(z2-z1)+'%"></div><div class="mark" style="left:calc('+mk+'% - 2px)"></div></div><div class="between tiny muted mono" style="margin-top:4px"><span>₹0</span><span>Your band '+inr(S.bmin)+'–'+inr(S.bmax)+'</span></div>'; }
 
 /* ================= VIEWS ================= */
-var STEPS = [["home","Start"],["months","Month"],["weather","Weather"],["trips","Trips"],["build","Build your own"],["cities","Cities"],["food","Veg food"],["transport","Transport & luggage"],["budget","Budget"],["visa","Visa"],["money","Money & points"],["plan","Timeline & checklist"]];
+var STEPS = [["home","Start"],["months","Month"],["weather","Weather"],["trips","Trips"],["build","Build your own"],["cities","Cities"],["food","Veg food"],["transport","Transport & luggage"],["budget","Budget"],["visa","Visa"],["flights","Flights & cancellations"],["money","Money & points"],["plan","Timeline & checklist"]];
 
 function viewHome(){
   var st=tripStops(), c=cost(st,S.mi), f=fitScore(st,S.mi), v=c.visaInfo, o=OPTS[S.mi];
@@ -2501,6 +2584,7 @@ function viewCity(id){
 function viewTransport(){
   var h='<div class="vhead"><div class="eyebrow">Step 7 · Transport & luggage</div><h2>Getting there, getting around, and what you can carry</h2><p class="lede">Compare every way between any two places, including cheaper towns to stay in and day trips, then the details on flights, passes and luggage. Fares are typical for booking 1–3 months ahead.</p></div>';
   h+='<div class="sec grid">'+goPlanner()+commuteCalc()+passBlock()+'</div>';
+  h+='<div class="callout" style="margin-top:14px"><b>Booking before the visa?</b> See <a href="#flights">Flights &amp; cancellations</a> for the cheapest safe way to book, airline refund rules and visa-refusal cover.</div>';
   h+='<div class="sec"><h2>Flights from Bangalore and Mumbai</h2><div class="grid g2"><div class="card"><h3>Nonstop options</h3><ul class="clean small"><li><b>Paris</b>: Air France from Bangalore and Mumbai</li><li><b>Amsterdam</b>: KLM from Bangalore and Mumbai</li><li><b>Frankfurt / Munich</b>: Lufthansa from Bangalore and Mumbai (check days by route)</li><li><b>London</b>: British Airways and Air India from both; Virgin from Mumbai</li><li><b>Zurich</b>: Swiss from Mumbai</li></ul><p class="small muted" style="margin-top:6px">Routes and frequencies change. Check Google Flights for your dates.</p></div><div class="card"><h3>One-stop options (often cheaper)</h3><ul class="clean small"><li>Emirates (Dubai), Qatar (Doha), Etihad (Abu Dhabi): reach almost every city on this site</li><li>Turkish Airlines (Istanbul)</li><li>Lufthansa group, Air France–KLM and BA via their hubs</li><li>Book an <b>open-jaw</b> ticket (into one city, out of another) as a multi-city search. It usually costs about the same as a return.</li></ul></div></div>';
   h+='<div class="tbl" style="margin-top:12px"><table class="t"><thead><tr><th>Month</th>'+OPTS.map(function(o){return '<th>'+o.label+'</th>';}).join('')+'</tr></thead><tbody><tr><td><b>Return economy, per person</b></td>'+OPTS.map(function(o){return '<td class="n'+(o.i===S.mi?'" style="font-weight:700; color:var(--accent)':'"')+'>'+inr(S.flight*FLM[o.m])+'</td>';}).join('')+'</tr></tbody></table></div><p class="tiny muted">Based on '+inr(S.flight)+' in a normal month (change it on the Budget step). It peaks in December and April–June because of Indian school holidays, and in late October around Diwali.</p></div>';
   h+='<div class="sec"><h2>Checked baggage on long-haul flights</h2><div class="tbl"><table class="t"><thead><tr><th>Airline</th><th>Economy checked</th><th>Cabin</th><th>Notes</th></tr></thead><tbody>'+
@@ -2540,7 +2624,7 @@ function viewVisa(){
 
 function viewMoney(){
   var c=cost(tripStops(),S.mi);
-  var h='<div class="vhead"><div class="eyebrow">Step 10 · Money & points</div><h2>Liquid savings, investments and points</h2><p class="lede">Visa officers read your savings account first: a steady balance and regular income over 3–6 months. Investments are supporting proof. You don’t need to sell them.</p></div>';
+  var h='<div class="vhead"><div class="eyebrow">Step 11 · Money & points</div><h2>Liquid savings, investments and points</h2><p class="lede">Visa officers read your savings account first: a steady balance and regular income over 3–6 months. Investments are supporting proof. You don’t need to sell them.</p></div>';
   h+='<div class="grid g3"><div class="card">'+pill("Counts most","good")+'<h3 style="margin-top:8px">Savings account</h3><p class="small">Bank-stamped statements for 3–6 months, plus a balance certificate. For this plan, aim to show about <b>'+inr(showBal(c.total))+'</b> combined (a rule of thumb).</p></div><div class="card">'+pill("Strong support")+'<h3 style="margin-top:8px">FDs, mutual funds, demat</h3><p class="small">Attach FD receipts, the mutual fund CAS and your demat holdings. They show roots and wealth you can reach.</p></div><div class="card">'+pill("Red flag","bad")+'<h3 style="margin-top:8px">A sudden big deposit</h3><p class="small">A lump sum just before you apply looks like borrowed money. Move money from investments <b>at least 3 months before you apply</b>, and keep the redemption statement.</p></div></div>';
   h+='<div class="callout" style="margin-top:14px"><b>Your February–April plan fits.</b> Build the balance from February to April 2027. For travel from September, you apply from June, so your statements will show the money already sitting there. For August travel it’s tighter, so keep the redemption proof handy.</div>';
   h+='<div class="sec grid g2"><div class="card"><h3>Accor ALL · about '+Math.round(S.accor/1000)+'k points</h3><ul class="clean small"><li>2,000 points = €40 off the bill, so you have about <b>€'+Math.floor(S.accor/2000)*40+'</b>.</li><li>Central ibis, ibis Styles, Mercure and Novotel hotels cost about €110–230 a night, so the points cover roughly 9–14 nights.</li><li>Strong in Germany, Austria, Czechia, Hungary, France, Spain, Portugal and the Benelux; thin in the Alps, the islands and Croatia.</li><li>Book on a flexible rate directly with Accor. Keep the account active, since points can expire after 12 months with no activity.</li><li>One 2026 report says Accor is testing variable point values, so check your redemption page.</li></ul></div><div class="card"><h3>Marriott Bonvoy · about '+Math.round(S.mar/1000)+'k points</h3><ul class="clean small"><li>Prices change with demand: about 20k–45k points a night at a city Moxy, AC or Courtyard.</li><li><b>Book 5 nights in a row and the 5th is free.</b></li><li>Use them on the most expensive city or dates: Paris, Zurich, Amsterdam, or Munich during Oktoberfest.</li><li>Rough test: if a point is worth about ₹0.6 or more, use points; otherwise pay cash.</li><li>Marriott lets you combine points between two members’ accounts, so pool them.</li></ul></div></div>';
@@ -2563,7 +2647,7 @@ function viewPlan(){
    [fmtD(startDate()),true,"Fly","Allow extra time at the border for EES biometrics."]
   ];
   if(held<0) items[4][0]=ml(apply);
-  var h='<div class="vhead"><div class="eyebrow">Step 11 · Timeline & checklist</div><h2>From now to '+o.long+'</h2><p class="lede">The timeline moves with your chosen month. The packing list follows that month’s weather for your stops. Checklist ticks are saved in this browser only.</p></div>';
+  var h='<div class="vhead"><div class="eyebrow">Step 12 · Timeline & checklist</div><h2>From now to '+o.long+'</h2><p class="lede">The timeline moves with your chosen month. The packing list follows that month’s weather for your stops. Checklist ticks are saved in this browser only.</p></div>';
   h+='<div class="grid g2"><div class="card"><h3>Timeline</h3><div class="tl" style="margin-top:12px">'+items.map(function(t){ var alert=t[3].indexOf("Note:")>-1; return '<div class="tl-item'+(t[1]?' key':'')+(alert?' alert':'')+'"><div class="when">'+t[0]+'</div><h3 style="margin-top:2px">'+t[2]+'</h3><p class="small muted" style="margin-top:3px">'+t[3]+'</p></div>'; }).join('')+'</div></div>';
   var st=tripStops(), m=o.m, minLo=99, maxHi=-99; st.forEach(function(s){ var c=CITIES[s[0]]; minLo=Math.min(minLo,c.lo[m]); maxHi=Math.max(maxHi,c.hi[m]); });
   var pack=["Comfortable walking shoes (you’ll walk 15–20k steps a day)","A light rain jacket or umbrella","Universal adapter (Type C/F works in most of Europe; Switzerland is Type J, the UK Type G)","Daypack, refillable bottle, power bank","Printed copies of the visa, insurance, hotels and return ticket"];
@@ -2619,7 +2703,7 @@ function render(keepScroll){
   var r=route(), v=$("#view"), html;
   if(r.indexOf("trip-")===0) html=viewTrip(r.slice(5));
   else if(r.indexOf("city-")===0) html=viewCity(r.slice(5));
-  else html=({home:viewHome, months:viewMonths, trips:viewTrips, build:viewBuild, cities:viewCities, food:viewFood, transport:viewTransport, budget:viewBudget, visa:viewVisa, money:viewMoney, plan:viewPlan, weather:viewWeather}[r]||viewHome)();
+  else html=({home:viewHome, months:viewMonths, trips:viewTrips, build:viewBuild, cities:viewCities, food:viewFood, transport:viewTransport, budget:viewBudget, visa:viewVisa, money:viewMoney, plan:viewPlan, weather:viewWeather, flights:viewFlights}[r]||viewHome)();
   var y=window.scrollY; v.innerHTML=html; if(keepScroll) window.scrollTo(0,y);
   var cur=r.indexOf("trip-")===0?"trips":r.indexOf("city-")===0?"cities":r;
   $("#steps").innerHTML=STEPS.map(function(s,k){ return '<a href="#'+s[0]+'"'+(s[0]===cur?' aria-current="page"':'')+'><b>'+k+'</b>'+s[1]+'</a>'; }).join('');
@@ -2681,6 +2765,7 @@ function init(){
   });
   document.addEventListener("change", function(e){ var t=e.target;
     if(t.id==="goFrom"||t.id==="goTo"){ S[t.id]=t.value; save(); render(true); return; }
+    if(t.classList&&t.classList.contains("fl-in")){ var fk=t.dataset.k, fv=+t.value; if(!isFinite(fv)) return; S[fk]=fv; save(); render(true); return; }
     if(t.id==="goVot"){ S.vot=Math.max(0,+t.value||0); save(); render(true); return; }
     if(t.id==="goSort"){ S.goSort=t.value; save(); render(true); return; }
     if(t.classList&&t.classList.contains("cm-in")){ var k=t.dataset.k, val=t.value;
@@ -2693,6 +2778,6 @@ function init(){
   render(false);
 }
 if(HAS_DOM) init();
-if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX,passPlan:passPlan,passBlock:passBlock,bookLinks:bookLinks};
+if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX,passPlan:passPlan,passBlock:passBlock,bookLinks:bookLinks,viewFlights:viewFlights,flStrategies:flStrategies};
 })();
 </script>
