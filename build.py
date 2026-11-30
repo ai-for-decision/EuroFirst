@@ -1,12 +1,15 @@
 """Build index.html (a standalone page for GitHub Pages) from src/planner.html.
 
 src/planner.html is written as a page fragment (title, styles, body content, script).
-This wraps it in a full HTML document. Run:  python3 build.py
+This wraps it in a full HTML document. Run:  python3 build.py  (or: python3 build.py src/planner-v2.html v2/index.html)
 """
 from pathlib import Path
+import sys
 
 root = Path(__file__).parent
-src = (root / "src" / "planner.html").read_text(encoding="utf-8")
+src_path = root / (sys.argv[1] if len(sys.argv) > 1 else "src/planner.html")
+out_path = root / (sys.argv[2] if len(sys.argv) > 2 else "index.html")
+src = src_path.read_text(encoding="utf-8")
 cut = src.index("</style>") + len("</style>")
 head, body = src[:cut], src[cut:]
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
@@ -26,5 +29,6 @@ doc = (
     "<meta name=\"description\" content=\"Interactive first-trip Europe planner: months, trips, day-by-day itineraries, veg food, transport, budget and visa.\">\n"
     + icon + "\n" + base + "\n" + head + "\n</head>\n<body>\n" + body + "\n</body>\n</html>\n"
 )
-(root / "index.html").write_text(doc, encoding="utf-8")
-print("wrote index.html", len(doc), "bytes")
+out_path.parent.mkdir(parents=True, exist_ok=True)
+out_path.write_text(doc, encoding="utf-8")
+print("wrote", out_path.relative_to(root), len(doc), "bytes")
