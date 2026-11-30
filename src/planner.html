@@ -919,6 +919,241 @@ city("chania","Chania (Crete)","GR",35.51,24.02,2,[16,16,18,21,25,29,31,31,28,25
   {s:"E",t:"Balos or Elafonisi",mo:[5,6,7,8,9,10],am:"Out by 8:00 by bus, boat or car.",pm:"Lagoon swimming and pink sand.",ev:"Back to Chania.",g:"nature",alt:{s:"L",t:"Akrotiri monasteries",am:"Agia Triada monastery.",pm:"Seitan Limania cove.",ev:"Back to town.",g:"offbeat"}}
  ]});
 
+city("garmisch","Garmisch-Partenkirchen","DE",47.49,11.10,1,[2,4,8,12,17,20,22,22,18,14,7,3],[-7,-6,-2,1,6,9,11,11,8,4,-2,-6],"322233333313",120,"alpine",["nature","alps","winter"],1,0,{
+ fly:"Fly to Munich, then 1 h 25 by regional train (Bayern-Ticket or Deutschlandticket valid).",
+ arr:"Partenkirchen’s painted houses on Ludwigstrasse, with the Zugspitze massif above.",
+ stay:"Near the station or in Partenkirchen. Hotel guests usually get a guest card with free local buses; check with your hotel.",
+ local:"Local buses; the Zugspitze cogwheel railway leaves from beside the main station.",
+ food:"Bavarian inns, mountain cheese, and Kaiserschmarrn (contains egg).",
+ hidden:["Partnach Gorge","The Eibsee lake loop","The Kramerplateauweg balcony walk","Mittenwald, the violin-makers’ village"],
+ exclusive:"Germany’s highest peak: up the Zugspitze by cogwheel train, down by cable car to the Eibsee.",
+ trips:"Zugspitze 1 h 15 · Partnach Gorge 30 min on foot · Mittenwald 20 min · Innsbruck 1 h 20 · Linderhof 40 min",
+ season:[{m:[12,1,2,3],t:"Ski season on the Zugspitze and the Garmisch Classic slopes"},{m:[6,7,8,9],t:"Alpine hiking, and the Eibsee for swimming"},{m:[11],t:"Between seasons: some lifts close for maintenance in late November"}],
+ days:[
+  {s:"E",t:"Zugspitze and the Eibsee",am:"Out by 8:00 on the cogwheel railway to the glacier, then the summit.",pm:"Cable car down to the Eibsee and the lake loop (7 km).",ev:"Dinner in Partenkirchen.",g:"nature exclusive",b:"Zugspitze round trip about €70."},
+  {s:"L",t:"Partnach Gorge and Partenkirchen",am:"Walk from the ski stadium into the Partnach Gorge (icicles in winter).",pm:"Ludwigstrasse’s painted houses and cafés.",ev:"A Bavarian inn.",g:"nature"},
+  {s:"E",t:"Innsbruck or Mittenwald",am:"Train via Mittenwald to Innsbruck (1 h 20).",pm:"The Golden Roof, then the Nordkette cable car above the city.",ev:"Back by train.",g:"trip"},
+  {s:"L",t:"Linderhof Palace",am:"Bus or car to Linderhof (about 40 min).",pm:"Ludwig II’s smallest palace and its grotto (park buildings shut in winter).",ev:"Oberammergau’s painted houses on the way back.",g:"exclusive trip"}
+ ]});
+
+city("fussen","Füssen","DE",47.57,10.70,1,[2,4,8,13,17,21,23,23,19,14,7,3],[-7,-6,-2,1,6,9,11,11,7,4,-1,-5],"112233333213",105,"alpine",["nature","alps","winter","value"],0,0,{
+ fly:"Fly to Munich, then about 2 h by regional train.",
+ arr:"The old town and the Lech river, with the castles a short bus ride away.",
+ stay:"The old town or near the station. Overnight guests get the Füssen Card with free local buses.",
+ local:"Buses 73 and 78 to Hohenschwangau for the castles, and to the Tegelberg cable car.",
+ food:"Bavarian inns and Allgäu cheese.",
+ hidden:["The Lechfall waterfall","Hopfensee lake","The Alpsee loop below the castles","St Mang monastery"],
+ exclusive:"Staying here means you catch Neuschwanstein’s first timed tour, before the day-trippers arrive from Munich.",
+ trips:"Neuschwanstein 10 min by bus · Tegelberg cable car 15 min · Wieskirche 45 min · Reutte (Austria) 25 min",
+ season:[{m:[12,1,2],t:"Snowy castles; the Marienbrücke can close in snow and ice"},{m:[9,10],t:"Golden larches and clear lakes"}],
+ days:[
+  {s:"E",t:"Neuschwanstein first",am:"First bus to Hohenschwangau and the first timed tour of Neuschwanstein.",pm:"Hohenschwangau castle, then the Alpsee loop.",ev:"Back to Füssen’s old town.",g:"exclusive",b:"Book timed tickets on hohenschwangau.de."},
+  {s:"L",t:"Lakes and the Lechfall",am:"The Lechfall waterfall and gorge.",pm:"Hopfensee lakeside walk.",ev:"Allgäu cheese dinner.",g:"nature"},
+  {s:"L",t:"Wieskirche",am:"Bus to the Wieskirche, a UNESCO rococo church in a meadow.",pm:"Tegelberg cable car on a clear day.",ev:"Back to town.",g:"trip offbeat"}
+ ]});
+
+city("lindau","Lindau (Lake Constance)","DE",47.55,9.68,1,[3,5,10,14,19,22,24,24,20,14,8,4],[-2,-2,1,4,8,12,14,14,10,6,2,-1],"111233333212",120,"central",["nature","alps"],0,0,{
+ fly:"Fly to Zurich or Munich, then about 2 h by train.",
+ arr:"The harbour entrance with the Bavarian lion and the lighthouse, the Alps across the lake.",
+ stay:"On the island old town, or on the mainland side for better value.",
+ local:"Walk the island; lake boats in season; trains to Bregenz (10 min).",
+ food:"Lake-region cheese, Dinnele flatbreads, and lake fish (not vegetarian).",
+ hidden:["Mainau, the flower island (by boat)","Bregenz and the Pfänder cable car (Austria)","Meersburg castle","The island’s old lanes"],
+ exclusive:"The Pfänder cable car above Bregenz, with a view over the lake into three countries.",
+ trips:"Bregenz 10 min · Mainau 1 h 30 by boat · Meersburg 1 h 30 · St. Gallen 50 min",
+ season:[{m:[4,5,6,7,8,9,10],t:"Lake boats run often; Mainau’s gardens in bloom"},{m:[11,12],t:"Harbour Christmas market"}],
+ days:[
+  {s:"L",t:"Island town and harbour",am:"The old town hall and lanes.",pm:"The harbour, lion and lighthouse.",ev:"Sunset over the lake.",g:"city"},
+  {s:"E",t:"Bregenz and the Pfänder",am:"Train or boat to Bregenz (10 min).",pm:"The Pfänder cable car.",ev:"Back to Lindau.",g:"nature trip"},
+  {s:"L",t:"Mainau flower island",mo:[4,5,6,7,8,9,10],am:"Boat across the lake.",pm:"Gardens and the butterfly house.",ev:"Back by boat or train.",g:"nature",alt:{s:"L",t:"Meersburg",am:"Train and ferry to Meersburg.",pm:"The old castle and terraced lanes.",ev:"Back to Lindau.",g:"trip"}}
+ ]});
+
+city("rothenburg","Rothenburg ob der Tauber","DE",49.38,10.18,1,[3,5,10,15,19,22,24,24,19,14,8,4],[-3,-3,0,3,7,11,12,12,9,5,1,-2],"111233323213",110,"central",["city","winter"],0,0,{
+ fly:"Fly to Frankfurt or Munich, then a train changing at Steinach (about 2 h 30–3 h).",
+ arr:"The Plönlein corner and the town-wall walk at dusk.",
+ stay:"Inside the walls: small family hotels and guesthouses.",
+ local:"Walk; the station is 10 minutes from the walls. Trains change at Steinach.",
+ food:"Franconian wine and Schneeballen pastries (made with egg).",
+ hidden:["The covered town-wall walk","The Castle Garden view over the Tauber valley","The Night Watchman’s evening tour","The Medieval Crime Museum"],
+ exclusive:"The Night Watchman’s tour after dark through the medieval lanes.",
+ trips:"Würzburg 1 h 10 · Nuremberg 1 h 30 · Dinkelsbühl 45 min by bus",
+ season:[{m:[11,12],t:"The Reiterlesmarkt, one of Germany’s prettiest small Christmas markets (from about 19 Nov 2027)"}],
+ days:[
+  {s:"L",t:"Walls and Market Square",am:"The town-wall walk.",pm:"Market Square, the town hall tower, the Plönlein.",ev:"The Night Watchman’s tour.",g:"city exclusive"},
+  {s:"L",t:"Tauber valley",am:"Castle Garden and the path down to the Tauber.",pm:"St James’s Church and its carved altar.",ev:"Franconian wine.",g:"nature offbeat"}
+ ]});
+
+city("wurzburg","Würzburg","DE",49.79,9.94,1,[4,6,11,16,20,24,26,26,21,15,9,5],[-2,-2,1,4,8,12,14,13,10,6,2,-1],"111233333223",110,"central",["city","nature"],2,1,{
+ fly:"Fly to Frankfurt, then about 1 h 10 by ICE.",
+ arr:"A glass of Franconian wine on the Old Main Bridge at sunset, the local ritual.",
+ stay:"The old town between the Residence and the river.",
+ local:"Walk and trams.",
+ food:"Franconian Silvaner wine, wine taverns, Bratwurst (meat).",
+ hidden:["Marienberg Fortress gardens","The Käppele pilgrimage church view","Juliusspital wine cellars","The Hofgarten"],
+ exclusive:"The Residence’s grand staircase under Tiepolo’s ceiling fresco, one of the largest ever painted.",
+ trips:"Rothenburg 1 h 10 · Bamberg 1 h · Volkach wine villages 45 min",
+ season:[{m:[9,10],t:"Wine harvest and festivals in the Franconian villages"},{m:[11,12],t:"Christmas market around the Marienkapelle"}],
+ days:[
+  {s:"L",t:"Residence and Old Main Bridge",am:"The Residence and its court garden.",pm:"The old town and the cathedral.",ev:"Wine on the Old Main Bridge at sunset.",g:"city exclusive"},
+  {s:"L",t:"Fortress and wine",am:"Up to Marienberg Fortress.",pm:"A tasting at the Juliusspital or Bürgerspital cellars.",ev:"A wine tavern.",g:"offbeat"}
+ ]});
+
+city("bamberg","Bamberg","DE",49.89,10.89,1,[3,5,10,15,20,23,25,25,20,14,8,4],[-3,-3,0,3,8,11,13,13,9,5,1,-2],"111233323223",105,"central",["city","value"],1,0,{
+ fly:"Fly to Munich or Frankfurt, then about 2 h by ICE via Nuremberg.",
+ arr:"The Old Town Hall standing in the river, then a smoked-beer tavern.",
+ stay:"The old town or near the station; good value.",
+ local:"Walk; city buses.",
+ food:"Rauchbier (smoked beer), Franconian cheese plates, Schäufele (pork).",
+ hidden:["Little Venice fishermen’s houses","The Rose Garden at the New Residence","Michaelsberg Abbey view","The beer cellars on the Stephansberg"],
+ exclusive:"Rauchbier poured straight from the barrel at Schlenkerla, a tavern in use for centuries.",
+ trips:"Nuremberg 40 min · Würzburg 1 h · Franconian Switzerland 45 min",
+ season:[{m:[11,12],t:"A town-wide nativity-scene trail and Christmas market"},{m:[5,6,7,8,9],t:"Beer cellars open on the hills"}],
+ days:[
+  {s:"L",t:"Old Town Hall and cathedral",am:"The Old Town Hall and the cathedral.",pm:"The New Residence and its rose garden.",ev:"Schlenkerla.",g:"city exclusive"},
+  {s:"L",t:"Little Venice and the hills",am:"Little Venice along the river.",pm:"Michaelsberg and the Stephansberg cellars.",ev:"A beer cellar or tavern.",g:"offbeat"}
+ ]});
+
+city("regensburg","Regensburg","DE",49.02,12.10,1,[2,4,10,15,20,23,25,25,20,14,7,3],[-5,-4,-1,3,8,11,13,13,9,5,0,-3],"111233323223",105,"central",["city","value","winter"],1,1,{
+ fly:"Fly to Munich, then about 1 h 30 by train.",
+ arr:"The Stone Bridge over the Danube, beside the historic sausage kitchen.",
+ stay:"The UNESCO old town; good value.",
+ local:"Walk; buses for Walhalla.",
+ food:"Bavarian inns, and the famous sausage kitchen (meat).",
+ hidden:["Walhalla, a temple above the Danube","Thurn und Taxis palace","The medieval patrician towers","The Danube Gorge to Weltenburg Abbey"],
+ exclusive:"The Romantic Christmas market in the courtyard of the Thurn und Taxis palace.",
+ trips:"Walhalla 30 min · Weltenburg Abbey and the Danube Gorge 1 h · Nuremberg 1 h · Munich 1 h 30",
+ season:[{m:[11,12],t:"The Romantic market at Thurn und Taxis palace (from about 19 Nov 2027)"},{m:[4,5,6,7,8,9,10],t:"Boats through the Danube Gorge to Weltenburg Abbey"}],
+ days:[
+  {s:"L",t:"Old town and Stone Bridge",am:"The cathedral and the old town.",pm:"The Stone Bridge and the patrician towers.",ev:"A Danube-side dinner.",g:"city"},
+  {s:"E",t:"Danube Gorge and Weltenburg",mo:[4,5,6,7,8,9,10],am:"Train and bus to Kelheim.",pm:"Boat through the Danube Gorge to Weltenburg Abbey and its brewery.",ev:"Back to Regensburg.",g:"nature exclusive",alt:{s:"L",t:"Walhalla",am:"Bus to Walhalla above the Danube.",pm:"Thurn und Taxis palace.",ev:"Christmas market or old-town tavern.",g:"offbeat"}}
+ ]});
+
+city("heidelberg","Heidelberg","DE",49.41,8.69,1,[5,7,12,17,21,24,27,26,21,15,9,5],[-1,0,2,5,9,13,15,14,11,7,3,0],"111233323223",120,"central",["city","nature"],2,1,{
+ fly:"Fly to Frankfurt (Lufthansa nonstop from India), then about 1 h by train.",
+ arr:"The Old Bridge at sunset, with the castle ruin glowing above the Neckar.",
+ stay:"The Altstadt, or Bergheim near the station.",
+ local:"Walk; trams and buses. A funicular climbs to the castle.",
+ food:"Student pubs, Flammkuchen, Studentenkuss chocolates.",
+ hidden:["The Philosophers’ Walk across the river","The Student Prison","Königstuhl by funicular","A Neckar boat to Neckarsteinach"],
+ exclusive:"The castle illuminations with fireworks over the Neckar, on one evening each in June, July and September.",
+ trips:"Schwetzingen palace 25 min · Speyer 50 min · Frankfurt 1 h · Strasbourg about 1 h 45",
+ season:[{m:[11,12],t:"Christmas markets across the old town and an ice rink at Karlsplatz"},{m:[6,7,9],t:"Castle illuminations with fireworks (one evening each)"}],
+ days:[
+  {s:"L",t:"Castle and old town",am:"Funicular to the castle and the Great Barrel.",pm:"The old town, the Student Prison and the Old Bridge.",ev:"A student pub.",g:"city"},
+  {s:"L",t:"Philosophers’ Walk and Königstuhl",am:"Across the Old Bridge and up the Philosophers’ Walk.",pm:"Funicular up the Königstuhl.",ev:"Sunset over the Neckar.",g:"nature"},
+  {s:"L",t:"Schwetzingen and Speyer",am:"Schwetzingen palace gardens (25 min).",pm:"Speyer’s Romanesque cathedral.",ev:"Back to Heidelberg.",g:"trip"}
+ ]});
+
+city("frankfurt","Frankfurt","DE",50.11,8.68,1,[5,7,12,17,21,24,26,26,21,15,9,5],[0,0,3,6,10,13,15,15,11,7,3,1],"111223323222",140,"city",["city"],2,2,{
+ fly:"Nonstop from Bangalore and Mumbai on Lufthansa and Air India. The airport has its own long-distance train station.",
+ arr:"The Römerberg square, then across the Main to Sachsenhausen’s apple-wine taverns.",
+ stay:"Near the Römer or the main station (busy at night), or Sachsenhausen. Accor and Marriott are both strong.",
+ local:"U-Bahn, S-Bahn and trams; the airport is 12 minutes away by S-Bahn.",
+ food:"Apfelwein, Handkäs cheese, Grüne Soße.",
+ hidden:["The Main Tower viewing platform","Kleinmarkthalle food hall","The Museumsufer","The Palmengarten"],
+ exclusive:"Apple wine in a Sachsenhausen tavern, poured from a grey stoneware jug.",
+ trips:"Heidelberg 1 h · Rüdesheim and the Rhine Valley 1 h · Würzburg 1 h 10 · Cologne 1 h",
+ season:[{m:[11,12],t:"One of Germany’s largest Christmas markets, on the Römerberg"}],
+ days:[
+  {s:"L",t:"Old town and Main Tower",am:"The Römerberg and the cathedral.",pm:"Kleinmarkthalle, then the Main Tower view.",ev:"Apple wine in Sachsenhausen.",g:"city"},
+  {s:"E",t:"Rhine Valley from Rüdesheim",mo:[4,5,6,7,8,9,10],am:"Train to Rüdesheim (1 h).",pm:"Boat past the Lorelei to St. Goar, castles on both banks.",ev:"Train back.",g:"trip nature",alt:{s:"L",t:"Heidelberg day",am:"Train to Heidelberg (1 h).",pm:"Castle and old town.",ev:"Back to Frankfurt.",g:"trip"}}
+ ]});
+
+city("cologne","Cologne","DE",50.94,6.96,1,[5,6,10,15,19,22,24,24,20,15,9,6],[0,0,2,5,9,12,14,14,11,7,3,1],"112233323223",125,"central",["city","winter"],2,2,{
+ fly:"Fly one stop to Cologne-Bonn or Düsseldorf, or nonstop to Frankfurt and take the ICE (about 1 h).",
+ arr:"The cathedral lit up at dusk, then a Kölsch in an old-town brewery tavern.",
+ stay:"Near the cathedral and the main station, or the Belgian Quarter. Accor and Marriott are both strong.",
+ local:"KVB trams and buses; the centre is walkable.",
+ food:"Kölsch beer, Halve Hahn (a cheese roll), Reibekuchen (potato fritters, usually with egg).",
+ hidden:["The cathedral’s south tower climb (533 steps)","Belgian Quarter cafés","The Rhine cable car","The Chocolate Museum"],
+ exclusive:"Cologne Carnival: the street festival peaks from Weiberfastnacht on Thursday to the Rose Monday parade in February.",
+ trips:"Bonn 25 min · Düsseldorf 25 min · Aachen 40 min · Koblenz and the Rhine Valley 1 h",
+ season:[{m:[11,12],t:"Seven Christmas markets, including one beneath the cathedral"},{m:[2],t:"Carnival, from Weiberfastnacht to the Rose Monday parade"}],
+ days:[
+  {s:"L",t:"Cathedral and old town",am:"The cathedral, then the south tower climb.",pm:"The old town and the Rhine promenade.",ev:"Kölsch in a brewery tavern.",g:"city"},
+  {s:"E",t:"Rhine Valley castles",mo:[4,5,6,7,8,9,10],am:"Train to Koblenz (1 h).",pm:"Boat from Boppard past the Lorelei.",ev:"Train back.",g:"trip nature",alt:{s:"L",t:"Bonn and Beethoven",am:"Train to Bonn (25 min).",pm:"Beethoven’s birthplace and the old town.",ev:"Back to Cologne.",g:"trip"}},
+  {s:"L",t:"Museums and the Belgian Quarter",am:"Museum Ludwig or the Chocolate Museum.",pm:"Belgian Quarter cafés and shops.",ev:"The Rhine cable car at sunset (April–October).",g:"offbeat"}
+ ]});
+
+city("hamburg","Hamburg","DE",53.55,9.99,1,[4,5,9,13,18,21,23,23,19,14,8,5],[0,0,2,4,8,11,14,13,11,7,3,1],"111233333212",140,"city",["city"],2,2,{
+ fly:"One stop via a Gulf hub, Istanbul, or Frankfurt or Munich.",
+ arr:"The Speicherstadt warehouses lit up at dusk, then the free Elbphilharmonie Plaza.",
+ stay:"Around the Binnenalster, St. Georg near the station, or HafenCity. Accor and Marriott are both strong.",
+ local:"U-Bahn and S-Bahn; harbour ferries are part of the public transport network.",
+ food:"Franzbrötchen pastries, Fischbrötchen (fish), vegan cafés in the Schanzenviertel.",
+ hidden:["The Elbphilharmonie Plaza (free)","Miniatur Wunderland","Planten un Blomen park","The Old Elbe Tunnel"],
+ exclusive:"A concert in the Elbphilharmonie’s main hall, or the harbour view from its Plaza.",
+ trips:"Lübeck 45 min · Lüneburg 30 min · Bremen 1 h · Berlin 1 h 45",
+ season:[{m:[11,12],t:"Christmas markets at the town hall and on the Jungfernstieg"},{m:[5,6,7,8,9],t:"Harbour beaches and the Alster lake"}],
+ days:[
+  {s:"L",t:"Speicherstadt and Elbphilharmonie",am:"The Speicherstadt and HafenCity.",pm:"The Elbphilharmonie Plaza and a harbour ferry (line 62).",ev:"A concert, or St. Pauli.",g:"city exclusive"},
+  {s:"L",t:"Wunderland and the Alster",am:"Miniatur Wunderland (book a slot).",pm:"A walk around the Binnenalster.",ev:"Schanzenviertel dinner.",g:"city"},
+  {s:"E",t:"Lübeck",am:"Train to Lübeck (45 min).",pm:"The Holsten Gate and brick Gothic old town.",ev:"Back to Hamburg.",g:"trip"}
+ ]});
+
+city("dresden","Dresden","DE",51.05,13.74,1,[3,5,10,15,20,23,25,25,20,14,8,4],[-3,-3,0,3,8,11,13,13,9,5,1,-2],"111233323223",110,"central",["city","winter"],2,2,{
+ fly:"Fly one stop to Dresden, or to Berlin or Prague and take the train (2 h 15).",
+ arr:"The Frauenkirche and the Brühl Terrace above the Elbe at dusk.",
+ stay:"The old town near the Frauenkirche, or the lively Neustadt.",
+ local:"Trams; most sights are walkable.",
+ food:"Potato soup, Pfunds Molkerei cheeses, Eierschecke cake (egg).",
+ hidden:["The Kunsthofpassage courtyards in the Neustadt","Pfunds Molkerei, ‘the world’s most beautiful dairy shop’","The Loschwitz bridge and funicular","The Großer Garten"],
+ exclusive:"The Striezelmarkt, Germany’s oldest Christmas market (since 1434).",
+ trips:"Saxon Switzerland and the Bastei 40 min · Meissen 40 min · Moritzburg 30 min · Prague 2 h 15",
+ season:[{m:[11,12],t:"The Striezelmarkt, Germany’s oldest Christmas market (from about 24 Nov 2027)"}],
+ days:[
+  {s:"L",t:"Old town and the Zwinger",am:"The Zwinger and the Old Masters gallery.",pm:"The Frauenkirche and the Brühl Terrace.",ev:"Semperoper, or the Striezelmarkt in Advent.",g:"city"},
+  {s:"E",t:"The Bastei and Saxon Switzerland",am:"Out by 8:30. S-Bahn to Rathen (40 min), ferry across the Elbe.",pm:"Climb to the Bastei bridge and its sandstone towers.",ev:"Back to Dresden.",g:"nature exclusive"},
+  {s:"L",t:"Neustadt and Meissen",am:"Meissen’s porcelain works and castle (40 min).",pm:"The Neustadt’s Kunsthofpassage.",ev:"Neustadt bars.",g:"offbeat"}
+ ]});
+
+city("innsbruck","Innsbruck","AT",47.27,11.39,1,[3,6,12,16,21,24,26,25,21,16,9,3],[-6,-4,0,4,8,11,13,13,9,5,0,-4],"322233333313",130,"alpine",["city","nature","alps","winter"],1,1,{
+ fly:"Fly to Munich (about 1 h 45 by train) or Innsbruck via Vienna or Frankfurt.",
+ arr:"The Golden Roof and the colourful houses along the Inn, with mountains straight above.",
+ stay:"The old town or near the station. Overnight guests get a Welcome Card with free local buses.",
+ local:"Trams and buses; the Hungerburg funicular starts at the edge of the old town.",
+ food:"Tyrolean inns, Kaspressknödel, alpine cheese.",
+ hidden:["The Nordkette cable car from the city centre","Ambras Castle","The Bergisel ski jump","Hall in Tirol’s old town"],
+ exclusive:"From the old town to 2,256 m in about 25 minutes on the Nordkette cable cars.",
+ trips:"Nordkette 25 min · Swarovski Crystal Worlds 20 min · Hall in Tirol 15 min · Stubai Glacier 1 h · Munich 1 h 45",
+ season:[{m:[11,12],t:"Christmas markets in the old town"},{m:[12,1,2,3],t:"Skiing right above the city"},{m:[6,7,8,9],t:"Alpine hikes from the Nordkette"}],
+ days:[
+  {s:"L",t:"Old town and Hofburg",am:"The Golden Roof and the Hofburg.",pm:"The Hofkirche and the Inn riverside.",ev:"A Tyrolean inn.",g:"city"},
+  {s:"E",t:"Nordkette",am:"Funicular and cable cars to Hafelekar (2,256 m).",pm:"Back down via the Alpine Zoo.",ev:"The Bergisel ski jump at sunset.",g:"nature exclusive"},
+  {s:"L",t:"Ambras and Hall in Tirol",am:"Ambras Castle and its Renaissance hall.",pm:"Hall in Tirol’s medieval old town.",ev:"Back to Innsbruck.",g:"offbeat"}
+ ]});
+
+city("hallstatt","Hallstatt","AT",47.56,13.65,1,[1,4,9,14,19,22,24,24,19,14,7,2],[-5,-4,-1,3,7,11,13,13,9,5,0,-3],"112233333212",160,"alpine",["nature","alps"],0,0,{
+ fly:"Fly to Salzburg or Vienna, then the train via Attnang-Puchheim (and the little ferry), or a bus via Bad Ischl.",
+ arr:"The lakeside village at dusk, after the day visitors have gone.",
+ stay:"Few rooms in the village, so book early, or stay more cheaply in Obertraun or Bad Goisern nearby.",
+ local:"Walk. The train station is across the lake (small ferry). Buses to Bad Ischl and Gosau.",
+ food:"Lake char (fish), Kasnocken (made with egg), mountain cheese.",
+ hidden:["Obertraun and the Dachstein ice caves","The Gosau lakes","The bone house (Beinhaus)","The quiet Lahn quarter"],
+ exclusive:"Staying overnight: early morning and evening, when the coaches have gone, the village is silent.",
+ trips:"Dachstein caves 20 min · Gosausee 30 min · Bad Ischl 30 min · Salzburg 2 h",
+ season:[{m:[5,6,7,8,9,10],t:"The Dachstein ice caves and Five Fingers platform open (roughly May to October)"},{m:[11,12,1,2,3],t:"Quiet and misty, snow possible; check winter opening days for the salt mine"}],
+ days:[
+  {s:"L",t:"Village and salt mine",am:"The postcard viewpoint at dawn, then the lakefront.",pm:"The funicular, Skywalk and salt mine.",ev:"Evening calm by the lake.",g:"nature exclusive",b:"Salt mine with funicular about €49."},
+  {s:"E",t:"Dachstein",mo:[5,6,7,8,9,10],am:"Bus to Obertraun and the Dachstein cable car.",pm:"The ice cave and the Five Fingers platform.",ev:"Back to Hallstatt.",g:"nature",alt:{s:"L",t:"Bad Ischl",am:"Bus to Bad Ischl (30 min).",pm:"The Kaiservilla and the thermal baths.",ev:"Back to Hallstatt.",g:"trip"}}
+ ]});
+
+city("brussels","Brussels","BE",50.85,4.35,1,[6,7,11,15,19,22,24,24,20,15,10,6],[1,1,3,5,9,12,14,14,11,8,4,2],"111223323223",130,"city",["city"],2,2,{
+ fly:"One stop to Brussels; Eurostar links Brussels with Paris (1 h 25), Amsterdam and London.",
+ arr:"The Grand-Place lit up at night, then fries from a friterie.",
+ stay:"Around the Grand-Place and Sainte-Catherine, or near Brussels-Midi for trains. Accor and Marriott are both strong.",
+ local:"Metro, trams and buses; tap a contactless card.",
+ food:"Fries, chocolate, waffles (egg), Trappist beers.",
+ hidden:["The comic-strip murals","Sablon’s chocolatiers","The Atomium","Horta’s Art Nouveau houses"],
+ exclusive:"Winter Wonders: the Grand-Place light show with the giant Christmas tree.",
+ trips:"Ghent 35 min · Bruges 1 h · Antwerp 40 min · Waterloo 30 min",
+ season:[{m:[11,12],t:"Winter Wonders: markets and a light show on the Grand-Place"},{m:[8],t:"The biennial Flower Carpet on the Grand-Place (even-numbered years)"}],
+ days:[
+  {s:"L",t:"Grand-Place and the galleries",am:"The Grand-Place and the Royal Galleries.",pm:"The Sablon and the Mont des Arts view.",ev:"Fries and a Trappist beer.",g:"city"},
+  {s:"E",t:"Ghent",am:"Train to Ghent (35 min).",pm:"The Graslei, Gravensteen castle and the Ghent Altarpiece.",ev:"Back to Brussels.",g:"trip"},
+  {s:"L",t:"Atomium and Art Nouveau",am:"The Atomium.",pm:"Horta House and the Saint-Gilles Art Nouveau streets.",ev:"Sainte-Catherine for dinner.",g:"offbeat"}
+ ]});
+
 city("zurich","Zurich","CH",47.37,8.54,1,[3,5,10,14,19,22,24,24,19,14,8,4],[-2,-2,1,4,8,12,14,13,10,6,2,-1],"111223333212",230,"alpine",["city"],2,2,{
  fly:"Nonstop from Mumbai on Swiss (about 9 h). One stop from Bangalore.",
  arr:"Old-town lanes, then the Lindenhof view and the lake at sunset.",
@@ -1267,6 +1502,21 @@ city("tromso","Tromsø (Arctic)","NO",69.65,18.96,1,[-2,-2,0,3,7,12,15,14,10,4,1
 
 /* ================= VEG (NO EGG) + MUST-DO ================= */
 var VEG = {
+ garmisch:{t:["Mountain cheese plates with bread","Bratkartoffeln (fried potatoes) with a salad","Pretzels and Obatzda"],s:["Inns on Ludwigstrasse"],x:["Weisswurst and Schweinshaxe (pork)","Spätzle, Knödel and Kaiserschmarrn (egg)"]},
+ fussen:{t:["Allgäu cheese plates","Bratkartoffeln with a salad","Pretzels and Obatzda"],s:["Old-town inns"],x:["Weisswurst and Schweinshaxe (pork)","Spätzle, Knödel and Kaiserschmarrn (egg)"]},
+ lindau:{t:["Dinnele flatbread with cheese and onion","Lake-region cheese plates","Pretzels"],s:["Island cafés"],x:["Lake fish (Felchen)","Käsespätzle (egg)"]},
+ rothenburg:{t:["Potato soup (ask for vegetable stock)","Franconian wine with a cheese board","Pretzels"],s:["Wine taverns inside the walls"],x:["Schneeballen pastries (egg)","Bratwurst"]},
+ wurzburg:{t:["Flammkuchen with cheese and onion","Silvaner wine with a cheese plate","Pretzels"],s:["Juliusspital and Bürgerspital wine taverns"],x:["Bratwurst","Spätzle (egg)"]},
+ bamberg:{t:["Franconian cheese plates with bread","Pretzels and Obatzda","Bratkartoffeln"],s:["Tavern kitchens (ask)"],x:["Schäufele (pork)","Klöße (often egg)"]},
+ regensburg:{t:["Pretzels and Obatzda","Bratkartoffeln with a salad","Cheese plates"],s:["Old-town inns"],x:["The famous sausage kitchen (meat)","Knödel (often egg)"]},
+ heidelberg:{t:["Flammkuchen with cheese and onion (no bacon)","Bratkartoffeln with a salad","Pretzels"],s:["Old-town cafés","Vegan places (HappyCow)"],x:["Spätzle (egg)","Saumagen (pork)"]},
+ frankfurt:{t:["Handkäs mit Musik: tangy cheese with onions","Grüne Soße with potatoes, asked for without the boiled eggs","Apple wine"],s:["Kleinmarkthalle stalls","Indian restaurants near the station"],x:["Frankfurter sausages","Grüne Soße usually comes with eggs"]},
+ cologne:{t:["Halve Hahn: a rye roll with aged Gouda, mustard and onion (vegetarian, despite the name ‘half a chicken’)","Himmel un Ääd without the black pudding: mash with apple sauce","Cheese plates with Kölsch"],s:["Brewery taverns","Vegan cafés in the Belgian Quarter"],x:["Reibekuchen (usually egg)","Flönz (blood sausage)"]},
+ hamburg:{t:["Vegan and vegetarian cafés in the Schanzenviertel and St. Georg","Bratkartoffeln with a salad","Franzbrötchen (check for egg wash)"],s:["Schanzenviertel (HappyCow)"],x:["Fischbrötchen (fish)","Labskaus (beef)"]},
+ dresden:{t:["Potato soup (ask for vegetable stock)","Pfunds Molkerei cheeses","Pretzels and cheese plates"],s:["Neustadt cafés (HappyCow)"],x:["Eierschecke cake (egg)","Sauerbraten (beef)"]},
+ innsbruck:{t:["Kaspressknödel in clear broth (ask about egg and vegetable stock)","Alpine cheese plates","Potato and mushroom dishes"],s:["Old-town inns","Markthalle stalls"],x:["Tiroler Gröstl (bacon)","Speck"]},
+ hallstatt:{t:["Mountain cheese plates","Potato salad (ask about the stock)","Apple strudel (check for egg)"],s:["Lakeside inns"],x:["Lake char (fish)","Kasnocken (egg)"]},
+ brussels:{t:["Belgian fries (ask whether they’re fried in vegetable oil)","Stoemp: mash with vegetables","Belgian chocolate","Cheese with a Trappist beer"],s:["Friteries and the Sablon chocolatiers","Vegan places in Saint-Gilles (HappyCow)"],x:["Waffles (egg)","Moules-frites"]},
  warsaw:{t:["Vegan and vegetarian restaurants everywhere: Warsaw is often ranked among Europe’s most vegan-friendly cities","Ruskie pierogi at vegan places (ordinary pierogi dough often has egg)","Zapiekanka with mushrooms and cheese","Christmas-Eve style barszcz, made without meat (ask)"],s:["Hala Koszyki food hall","Vegan places around Nowy Świat (search HappyCow)","Indian restaurants in the centre"],x:["Placki (potato pancakes, egg)","Żurek (sausage and egg)"]},
  gdansk:{t:["Vegan and vegetarian places in the Main Town (search HappyCow)","Ruskie pierogi at vegan places","Zapiekanka with mushrooms","Grilled oscypek cheese with cranberry at the markets"],s:["Main Town cafés","Vegan restaurants (HappyCow)"],x:["Fish dishes and żurek (egg and sausage)"]},
  wroclaw:{t:["Vegan and vegetarian cafés around the Rynek","Ruskie pierogi at vegan places","Zapiekanka with mushrooms and cheese","Grilled oscypek at the Christmas market"],s:["Cafés around the Rynek","Vegan restaurants (HappyCow)"],x:["Placki and naleśniki (egg)"]},
@@ -1322,6 +1572,21 @@ var VEG = {
  tromso:{t:["Brunost on flatbread","Lefse flatbread (often egg-free; ask)"],s:["Tell your tour operator when you book; they’ll arrange a veg meal at the camp"],x:["Waffles (egg)"]}
 };
 var MUST = {
+ garmisch:["The Zugspitze summit","Partnach Gorge","The Eibsee loop"],
+ fussen:["Neuschwanstein’s first tour","The Alpsee loop","The Lechfall"],
+ lindau:["The lion harbour","The Pfänder view","Mainau island"],
+ rothenburg:["The Plönlein","The town-wall walk","The Night Watchman’s tour"],
+ wurzburg:["The Residence staircase","A glass on the Old Main Bridge","Marienberg Fortress"],
+ bamberg:["The Old Town Hall in the river","A Rauchbier at Schlenkerla","Little Venice"],
+ regensburg:["The Stone Bridge","Walhalla","Weltenburg Abbey by boat"],
+ heidelberg:["The castle and Old Bridge","The Philosophers’ Walk","The Student Prison"],
+ frankfurt:["The Römerberg","Apple wine in Sachsenhausen","The Main Tower view"],
+ cologne:["The cathedral at dusk","A Kölsch in a brewery tavern","The Rhine Valley castles"],
+ hamburg:["The Elbphilharmonie Plaza","The Speicherstadt at dusk","Miniatur Wunderland"],
+ dresden:["The Frauenkirche","The Bastei bridge","The Zwinger"],
+ innsbruck:["Nordkette above the city","The Golden Roof","Ambras Castle"],
+ hallstatt:["The postcard view at dawn","Salt mine and Skywalk","Dachstein Five Fingers"],
+ brussels:["The Grand-Place at night","Ghent’s Graslei","Horta House"],
  warsaw:["The Old Town at dusk","The Warsaw Uprising Museum","A Chopin concert"],
  gdansk:["Długi Targ at dusk","Malbork Castle","The European Solidarity Centre"],
  wroclaw:["The Rynek and Town Hall","The lamplighter at Ostrów Tumski","The Racławice Panorama"],
@@ -1555,8 +1820,8 @@ legx("paris","versailles",[{mode:"Train",op:"RER C to Versailles Château Rive G
 legx("florence","pisa",[{mode:"Train",op:"Regional train to Pisa Centrale",h:1,ch:0,eur:[9,10],cf:"L"}]);
 legx("lisbon","sintra",[{mode:"Train",op:"Suburban train from Rossio",h:0.7,ch:0,eur:[2.4,2.4],cf:"L"}]);
 legx("madrid","toledo",[{mode:"Train",op:"Avant high-speed train",h:0.6,ch:0,eur:[12,14],cf:"L"},{mode:"Bus",op:"ALSA bus",h:1,ch:0,eur:[6,7],cf:"L"}]);
-var NORAIL = {plitvice:1,hvar:1,dubrovnik:1,naxos:1,santorini:1,chania:1,amalfi:1};
-var NOAIR = {bled:1,plitvice:1,hvar:1,meteora:1,interlaken:1,lucerne:1,zermatt:1,como:1,amalfi:1,freiburg:1,strasbourg:1,nuremberg:1,salzburg:0};
+var NORAIL = {fussen:0,plitvice:1,hvar:1,dubrovnik:1,naxos:1,santorini:1,chania:1,amalfi:1};
+var NOAIR = {garmisch:1,fussen:1,lindau:1,rothenburg:1,bamberg:1,wurzburg:1,regensburg:1,heidelberg:1,hallstatt:1,bled:1,plitvice:1,hvar:1,meteora:1,interlaken:1,lucerne:1,zermatt:1,como:1,amalfi:1,freiburg:1,strasbourg:1,nuremberg:1,salzburg:0};
 function isSea(a,b){ var A=P(a), B=P(b); var isl=function(x){ return ["santorini","tromso","naxos","hvar","chania"].indexOf(x.id)>-1; };
   return isl(A)||isl(B) || ((A.cc==="GB")!==(B.cc==="GB")) || ((A.cc==="NO")!==(B.cc==="NO")) || (A.cc==="GR")!==(B.cc==="GR"); }
 function fmtH(h){ var mm=Math.round(h*60); if(mm<60) return mm+" min"; var H=Math.floor(mm/60), M=mm%60; return H+" h"+(M?" "+(M<10?"0":"")+M:""); }
@@ -1588,7 +1853,7 @@ function modeIcon(m){ m=(m||"").toLowerCase(); var p;
 function goName(id){ var p=P(id); return p.name; }
 function goSelect(id,val,label){ var grp=function(t,ids){ return ids.length?'<optgroup label="'+t+'">'+ids.map(function(x){ return '<option value="'+x+'"'+(x===val?' selected':'')+'>'+P(x).name+(PLACES[x]?' · near '+CITIES[PLACES[x].hub].name:'')+'</option>'; }).join('')+'</optgroup>':''; };
   var tripIds=tripStops().map(function(x){return x[0];});
-  return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'" class="go-in">'+grp("Your trip",tripIds)+grp("All cities",CITY_ORDER.filter(function(x){return tripIds.indexOf(x)<0;}).sort(function(x,y){return CITIES[x].name.localeCompare(CITIES[y].name);}))+grp("Cheaper bases nearby",PLACE_ORDER.filter(function(x){return PLACES[x].kind==="base"&&!CITIES[x];}))+grp("Day-trip places",PLACE_ORDER.filter(function(x){return PLACES[x].kind==="trip";}))+'</select></div>'; }
+  return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'" class="go-in">'+grp("Your trip",tripIds)+grp("All cities",CITY_ORDER.filter(function(x){return tripIds.indexOf(x)<0;}).sort(function(x,y){return CITIES[x].name.localeCompare(CITIES[y].name);}))+grp("Cheaper bases nearby",PLACE_ORDER.filter(function(x){return PLACES[x].kind==="base"&&!CITIES[x];}))+grp("Day-trip places",PLACE_ORDER.filter(function(x){return PLACES[x].kind==="trip"&&!CITIES[x];}))+'</select></div>'; }
 var BOOK = {
  DE:[["Deutsche Bahn","https://int.bahn.de/en"]], AT:[["ÖBB","https://www.oebb.at/en/"]], CH:[["SBB","https://www.sbb.ch/en"]],
  FR:[["SNCF Connect","https://www.sncf-connect.com/en-en/"]], IT:[["Trenitalia","https://www.trenitalia.com/en.html"],["Italo","https://www.italotreno.com/en"]],
@@ -1676,7 +1941,7 @@ leg("vienna","berchtesgaden",{mode:"Train",op:"Railjet to Salzburg, then BRB via
 leg("prague","berchtesgaden",{mode:"Shuttle",op:"Shuttle via Český Krumlov to Salzburg, then the BRB train",h:6.5,eur:[45,65],book:"The shuttle operators’ sites",opens:"Weeks ahead",lug:"bus"});
 leg("badreichenhall","berchtesgaden",{mode:"Train",op:"BRB regional train",h:0.5,eur:[4,6],book:"No booking needed",opens:"No booking needed",lug:"de"});
 /* ---------- Passes for German and border regional travel ---------- */
-var BAVARIA={munich:1,nuremberg:1,badreichenhall:1,rosenheim:1,berchtesgaden:1};
+var BAVARIA={munich:1,nuremberg:1,badreichenhall:1,rosenheim:1,berchtesgaden:1,garmisch:1,fussen:1,lindau:1,rothenburg:1,wurzburg:1,bamberg:1,regensburg:1};
 var DT_URL="https://int.bahn.de/en/offers/regional/deutschland-ticket", BT_URL="https://www.bahn.de/angebot/regio/laender-tickets/bayern-ticket";
 function dtPrice(d){ return d.getFullYear()>=2027?66.8:63; }
 function btPrice(n){ return 34+10*(Math.min(n,5)-1)+(n>5?34+10*(n-6):0); }
@@ -1768,6 +2033,55 @@ leg("athens","chania",{mode:"Flight or overnight ferry",op:"50-minute flight (Ae
 leg("chania","santorini",{mode:"Ferry or flight",op:"Seasonal fast ferry from Heraklion (about 2 h, plus 2 h by bus to Heraklion), or a flight via Athens",h:5,eur:[70,110],book:"ferryhopper.com",opens:"Months ahead",lug:"ferry"});
 leg("naxos","chania",{mode:"Ferry or flight",op:"Seasonal ferry to Heraklion, or flights via Athens",h:6,eur:[60,110],book:"ferryhopper.com",opens:"Months ahead",lug:"ferry"});
 leg("meteora","naxos",{mode:"Train + ferry",op:"Train back to Athens, then a ferry from Piraeus (usually the next morning)",h:10,eur:[65,120],book:"hellenictrain.gr and ferryhopper.com",opens:"Weeks ahead",lug:"ferry"});
+leg("munich","garmisch",{mode:"Train",op:"Regional train to Garmisch-Partenkirchen (Bayern-Ticket or Deutschlandticket valid)",h:1.4,eur:[16,25],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("munich","fussen",{mode:"Train",op:"Regional train to Füssen (Bayern-Ticket or Deutschlandticket valid)",h:2,eur:[16,30],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("garmisch","fussen",{mode:"Bus",op:"Bus via Oberammergau or Reutte (about 1 h 15 by car)",h:2,eur:[10,20],book:"Buy on board",opens:"No booking needed",lug:"bus"});
+leg("garmisch","innsbruck",{mode:"Train",op:"Mittenwald railway via Mittenwald (scenic)",h:1.4,eur:[15,25],book:"bahn.de or oebb.at",opens:"No booking needed",lug:"de"});
+leg("munich","innsbruck",{mode:"Train",op:"EuroCity or regional via Kufstein (Deutschlandticket to Kufstein)",h:1.8,eur:[20,45],book:"bahn.de or oebb.at",opens:"Months ahead",lug:"de"});
+leg("innsbruck","salzburg",{mode:"Train",op:"ÖBB Railjet",h:1.9,eur:[20,45],book:"oebb.at",opens:"About 6 months ahead",lug:"de"});
+leg("innsbruck","vienna",{mode:"Train",op:"ÖBB Railjet",h:4.3,eur:[30,70],book:"oebb.at",opens:"About 6 months ahead",lug:"de"});
+leg("innsbruck","zurich",{mode:"Train",op:"ÖBB Railjet through the Arlberg",h:3.6,eur:[30,60],book:"oebb.at or sbb.ch",opens:"About 6 months ahead",lug:"de"});
+leg("innsbruck","venice",{mode:"Train",op:"Over the Brenner Pass via Verona",h:5,eur:[30,60],book:"oebb.at or trenitalia.com",opens:"Months ahead",lug:"it"});
+leg("innsbruck","hallstatt",{mode:"Train",op:"Railjet to Attnang-Puchheim, then the regional line and ferry",h:4,eur:[30,50],book:"oebb.at",opens:"Months ahead",lug:"de"});
+leg("salzburg","hallstatt",{mode:"Bus or train",op:"Bus 150 to Bad Ischl, then bus 542/543; or train via Attnang-Puchheim and the ferry",h:2.3,eur:[12,30],book:"oebb.at or on the bus",opens:"No booking needed",lug:"bus"});
+leg("vienna","hallstatt",{mode:"Train",op:"Railjet to Attnang-Puchheim, then the regional line and ferry",h:4,eur:[30,50],book:"oebb.at",opens:"Months ahead",lug:"de"});
+leg("munich","regensburg",{mode:"Train",op:"Regional express or ICE",h:1.5,eur:[20,35],book:"bahn.de",opens:"No booking needed for regional trains",lug:"de"});
+leg("nuremberg","regensburg",{mode:"Train",op:"ICE or regional",h:1,eur:[15,30],book:"bahn.de",opens:"No booking needed for regional trains",lug:"de"});
+leg("nuremberg","bamberg",{mode:"Train",op:"ICE or regional",h:0.7,eur:[10,20],book:"bahn.de",opens:"No booking needed for regional trains",lug:"de"});
+leg("nuremberg","wurzburg",{mode:"Train",op:"ICE or regional",h:1,eur:[15,30],book:"bahn.de",opens:"No booking needed for regional trains",lug:"de"});
+leg("bamberg","wurzburg",{mode:"Train",op:"Regional express",h:1,eur:[12,25],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("wurzburg","rothenburg",{mode:"Train",op:"Regional train changing at Steinach",h:1.2,eur:[12,20],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("nuremberg","rothenburg",{mode:"Train",op:"Regional trains via Ansbach and Steinach",h:1.6,eur:[12,25],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("rothenburg","fussen",{mode:"Train",op:"Regional trains via Augsburg (or the Romantic Road coach, summer)",h:4.5,eur:[25,45],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("rothenburg","munich",{mode:"Train",op:"Regional trains via Steinach and Treuchtlingen or Augsburg",h:3.3,eur:[25,45],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("wurzburg","frankfurt",{mode:"Train",op:"ICE",h:1.2,eur:[20,45],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("frankfurt","heidelberg",{mode:"Train",op:"Regional or IC",h:1,eur:[15,30],book:"bahn.de",opens:"No booking needed for regional trains",lug:"de"});
+leg("heidelberg","wurzburg",{mode:"Train",op:"Via Frankfurt, Mannheim or Osterburken",h:2.2,eur:[20,40],book:"bahn.de",opens:"Months ahead",lug:"de"});
+leg("heidelberg","munich",{mode:"Train",op:"ICE via Mannheim and Stuttgart",h:3,eur:[30,80],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("heidelberg","strasbourg",{mode:"Train",op:"Via Karlsruhe or Mannheim",h:1.8,eur:[25,45],book:"bahn.de",opens:"Months ahead",lug:"de"});
+leg("heidelberg","freiburg",{mode:"Train",op:"ICE via Mannheim or Karlsruhe",h:1.8,eur:[25,50],book:"bahn.de",opens:"Months ahead",lug:"de"});
+leg("frankfurt","cologne",{mode:"Train",op:"ICE on the high-speed line",h:1.1,eur:[20,60],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("cologne","heidelberg",{mode:"Train",op:"ICE via Mannheim",h:2.3,eur:[30,70],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("frankfurt","munich",{mode:"Train",op:"ICE",h:3.3,eur:[30,90],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("cologne","munich",{mode:"Train",op:"ICE",h:4.5,eur:[35,100],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("cologne","amsterdam",{mode:"Train",op:"ICE International",h:2.7,eur:[25,60],book:"bahn.de or nsinternational.com",opens:"About 6 months ahead",lug:"de"});
+leg("cologne","brussels",{mode:"Train",op:"ICE or Eurostar",h:1.9,eur:[20,60],book:"bahn.de or eurostar.com",opens:"About 6 months ahead",lug:"eurostar"});
+leg("cologne","berlin",{mode:"Train",op:"ICE",h:4.3,eur:[30,90],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("cologne","hamburg",{mode:"Train",op:"ICE or IC",h:4,eur:[30,80],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("hamburg","berlin",{mode:"Train",op:"ICE",h:1.8,eur:[20,60],book:"bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("hamburg","amsterdam",{mode:"Train",op:"IC via Osnabrück (or FlixBus)",h:5.3,eur:[30,70],book:"bahn.de or nsinternational.com",opens:"Months ahead",lug:"de"});
+leg("dresden","prague",{mode:"Train",op:"EuroCity along the Elbe",h:2.3,eur:[15,30],book:"cd.cz or bahn.de",opens:"Months ahead",lug:"de"});
+leg("dresden","berlin",{mode:"Train",op:"EuroCity or IC (or FlixBus)",h:2,eur:[15,40],book:"bahn.de",opens:"Months ahead",lug:"de"});
+leg("dresden","nuremberg",{mode:"Train",op:"Regional express via Hof, or FlixBus",h:4.5,eur:[20,45],book:"bahn.de or flixbus.com",opens:"Months ahead",lug:"de"});
+leg("lindau","munich",{mode:"Train",op:"EuroCity or regional",h:2,eur:[20,40],book:"bahn.de",opens:"Months ahead",lug:"de"});
+leg("lindau","zurich",{mode:"Train",op:"EuroCity",h:1.8,eur:[20,40],book:"sbb.ch or bahn.de",opens:"Months ahead",lug:"ch"});
+leg("lindau","innsbruck",{mode:"Train",op:"Via Bregenz on the Arlberg line",h:2.7,eur:[25,45],book:"oebb.at",opens:"Months ahead",lug:"de"});
+leg("lindau","fussen",{mode:"Train",op:"Regional trains via Kempten",h:2.5,eur:[15,25],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("lindau","heidelberg",{mode:"Train",op:"Via Ulm and Stuttgart",h:4,eur:[30,60],book:"bahn.de",opens:"Months ahead",lug:"de"});
+leg("brussels","bruges",{mode:"Train",op:"SNCB InterCity",h:1,eur:[15,18],book:"belgiantrain.be",opens:"No booking needed",lug:"de"});
+leg("brussels","paris",{mode:"Train",op:"Eurostar, Brussels-Midi to Paris Nord",h:1.4,eur:[30,110],book:"eurostar.com",opens:"About 11 months ahead",lug:"eurostar"});
+leg("brussels","amsterdam",{mode:"Train",op:"Eurostar, or the cheaper Eurocity Direct",h:1.9,eur:[25,80],book:"eurostar.com or nsinternational.com",opens:"Months ahead",lug:"eurostar"});
+leg("brussels","london",{mode:"Train",op:"Eurostar, Brussels-Midi to St Pancras",h:2,eur:[50,150],book:"eurostar.com",opens:"About 11 months ahead",lug:"eurostar",tip:"You need a UK visa for this."});
 function legH(L){ return L.dh!=null?L.dh:L.h; }
 function nightOut(stops,i){ return i<stops.length-1 && !!getLeg(stops[i][0],stops[i+1][0]).night; }
 
@@ -1828,6 +2142,10 @@ var ROUTES = [
   v:{18:[["freiburg",3],["strasbourg",2],["munich",3],["vienna",3],["budapest",2],["krakow",2],["prague",3]],22:[["freiburg",3],["strasbourg",2],["munich",3],["salzburg",2],["vienna",3],["budapest",3],["krakow",3],["prague",3]]},
   when:{mi:3, day:25, why:"Starting Thu 25 Nov, the Ravenna Gorge day falls on a Friday, and every market is open when you reach it. Kraków and Prague come last, after they open."},
   why:"The widest mix of any route: Alsace, the Black Forest, Alpine snow, three imperial capitals, thermal baths, Wawel and the salt mine. Germany stays the main visa country.", trade:"The longest and most expensive route: about 17 leave days at 22 nights, and 7–8 hotel changes. Only 18 and 22 nights make sense."});
+ROUTES.push({id:"southde", name:"Romantic Road & Bavarian Alps", tag:"All Germany · castles", sum:"Cologne’s cathedral and Heidelberg’s castle, the Franconian wine towns of Würzburg and Rothenburg, then Neuschwanstein from Füssen, the Zugspitze from Garmisch, and Munich.",
+  v:{10:[["heidelberg",2],["rothenburg",2],["fussen",2],["garmisch",2],["munich",2]],14:[["heidelberg",2],["wurzburg",2],["rothenburg",2],["fussen",3],["garmisch",3],["munich",2]],18:[["cologne",2],["heidelberg",2],["wurzburg",2],["rothenburg",2],["fussen",3],["garmisch",3],["munich",4]]},
+  when:{mi:3, day:26, why:"From late November, Rothenburg’s Reiterlesmarkt and Munich’s markets are open, and the Zugspitze ski season has started."},
+  why:"Every night in Germany, the country with the best published refusal rate (10.5% in 2025). Short regional train hops covered by the Deutschlandticket or Bayern-Ticket, and storybook towns between the cities.", trade:"Small towns have fewer chain hotels for points. Mountain days depend on the weather; Neuschwanstein’s bridge can close in snow."});
 ROUTES.push({id:"poland", name:"Poland End to End", tag:"Best value · history", sum:"Kraków, Wrocław, Warsaw and Gdańsk by fast train: royal castles, salt mines, Chopin, the Baltic, and some of Europe’s lowest prices.",
   v:{10:[["krakow",4],["warsaw",3],["gdansk",3]],14:[["krakow",4],["wroclaw",3],["warsaw",3],["gdansk",4]],18:[["krakow",5],["wroclaw",3],["warsaw",4],["gdansk",4],["berlin",2]]},
   why:"Short, cheap Pendolino hops; Wawel, Wieliczka and Auschwitz; Malbork Castle; lively Christmas markets; very easy vegan and vegetarian food in the big cities.", trade:"Poland is the visa country; no 2025 refusal figure was found, so don’t assume it’s low. Cold and dark in winter; the Baltic is for summer."});
@@ -1865,15 +2183,18 @@ var MK = {
  salzburg:{list:[["Christkindlmarkt at the cathedral",dt(10,18)]], close:dt(11,26)},
  munich:{list:[["Marienplatz Christkindlmarkt",dt(10,19)],["Tollwood winter festival (free entry)",dt(10,24)]], close:dt(11,24), shut:[dt(10,21)]},
  nuremberg:{list:[["Christkindlesmarkt",dt(10,26)]], close:dt(11,24)},
+ rothenburg:{list:[["Reiterlesmarkt",dt(10,19)]], close:dt(11,23), shut:[dt(10,21)]},
+ regensburg:{list:[["Romantic market at Thurn und Taxis palace",dt(10,19)]], close:dt(11,23)},
+ dresden:{list:[["Striezelmarkt",dt(10,24)]], close:dt(11,24)},
  strasbourg:{list:[["Christkindelsmärik, Place Broglie and the cathedral square",dt(10,26)]], close:dt(11,24)},
  freiburg:{list:[["Rathausplatz and Kartoffelmarkt markets",dt(10,18)]], close:dt(11,23), shut:[dt(10,21)]},
  prague:{list:[["Old Town Square and Wenceslas Square markets",dt(10,27)]], close:dt(0,6,2028)},
  krakow:{list:[["Main Square market",dt(10,26)]], close:dt(11,26)}
 };
-var MK_TRIPS = [["Rothenburg ob der Tauber","day trip from Nuremberg",dt(10,19)],["Regensburg, Thurn und Taxis castle","stop between Nuremberg and Munich",dt(10,19)],["Colmar","Alsace",dt(10,22)],["Dresden Striezelmarkt","day trip from Prague",dt(10,24)],["Bratislava","stop between Vienna and Budapest",dt(10,25)],["Ravenna Gorge (Thu–Sun only, to about 19 Dec)","Black Forest",dt(10,25)]];
+var MK_TRIPS = [["Colmar","Alsace",dt(10,22)],["Bratislava","stop between Vienna and Budapest",dt(10,25)],["Ravenna Gorge (Thu–Sun only, to about 19 Dec)","Black Forest",dt(10,25)]];
 var EVENTS = [
  {d:dt(10,11), c:["vienna","budapest","prague"], t:"St Martin’s Day: roast goose and the first new wine of the year"},
- {d:dt(10,21), c:["munich","nuremberg","freiburg"], t:"Totensonntag, the German Sunday of remembrance: the Christmas market is closed today"},
+ {d:dt(10,21), c:["munich","nuremberg","freiburg","rothenburg"], t:"Totensonntag, the German Sunday of remembrance: the Christmas market is closed today"},
  {d:dt(10,28), c:"mk", t:"First Sunday of Advent: Advent concerts in many churches"},
  {d:dt(11,2), c:["krakow"], t:"Szopki contest: Kraków’s glittering nativity-scene models are shown on the Main Square from 10:00 (UNESCO-listed)"},
  {d:dt(11,5), c:["salzburg"], t:"Krampus run: costumed winter demons in the old town in the evening (6:30 pm in 2026)"},
