@@ -675,7 +675,7 @@ city("badreichenhall","Bad Reichenhall","DE",47.725,12.877,1,[3,5,10,15,19,22,24
  fly:"Fly one stop to Salzburg (20 minutes by taxi) or Munich (about 2 h by train).",
  arr:"A walk through the spa gardens and along the salt-water graduation house, then dinner in the old town.",
  stay:"Near the station or the spa gardens. You mentioned an ibis here: check it in the Accor app. Nights here count as Germany for your visa, while Salzburg is 30 minutes away.",
- local:"BLB trains and bus 180 to Salzburg; RVO buses to Berchtesgaden and Königssee. Ask your hotel about the guest card, which often includes local buses.",
+ local:"BRB trains and bus 180 to Salzburg; RVO buses to Berchtesgaden and Königssee. Bad Reichenhall’s own guest card covers only the town buses and the train to Bayerisch Gmain. The Deutschlandticket covers the train all the way to Salzburg Hbf; for free trains to Salzburg, stay in Berchtesgaden instead.",
  food:"Bavarian inns, Reichenhaller salt, mountain cheese, and Salzburg’s cafés half an hour away.",
  hidden:["The 1928 Predigtstuhl cable car, straight up from town","The Old Saltworks with its underground brine wheels","The Gradierwerk, an open-air salt inhalation wall in the spa park","Thumsee lake, a short bus ride away"],
  exclusive:"The RupertusTherme salt-water thermal baths and sauna, with views of the mountains: a winter evening after a Salzburg day.",
@@ -687,6 +687,25 @@ city("badreichenhall","Bad Reichenhall","DE",47.725,12.877,1,[3,5,10,15,19,22,24
   {s:"L",t:"Königssee and Berchtesgaden",am:"Bus to Berchtesgaden (about 45 min), then on to Königssee.",pm:"Electric boat to St Bartholomä, with the trumpet echo.",ev:"Back for the RupertusTherme baths.",g:"nature exclusive"},
   {s:"L",t:"Salt and spa day",am:"The Old Saltworks tour and the Gradierwerk in the spa park.",pm:"The Predigtstuhl cable car to 1,600 m for the Alpine view.",ev:"RupertusTherme salt-water pools and sauna.",g:"offbeat nature"},
   {s:"L",t:"Salzburg’s other side",am:"Train back into Salzburg: Mirabell Gardens and the Mozart Residence.",pm:"Hellbrunn Palace, or the Untersberg cable car on a clear day.",ev:"Augustiner beer hall in Mülln, then the train back.",g:"city"}
+ ]});
+
+city("berchtesgaden","Berchtesgaden","DE",47.631,13.002,1,[2,4,9,14,18,21,23,23,19,14,7,3],[-6,-5,-1,3,7,10,12,12,9,5,0,-4],"111233333213",110,"alpine",["nature","alps","winter"],1,0,{
+ near:"salzburg", nearH:"about 1 h",
+ fly:"Fly one stop to Salzburg (about 45 minutes by bus or taxi) or Munich (about 2 h 40 by train).",
+ arr:"The market square and the castle, with the Watzmann massif behind, then a Bavarian inn.",
+ stay:"In town near the station, or up at Schönau am Königssee. Nights count as Germany. The guest card you get with your stay gives free RVO buses and free BRB trains via Bad Reichenhall to Salzburg.",
+ local:"With the guest card: free RVO buses (Königssee, Ramsau, Hintersee; not the Eagle’s Nest bus) and free regional trains to Salzburg. Carry your passport for checks.",
+ food:"Bavarian inns, mountain cheese, and the Königssee lakeside cafés.",
+ hidden:["Hintersee and the enchanted forest, Zauberwald","The Almbachklamm gorge","The Salzbergwerk salt mine, with its underground slides and salt lake","Maria Gern pilgrimage church against the mountains"],
+ exclusive:"The first electric boat of the morning across the Königssee to St Bartholomä, when the trumpet echo rings off the cliffs and the lake is still.",
+ trips:"Königssee 10 min · Salzburg about 1 h (free with the guest card) · Bad Reichenhall 30 min · Hallstatt 1 h 20 by car, about 3 h by bus and train",
+ season:[{m:[11,12],t:"Salzburg’s markets 1 hour away; Advent in the mountains, with snow likely"},{m:[5,6,7,8,9,10],t:"The Eagle’s Nest road and bus run (mid-May to October); mountain hiking"},{m:[12,1,2,3],t:"Snowy lake and valley; sledging and winter walks"}],
+ days:[
+  {s:"E",t:"Königssee and St Bartholomä",am:"Free bus to Königssee (10 min). The first electric boat to St Bartholomä, with the trumpet echo.",pm:"Walk to the Obersee (when the boats go that far) or back to the lakeside village.",ev:"Watzmann Therme, the town’s thermal baths.",g:"nature exclusive"},
+  {s:"L",t:"Salzburg by free train",am:"BRB train via Bad Reichenhall to Salzburg (about 1 h, free with the guest card).",pm:"Fortress, Getreidegasse, the cathedral.",ev:"Market or concert, then the train back (check the last one).",g:"city trip"},
+  {s:"L",t:"Salt mine and town",am:"The Salzbergwerk: miners’ slides and a boat across an underground salt lake.",pm:"The royal castle and market square.",ev:"A quiet Bavarian dinner.",g:"offbeat",b:"Salt mine about €25."},
+  {s:"E",t:"Hallstatt",am:"Out by 7:30. Free train to Salzburg, then bus 150 to Bad Ischl and on to Hallstatt; or drive in about 1 h 20.",pm:"Lakefront, salt mine and the Skywalk.",ev:"Back by about 20:30.",g:"trip nature"},
+  {s:"L",t:"Hintersee and the Zauberwald",am:"Free bus to Ramsau and Hintersee.",pm:"Walk the Zauberwald, a mossy boulder forest, and the Wimbachklamm gorge (summer).",ev:"Back to town.",g:"nature offbeat"}
  ]});
 
 city("rosenheim","Rosenheim","DE",47.857,12.128,1,[3,5,10,15,19,23,25,24,20,15,8,4],[-5,-4,0,4,8,12,14,13,10,6,1,-3],"111233223213",90,"central",["nature","value"],1,0,{
@@ -1056,6 +1075,7 @@ city("tromso","Tromsø (Arctic)","NO",69.65,18.96,1,[-2,-2,0,3,7,12,15,14,10,4,1
 
 /* ================= VEG (NO EGG) + MUST-DO ================= */
 var VEG = {
+ berchtesgaden:{t:["Brezn (pretzels) and Obatzda cheese spread","Bratkartoffeln (fried potatoes) with a salad","Mountain cheese plates","Fruit strudel (check it’s egg-free)"],s:["Inns in town and at Schönau"],x:["Schweinsbraten (pork)","Spätzle and Knödel (egg)"]},
  badreichenhall:{t:["Brezn (pretzels) and Obatzda cheese spread","Käsespätzle has egg, so choose Bratkartoffeln with a salad instead","Kaiserschmarrn has egg; try a fruit strudel and check it’s egg-free","Mountain cheese plates at an inn"],s:["Inns in the old town","Salzburg’s cafés and Indian restaurants, 30 minutes away"],x:["Weisswurst and Schweinsbraten (pork)","Spätzle and Knödel (egg)"]},
  rosenheim:{t:["Brezn (pretzels) and Obatzda cheese spread","Bratkartoffeln (fried potatoes) with a salad","Cheese plates in beer gardens","Roasted sugared almonds at the market"],s:["Beer gardens and inns around Max-Josefs-Platz"],x:["Schweinsbraten (pork)","Spätzle and Knödel (egg)"]},
  strasbourg:{t:["Vegetarian flammekueche (tarte flambée): a thin crust with crème fraîche, onion and cheese or mushrooms. Ask for it without lardons.","Munster cheese with jacket potatoes","Roasted chestnuts and vin chaud at the markets","Bretzels (pretzels) from a bakery","A riesling or crémant tasting"],s:["Christmas market stalls on Place Broglie","Winstubs in Petite France (ask for the vegetarian flammekueche)"],x:["Choucroute and baeckeoffe (pork)","Kougelhopf, bredele biscuits and spaetzle (egg)","Quiche lorraine (egg and bacon)"]},
@@ -1098,6 +1118,7 @@ var VEG = {
  tromso:{t:["Brunost on flatbread","Lefse flatbread (often egg-free; ask)"],s:["Tell your tour operator when you book; they’ll arrange a veg meal at the camp"],x:["Waffles (egg)"]}
 };
 var MUST = {
+ berchtesgaden:["Königssee by electric boat","Free train to Salzburg with the guest card","The Salzbergwerk salt mine"],
  badreichenhall:["The RupertusTherme salt-water baths","The Predigtstuhl cable car","Königssee by electric boat"],
  rosenheim:["Herrenchiemsee palace by boat","A Salzburg day by regional train","Innsbruck’s Nordkette above the city"],
  strasbourg:["The astronomical clock in the cathedral","Petite France at dusk","Colmar’s Little Venice"],
@@ -1254,6 +1275,8 @@ leg("freiburg","lucerne",{mode:"Train",op:"Via Basel, then SBB IR to Lucerne",h:
 var PLACES = {}, PLACE_ORDER = [];
 function place(id,name,cc,lat,lon,hub,kind,o){ o=o||{}; o.id=id; o.name=name; o.cc=cc; o.lat=lat; o.lon=lon; o.hub=hub; o.kind=kind; PLACES[id]=o; PLACE_ORDER.push(id); }
 place("badreichenhall","Bad Reichenhall","DE",47.725,12.877,"salzburg","base",{f:0.65, why:"Bavarian spa town 20 km from Salzburg, with mountain views and cheaper hotels. Nights here count as Germany for your visa.", tax:"Spa tax (Kurbeitrag) of a few euros per person per night; it usually comes with a guest card.", pts:"Check the Accor app for an ibis here, as you mentioned."});
+place("berchtesgaden","Berchtesgaden","DE",47.631,13.002,"salzburg","base",{f:0.75, why:"Alpine town by the Königssee. Its guest card gives free RVO buses and free BRB trains via Bad Reichenhall to Salzburg, so commuting costs nothing. Nights count as Germany.", tax:"Spa tax (Kurbeitrag) of a few euros per person per night pays for the guest card."});
+place("piding","Piding","DE",47.765,12.915,"salzburg","base",{f:0.6, why:"Village between Bad Reichenhall and Salzburg. Its guest card is reported to cover all public transport in the Berchtesgadener Land. Nights count as Germany.", tax:""});
 place("rosenheim","Rosenheim","DE",47.857,12.128,"salzburg","base",{f:0.6, why:"Bavarian town between Munich, Salzburg and Innsbruck, close to the Chiemsee. Regional trains reach all three in about an hour. Nights count as Germany.", tax:""});
 place("freilassing","Freilassing","DE",47.840,12.977,"salzburg","base",{f:0.6, why:"German border town 10 minutes from Salzburg by train. Plain, but cheap and close. Nights count as Germany.", tax:""});
 place("mestre","Venice Mestre","IT",45.482,12.232,"venice","base",{f:0.5, why:"The mainland side of Venice: big hotels (Accor and others) at about half the island’s price, 10 minutes by train.", tax:"Venice charges day visitors an access fee (€5–10) on set peak days; sleeping in Mestre makes you a day visitor, so check the calendar."});
@@ -1281,7 +1304,7 @@ var CHF=1.07;
 /* Curated options, per person in euros unless per:"group". cf: C certain, L likely, G guessing. */
 var LEGX = {};
 function legx(a,b,arr){ LEGX[a+"|"+b]=arr; LEGX[b+"|"+a]=arr; }
-legx("salzburg","badreichenhall",[{mode:"Train",op:"BLB / S-Bahn via Freilassing to Salzburg Hbf",h:0.5,ch:1,eur:[4,6],cf:"G",note:"A Bayern-Ticket covers it, plus Berchtesgaden and Königssee, for a flat day price."},{mode:"Bus",op:"Bus 180 to Salzburg’s old town",h:0.75,ch:0,eur:[3,5],cf:"G",note:"Drops you nearer the old town than the train."},{mode:"Taxi",op:"Taxi, about 20 km",h:0.4,ch:0,eur:[40,55],per:"group",cf:"G"}]);
+legx("salzburg","badreichenhall",[{mode:"Train",op:"BRB / S-Bahn via Freilassing to Salzburg Hbf",h:0.5,ch:1,eur:[4,6],cf:"G",note:"Covered by the Deutschlandticket (to Salzburg Hbf) and the Bayern-Ticket. Bad Reichenhall’s guest card doesn’t cover it; Berchtesgaden’s does."},{mode:"Bus",op:"Bus 180 to Salzburg’s old town",h:0.75,ch:0,eur:[3,5],cf:"G",note:"Drops you nearer the old town than the train."},{mode:"Taxi",op:"Taxi, about 20 km",h:0.4,ch:0,eur:[40,55],per:"group",cf:"G"}]);
 legx("rosenheim","salzburg",[{mode:"Train",op:"Meridian regional train (Bayern-Ticket valid)",h:0.9,ch:0,eur:[15,22],cf:"G",note:"A Bayern-Ticket for the day can be cheaper than two singles, especially for two or more people."},{mode:"Train",op:"ÖBB Railjet",h:0.8,ch:0,eur:[15,30],cf:"G"}]);
 legx("rosenheim","munich",[{mode:"Train",op:"Meridian or EuroCity",h:0.6,ch:0,eur:[12,18],cf:"L"}]);
 legx("rosenheim","innsbruck",[{mode:"Train",op:"Regional or EuroCity via Kufstein",h:1.1,ch:0,eur:[15,30],cf:"G"}]);
@@ -1289,6 +1312,10 @@ legx("rosenheim","hallstatt",[{mode:"Train",op:"Train to Salzburg, then buses vi
 legx("badreichenhall","hallstatt",[{mode:"Bus",op:"Train or bus 180 to Salzburg, then bus 150 to Bad Ischl and bus 542/543",h:2.75,ch:2,eur:[18,28],cf:"G"},{mode:"Tour",op:"Minivan day tour (most leave from Salzburg)",h:2,ch:0,eur:[55,90],cf:"G"}]);
 legx("badreichenhall","konigssee",[{mode:"Bus",op:"RVO bus to Berchtesgaden, then on to Königssee",h:0.75,ch:1,eur:[4,8],cf:"G"}]);
 legx("badreichenhall","munich",[{mode:"Train",op:"BLB to Freilassing, then the Meridian (Bayern-Ticket valid)",h:2,ch:1,eur:[20,35],cf:"G"}]);
+legx("berchtesgaden","salzburg",[{mode:"Train",op:"BRB regional train via Bad Reichenhall, free with the Berchtesgaden guest card",h:1,ch:1,eur:[0,0],cf:"L",note:"Without the card: about €7–9, or covered by a Deutschlandticket or Bayern-Ticket."},{mode:"Bus",op:"Bus 840 direct to Salzburg (Austrian line, not on the guest card)",h:0.8,ch:0,eur:[5,8],cf:"G"}]);
+legx("berchtesgaden","konigssee",[{mode:"Bus",op:"RVO bus 841, free with the guest card",h:0.17,ch:0,eur:[0,0],cf:"L"}]);
+legx("berchtesgaden","hallstatt",[{mode:"Bus",op:"Free train to Salzburg, then bus 150 to Bad Ischl and bus 542/543",h:3,ch:2,eur:[14,20],cf:"G"}]);
+legx("salzburg","piding",[{mode:"Train",op:"BRB or S-Bahn via Freilassing; local buses are free with the Piding guest card",h:0.35,ch:1,eur:[0,5],cf:"G"}]);
 legx("salzburg","freilassing",[{mode:"Train",op:"S-Bahn S3 or regional train",h:0.2,ch:0,eur:[3,4],cf:"G"},{mode:"Bus",op:"City bus to the old town",h:0.4,ch:0,eur:[2,3],cf:"G"}]);
 legx("venice","mestre",[{mode:"Train",op:"Regional train, Mestre to Venezia Santa Lucia",h:0.17,ch:0,eur:[1.5,1.5],cf:"L",note:"Every few minutes, all day."},{mode:"Tram",op:"Tram T1 to Piazzale Roma",h:0.33,ch:0,eur:[1.5,1.5],cf:"L",note:"Vaporetto boats on the island are extra (€9.50 a ride, or day passes)."}]);
 legx("zermatt","tasch",[{mode:"Shuttle",op:"Zermatt shuttle train, every 20 minutes",h:0.2,ch:0,eur:[9.4,9.4],cf:"L",note:"About CHF 8.80 each way."}]);
@@ -1401,6 +1428,67 @@ leg("salzburg","rosenheim",{mode:"Train",op:"Meridian regional (Bayern-Ticket va
 leg("vienna","rosenheim",{mode:"Train",op:"ÖBB Railjet via Salzburg",h:3.5,eur:[30,60],book:"oebb.at",opens:"About 6 months ahead",lug:"de"});
 leg("prague","rosenheim",{mode:"Train or bus",op:"Bus or train to Munich, then the Meridian to Rosenheim",h:6,eur:[30,55],book:"flixbus.com or bahn.de",opens:"Months ahead",lug:"flix"});
 leg("badreichenhall","rosenheim",{mode:"Train",op:"BLB to Freilassing, then the Meridian",h:1.2,eur:[12,20],book:"bahn.de",opens:"No booking needed",lug:"de"});
+leg("salzburg","berchtesgaden",{mode:"Train",op:"BRB regional train via Bad Reichenhall (free with the Berchtesgaden guest card), or bus 840",h:1,eur:[0,8],book:"No booking needed",opens:"No booking needed",lug:"de",tip:"With the guest card from your Berchtesgaden hotel, this train is free."});
+leg("munich","berchtesgaden",{mode:"Train",op:"Meridian to Freilassing, then BRB to Berchtesgaden (Bayern-Ticket or Deutschlandticket valid)",h:2.7,eur:[25,40],book:"bahn.de",opens:"No booking needed for regional trains",lug:"de"});
+leg("vienna","berchtesgaden",{mode:"Train",op:"Railjet to Salzburg, then BRB via Freilassing",h:3.6,eur:[25,50],book:"oebb.at and bahn.de",opens:"About 6 months ahead",lug:"de"});
+leg("prague","berchtesgaden",{mode:"Shuttle",op:"Shuttle via Český Krumlov to Salzburg, then the BRB train",h:6.5,eur:[45,65],book:"The shuttle operators’ sites",opens:"Weeks ahead",lug:"bus"});
+leg("badreichenhall","berchtesgaden",{mode:"Train",op:"BRB regional train",h:0.5,eur:[4,6],book:"No booking needed",opens:"No booking needed",lug:"de"});
+/* ---------- Passes for German and border regional travel ---------- */
+var BAVARIA={munich:1,nuremberg:1,badreichenhall:1,rosenheim:1,berchtesgaden:1};
+var DT_URL="https://int.bahn.de/en/offers/regional/deutschland-ticket", BT_URL="https://www.bahn.de/angebot/regio/laender-tickets/bayern-ticket";
+function dtPrice(d){ return d.getFullYear()>=2027?66.8:63; }
+function btPrice(n){ return 34+10*(Math.min(n,5)-1)+(n>5?34+10*(n-6):0); }
+function passPlan(stops, mi){
+  var n=S.trav, days=buildDays(stops,mi), rows=[], de=[], months={}, legs=[];
+  days.forEach(function(d){
+    var c=d.c, isDE=c.cc==="DE";
+    if(d.kind==="travel"){ var a=d.from, b=c, L=d.leg, okA=a.cc==="DE"||a.id==="salzburg", okB=b.cc==="DE"||b.id==="salzburg";
+      if(okA&&okB&&(a.cc==="DE"||b.cc==="DE")&&legH(L)<=3){ var mid=(L.eur[0]+L.eur[1])/2; legs.push({d:d, pp:mid, bav:(BAVARIA[a.id]||a.id==="salzburg")&&(BAVARIA[b.id]||b.id==="salzburg"), t:a.name+" → "+b.name}); months[d.date.getFullYear()*12+d.date.getMonth()]=d.date; }
+      return; }
+    if(!isDE) return;
+    if(d.kind==="out"){ de.push({d:d, trip:false, pp:c.id==="munich"?14:8, bav:!!BAVARIA[c.id], t:c.name+": to the airport"}); months[d.date.getFullYear()*12+d.date.getMonth()]=d.date; return; }
+    var md=d.mod||{}, txt=(md.am||"")+" "+(md.pm||""), trip=d.kind==="plan" && ((md.g||"").indexOf("trip")>-1 || /train|S-Bahn|regional|Bayern-Ticket|bus to|free bus/i.test(txt));
+    var pp; if(trip){ if(c.near && /Salzburg/.test(md.t+txt)) pp=c.id==="berchtesgaden"?0:(c.id==="rosenheim"?37:10); else if(/free bus|free train/i.test(txt)) pp=0; else pp=40; }
+    else pp=(c.near||c.id==="rosenheim")?2:8;
+    if(c.id==="freiburg") pp=0;
+    de.push({d:d, trip:trip, pp:pp, bav:!!BAVARIA[c.id], t:c.name+(d.kind==="plan"?": "+md.t:"")});
+    months[d.date.getFullYear()*12+d.date.getMonth()]=d.date;
+  });
+  if(!de.length && !legs.length) return null;
+  var single=0; de.forEach(function(x){ single+=x.pp*n; }); legs.forEach(function(x){ single+=x.pp*n; });
+  var bay=0, btDays=0; de.forEach(function(x){ if(x.bav && x.trip && x.pp*n>btPrice(n)*0.6){ bay+=btPrice(n); btDays++; } else bay+=x.pp*n; });
+  legs.forEach(function(x){ if(x.bav && x.pp*n>btPrice(n)*0.6){ bay+=btPrice(n); btDays++; } else bay+=x.pp*n; });
+  var ms=Object.keys(months).map(function(k){return months[k];}), dt=0; ms.forEach(function(d){ dt+=dtPrice(d)*n; });
+  rows.push({k:"single", name:"Single tickets as you go", eur:single, how:"Pay each ride separately (estimates).", cf:"G"});
+  if(btDays) rows.push({k:"bayern", name:"Bayern-Ticket on "+btDays+" day"+(btDays>1?"s":""), eur:bay, how:"€"+btPrice(n)+" a day for "+n+" of you (€34 for one, €10 per extra person, up to 5). Unlimited regional trains, S-Bahn, U-Bahn, trams and most buses in Bavaria, plus Salzburg Hbf and Kufstein. Weekdays from 9:00.", cf:"L", url:BT_URL});
+  rows.push({k:"dt", name:"Deutschlandticket, "+ms.length+" calendar month"+(ms.length>1?"s":"")+" ("+ms.map(function(d){return MON[d.getMonth()];}).join(" + ")+")", eur:dt, how:"€"+dtPrice(ms[0])+" per person per calendar month"+(ms[0].getFullYear()>=2027?" (2027 price expected; it’s €63 in 2026)":"")+". All regional trains, S-Bahn, U-Bahn, trams and buses in Germany, plus Salzburg Hbf and Kufstein. Not ICE, IC or EC. It’s a monthly subscription: cancel it in the app straight after buying so it ends with the month.", cf:"L", url:DT_URL});
+  rows.sort(function(a,b){ return a.eur-b.eur; });
+  return {rows:rows, best:rows[0], single:single, de:de, legs:legs, months:ms};
+}
+function passBlock(){
+  var st=tripStops(), p=passPlan(st,S.mi), n=S.trav;
+  var h='<div class="card go" id="passes"><div class="between"><h3>Passes for your trip: Germany and the border</h3><span class="tiny muted">'+tripName()+' · '+n+' travellers</span></div>';
+  if(!p) h+='<p class="small muted">Your trip has no days in Germany, so German passes don’t apply. The hacks below still help in Austria and elsewhere.</p>';
+  else {
+    var worst=p.rows[p.rows.length-1].eur;
+    h+='<div class="small">Your trip has <b>'+p.de.length+' day'+(p.de.length!==1?'s':'')+' based in Germany</b>'+(p.legs.length?' and <b>'+p.legs.length+' regional travel leg'+(p.legs.length>1?'s':'')+'</b> ('+p.legs.map(function(x){return x.t;}).join(', ')+')':'')+', in '+p.months.map(function(d){return MONL[d.getMonth()];}).join(' and ')+'.</div>';
+    h+='<div style="display:grid; gap:8px">'+p.rows.map(function(r,i){ return '<div class="go-opt'+(i===0?' best':'')+'"><div class="go-ic">'+modeIcon("train")+'</div><div style="min-width:0"><div class="pills">'+pill(r.name, i===0?"acc":"")+(i===0?pill("Cheapest for you","good"):'')+'</div><div class="tiny muted" style="margin-top:4px">'+r.how+cf(r.cf)+(r.url?' <a href="'+r.url+'" target="_blank" rel="noopener">Official page</a>':'')+'</div></div><div class="go-num"><b>'+inr(r.eur*S.fx)+'</b><span class="tiny mono">€'+Math.round(r.eur)+'</span>'+(i===0&&worst>r.eur?'<span class="tiny" style="color:var(--good)">saves '+inr((worst-r.eur)*S.fx)+'</span>':'')+'</div></div>'; }).join('')+'</div>';
+    h+='<details><summary class="small">How these days were counted</summary><ul class="clean small" style="margin-top:6px">'+p.de.map(function(x){ return '<li><span class="mono tiny">'+fmtD(x.d.date)+'</span> '+x.t+' · '+(x.trip?'day trip':'local transport')+' · about €'+x.pp+' each in singles</li>'; }).join('')+p.legs.map(function(x){ return '<li><span class="mono tiny">'+fmtD(x.d.date)+'</span> '+x.t+' · travel leg · about €'+Math.round(x.pp)+' each</li>'; }).join('')+'</ul><p class="tiny muted">Single fares are estimates: about €40 each for a Bavarian day trip by regional train, €8 a day for city transport, €14 for the S-Bahn to Munich airport. Freiburg days cost nothing with the KONUS guest card. Mountain railways, cable cars and boats are never covered by these passes.</p></details>';
+  }
+  h+='<h4 style="margin-top:4px">Smart hacks</h4><ul class="clean small">'+
+   '<li><b>Stay in Berchtesgaden, not Salzburg.</b> The guest card you get with your hotel gives free RVO buses (Königssee, Ramsau) and free BRB trains via Bad Reichenhall to Salzburg. Your days are in Salzburg, your nights count as Germany, and commuting costs nothing.'+cf("L")+' <a href="https://www.berchtesgaden.de/en/general-information/guest-card" target="_blank" rel="noopener">Guest card</a></li>'+
+   '<li><b>Bad Reichenhall’s own guest card is narrower:</b> town buses and the train to Bayerisch Gmain only. Use a Deutschlandticket or Bayern-Ticket for the train to Salzburg.'+cf("L")+' <a href="https://www.bad-reichenhall.de/en/info-service/visitors-s-card-visitor-s-tax" target="_blank" rel="noopener">Visitor’s card</a></li>'+
+   '<li><b>Deutschlandticket reaches Salzburg Hbf and Kufstein.</b> For Innsbruck, ride free to Kufstein, then buy only the short ÖBB regional ticket Kufstein–Innsbruck (about 1 h).'+cf("L")+'</li>'+
+   '<li><b>Airport run:</b> the S-Bahn to Munich airport (about €14 each) is covered by the Deutschlandticket and the Bayern-Ticket, so on your last day the pass pays for itself.'+cf("L")+'</li>'+
+   '<li><b>One calendar month, not 30 days:</b> the Deutschlandticket runs from the 1st to the end of the month. If your German days are 7–12 December, you need December only. If they straddle the month end, compare it with Bayern-Tickets.'+cf("C")+'</li>'+
+   '<li><b>Bayern-Ticket math:</b> €34 for one plus €10 per extra person, so for two it’s €44 a day for everything regional in Bavaria and to Salzburg. It beats single tickets on any Neuschwanstein, Zugspitze-valley or Königssee day.'+cf("L")+'</li>'+
+   '<li><b>Long-distance in Germany (ICE, IC):</b> book Sparpreis fares early on bahn.de. If your ICE tickets come to more than about €80, a 3-month Probe BahnCard 25 (€19.90) takes 25% off. Cancel it 4 weeks before it ends, or it becomes a €62.90 yearly card.'+cf("L")+'</li>'+
+   '<li><b>Austria:</b> ÖBB Sparschiene fares start at €9.90 but are tied to one train and can’t be refunded; book them up to 6 months ahead in the ÖBB app. For a regional day out in Austria, the Einfach-Raus-Ticket is about €35 for two (regional trains only, not Railjets or Postbus buses).'+cf("L")+'</li>'+
+   '<li><b>Freiburg:</b> your hotel’s KONUS guest card gives free regional trains and buses across most of the Black Forest.'+cf("L")+'</li>'+
+   '<li><b>Hallstatt:</b> no pass helps much on the Austrian buses (150, 542/543). A car for the day, shared by two, is often the cheaper and faster choice from the German bases.'+cf("G")+'</li></ul>';
+  h+='<p class="tiny muted">Prices checked in late 2026 on bahn.de, int.bahn.de, oebb.at and the regional tourism sites. The Deutschlandticket is €63 in 2026 and expected to rise to about €66.80 in 2027; the Bayern-Ticket and ÖBB fares can change at the December timetable change.</p></div>';
+  return h;
+}
 function legH(L){ return L.dh!=null?L.dh:L.h; }
 function nightOut(stops,i){ return i<stops.length-1 && !!getLeg(stops[i][0],stops[i+1][0]).night; }
 
@@ -1725,7 +1813,7 @@ function visaFix(stops){
 function fixTxt(fx){
   var agg={}, order=[]; fx.moves.forEach(function(mv){ var key=mv[0]+">"+mv[1]; if(!agg[key]){ agg[key]=0; order.push(mv); } agg[key]++; });
   var parts=order.map(function(mv){ var n=agg[mv[0]+">"+mv[1]]; return n+" night"+(n>1?"s":"")+" from "+CITIES[fx.base[mv[0]][0]].name+" to "+CITIES[fx.stops[mv[1]][0]].name; });
-  var sws=(fx.swaps||[]).map(function(p){ var c=CITIES[p[1]], h=CITIES[fx.base[p[0]][0]]; var same=fx.stops[p[0]][1]===fx.base[p[0]][1]; return "Sleep in "+c.name+" instead of "+h.name+" ("+(same?"same "+fx.base[p[0]][1]+" night"+(fx.base[p[0]][1]>1?"s":"")+"; ":"")+h.name+" is "+c.nearH+" away by train, so you still spend your days there)"; });
+  var sws=(fx.swaps||[]).map(function(p){ var c=CITIES[p[1]], h=CITIES[fx.base[p[0]][0]]; var same=fx.stops[p[0]][1]===fx.base[p[0]][1]; return "Sleep in "+c.name+" instead of "+h.name+" ("+(same?"same "+fx.base[p[0]][1]+" night"+(fx.base[p[0]][1]>1?"s":"")+"; ":"")+h.name+" is "+c.nearH+" away by train, so you still spend your days there"+(function(){ var alt=CITY_ORDER.filter(function(id){ return id!==p[1] && CITIES[id].near===h.id; }); return alt.length?"; other German bases: "+alt.map(function(id){ return CITIES[id].name+(id==="berchtesgaden"?" (free trains to Salzburg with its guest card)":""); }).join(", "):""; })()+")"; });
   var all=sws.concat(parts.length?["move "+parts.join(" and ")]:[]);
   return all.join("; ").replace(/^m/,"M")+". "+CO[fx.to].n+" becomes your main destination: "+CO[fx.to].ref+"% refused in 2025, against "+CO[fx.from].ref+"% for "+CO[fx.from].n+".";
 }
@@ -2071,7 +2159,7 @@ function viewTrip(id){
   var w=warnings(st,S.mi);
   var h='<div class="vhead"><div class="eyebrow"><a href="#trips">Trips</a> / '+r.tag+'</div><h2>'+r.name+'</h2><p class="lede">'+r.sum+'</p><div class="row">'+lenBtns(r)+'<span class="pill">'+o.long+', starting '+fmtD(startDate())+'</span><span class="pill '+(f.fit>=8?'good':'')+'">fit '+f.fit+'/10</span><button class="btn ghost sm" type="button" data-custom="'+r.id+'">Customise this trip</button>'+(r.when&&!(S.mi===r.when.mi&&S.day===r.when.day)?'<button class="btn ghost sm" type="button" data-when="'+r.id+'">Use the best start: '+fmtD(new Date(OPTS[r.when.mi].y,OPTS[r.when.mi].m,r.when.day))+'</button>':'')+'</div>'+(r.when?'<p class="small muted" style="margin-top:6px">'+r.when.why+cf("L")+'</p>':'')+'</div>';
   h+=legsStrip(st);
-  h+='<div class="grid g2" style="margin-top:14px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Visa, weather, points</h3><dl class="kv"><dt>Apply to</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Where</dt><dd>'+(v.cc?CO[v.cc].app:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'° average</dd><dt>Daylight</dt><dd class="mono">'+f.d.toFixed(1)+' h after 10:30</dd><dt>Points</dt><dd>Accor left '+Math.round(c.alloc.accLeft/1000)+'k · Marriott left '+Math.round(c.alloc.marLeft/1000)+'k</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'')+fixBlock(st, r.id)+'<p class="small"><b>Why this trip:</b> '+r.why+'</p><p class="small"><b>Trade-off:</b> '+r.trade+'</p></div></div>';
+  h+='<div class="grid g2" style="margin-top:14px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Visa, weather, points</h3><dl class="kv"><dt>Apply to</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Where</dt><dd>'+(v.cc?CO[v.cc].app:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'° average</dd><dt>Daylight</dt><dd class="mono">'+f.d.toFixed(1)+' h after 10:30</dd><dt>Points</dt><dd>Accor left '+Math.round(c.alloc.accLeft/1000)+'k · Marriott left '+Math.round(c.alloc.marLeft/1000)+'k</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'')+fixBlock(st, r.id)+(function(){ var p=passPlan(st,S.mi); return p&&p.best.k!=="single"?'<div class="small"><b>Transport pass:</b> '+p.best.name+' is cheapest here ('+inr(p.best.eur*S.fx)+' for '+S.trav+'). <a href="#transport" data-goto-passes="1">Details</a></div>':''; })()+'<p class="small"><b>Why this trip:</b> '+r.why+'</p><p class="small"><b>Trade-off:</b> '+r.trade+'</p></div></div>';
   h+='<div class="sec">'+itineraryBlock(st,S.mi)+'</div>';
   h+='<div class="sec"><h2>Your stops in '+MONL[o.m]+'</h2>'+stopSummary(st,S.mi,c.alloc)+'</div>';
   var prev=ROUTES[(idx+ROUTES.length-1)%ROUTES.length], next=ROUTES[(idx+1)%ROUTES.length];
@@ -2124,7 +2212,7 @@ function viewCity(id){
 
 function viewTransport(){
   var h='<div class="vhead"><div class="eyebrow">Step 7 · Transport & luggage</div><h2>Getting there, getting around, and what you can carry</h2><p class="lede">Compare every way between any two places, including cheaper towns to stay in and day trips, then the details on flights, passes and luggage. Fares are typical for booking 1–3 months ahead.</p></div>';
-  h+='<div class="sec grid">'+goPlanner()+commuteCalc()+'</div>';
+  h+='<div class="sec grid">'+goPlanner()+commuteCalc()+passBlock()+'</div>';
   h+='<div class="sec"><h2>Flights from Bangalore and Mumbai</h2><div class="grid g2"><div class="card"><h3>Nonstop options</h3><ul class="clean small"><li><b>Paris</b>: Air France from Bangalore and Mumbai</li><li><b>Amsterdam</b>: KLM from Bangalore and Mumbai</li><li><b>Frankfurt / Munich</b>: Lufthansa from Bangalore and Mumbai (check days by route)</li><li><b>London</b>: British Airways and Air India from both; Virgin from Mumbai</li><li><b>Zurich</b>: Swiss from Mumbai</li></ul><p class="small muted" style="margin-top:6px">Routes and frequencies change. Check Google Flights for your dates.</p></div><div class="card"><h3>One-stop options (often cheaper)</h3><ul class="clean small"><li>Emirates (Dubai), Qatar (Doha), Etihad (Abu Dhabi): reach almost every city on this site</li><li>Turkish Airlines (Istanbul)</li><li>Lufthansa group, Air France–KLM and BA via their hubs</li><li>Book an <b>open-jaw</b> ticket (into one city, out of another) as a multi-city search. It usually costs about the same as a return.</li></ul></div></div>';
   h+='<div class="tbl" style="margin-top:12px"><table class="t"><thead><tr><th>Month</th>'+OPTS.map(function(o){return '<th>'+o.label+'</th>';}).join('')+'</tr></thead><tbody><tr><td><b>Return economy, per person</b></td>'+OPTS.map(function(o){return '<td class="n'+(o.i===S.mi?'" style="font-weight:700; color:var(--accent)':'"')+'>'+inr(S.flight*FLM[o.m])+'</td>';}).join('')+'</tr></tbody></table></div><p class="tiny muted">Based on '+inr(S.flight)+' in a normal month (change it on the Budget step). It peaks in December and April–June because of Indian school holidays, and in late October around Diwali.</p></div>';
   h+='<div class="sec"><h2>Checked baggage on long-haul flights</h2><div class="tbl"><table class="t"><thead><tr><th>Airline</th><th>Economy checked</th><th>Cabin</th><th>Notes</th></tr></thead><tbody>'+
@@ -2300,6 +2388,7 @@ function init(){
   });
   document.addEventListener("click", function(e){
     var g=e.target.closest("[data-gofrom]"); if(g){ S.goFrom=g.dataset.gofrom; S.goTo=g.dataset.goto; if(g.dataset.cmbase){ S.cmBase=g.dataset.cmbase; S.cmN=null; S.cmDays=null; S.cmHubP=null; S.cmBaseP=null; S.cmOpt=0; } save(); if(route()==="transport"){ e.preventDefault(); render(true); var el=document.getElementById(g.dataset.cmbase?"commute":"goPlanner"); if(el&&el.scrollIntoView&&g.tagName!=="BUTTON") el.scrollIntoView({block:"start"}); } else { window.__goScroll=g.dataset.cmbase?"commute":"goPlanner"; } return; }
+    var gp=e.target.closest("[data-goto-passes]"); if(gp){ window.__goScroll="passes"; return; }
     var sw=e.target.closest("[data-goswap]"); if(sw){ var t0=S.goFrom||"salzburg"; S.goFrom=S.goTo||"badreichenhall"; S.goTo=t0; save(); render(true); return; }
   });
   document.addEventListener("change", function(e){ var t=e.target;
@@ -2316,6 +2405,6 @@ function init(){
   render(false);
 }
 if(HAS_DOM) init();
-if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX};
+if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX,passPlan:passPlan,passBlock:passBlock};
 })();
 </script>
