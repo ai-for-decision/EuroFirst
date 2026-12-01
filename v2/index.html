@@ -549,6 +549,32 @@ body.is-map footer{display:none}
 .hrow .hp{text-align:right; font-size:.74rem; color:var(--muted); line-height:1.35; font-variant-numeric:tabular-nums}
 .hrow .hp b{color:var(--ink); font-size:.84rem}
 .hotel-dot{width:12px; height:12px; border-radius:50%; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.35)}
+
+/* visa checklist */
+#vck>*{min-width:0}
+#vck .t{min-width:0}
+.vck-who{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0}
+.vck-who .card{padding:12px}
+.vck-who select,.vck-who input[type=text]{width:100%; margin-top:4px}
+.vck-sec{margin-top:16px}
+.vck-grp{font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:14px 0 6px}
+.vck-row{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:start; padding:9px 0; border-top:1px solid var(--line)}
+.vck-row:first-of-type{border-top:0}
+.vck-row h5{margin:0; font-size:.92rem; font-weight:650}
+.vck-row p{margin:2px 0 0; font-size:.82rem; color:var(--muted)}
+.vck-row.done h5{text-decoration:line-through; text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.vck-boxes{display:flex; gap:8px}
+.vck-boxes label{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:.68rem; color:var(--muted); min-width:44px; cursor:pointer}
+.vck-boxes input{width:20px; height:20px; accent-color:var(--accent); cursor:pointer}
+.vck-boxes .na{width:20px; height:20px; display:grid; place-items:center; color:var(--muted)}
+.vck-prog{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+.vck-bar{flex:1; min-width:160px}
+.vck-bar .track{height:8px; border-radius:99px; background:var(--surface-2); overflow:hidden; margin-top:4px}
+.vck-bar .track i{display:block; height:100%; background:var(--good); transition:width .3s}
+.vck-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0}
+.vck-src{font-size:.66rem; font-weight:700; padding:1px 7px; border-radius:99px; margin-left:6px; vertical-align:2px}
+.vck-src.o{background:color-mix(in srgb,var(--good) 16%,transparent); color:var(--good)}
+.vck-src.r{background:var(--surface-2); color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2895,6 +2921,58 @@ function flStrategies(){
   var best=rows.slice().sort(function(a,b){return a.extra-b.extra;})[0];
   return {rows:rows, best:best, p:p, pDef:pDef, v:v, saver:saver, n:n};
 }
+
+/* ================= FLIGHT FEES: cancellation, change, no-show and add-ons ================= */
+function flFeesHTML(f){
+  var n=S.trav||2, F=f.saver, tax=Math.round(F*0.3/500)*500, base=F-tax;
+  var AI=[["Value","₹15,000 + fare difference","Only taxes refunded (you lose about "+inr(base)+")","Only taxes refunded","₹22,000","Standard bags, meals"],
+          ["Classic","₹7,000 + fare difference","₹20,000","Only taxes refunded","₹22,000","+5 kg bags on some routes, meals"],
+          ["Flex","Free (fare difference only)","₹999","Only taxes refunded","₹3,000","+10 kg bags on some routes, meals"]];
+  var h='<div class="sec"><h2>Cancellation, change and no-show fees</h2><p class="small muted">What it actually costs to cancel or move a ticket, per person. Change fees are always <b>plus any fare difference</b>, which is often the bigger cost.</p>';
+  h+='<div class="card" style="margin-top:8px"><div class="between"><h3>Air India, Economy, India ⇄ Germany, France, Austria, Italy, Netherlands, Switzerland and the UK</h3>'+cf("L")+'</div><div class="tbl" style="margin-top:8px"><table class="t"><thead><tr><th>Fare</th><th>Change</th><th>Cancel</th><th>No-show</th><th>No-show, then rebook</th><th>Included</th></tr></thead><tbody>'+
+   AI.map(function(r){ return '<tr><td><b>'+r[0]+'</b></td><td class="small">'+r[1]+'</td><td class="small">'+r[2]+'</td><td class="small">'+r[3]+'</td><td class="small">'+r[4]+'</td><td class="small">'+r[5]+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+   '<p class="tiny muted" style="margin-top:6px">Premium Economy: Value change ₹7,000, cancel ₹20,000; Flex change free, cancel ₹999. Rebooking after a no-show is allowed only within 48 hours of departure. On a multi-leg trip the strictest fare’s rules apply. Source: '+src("Air India refund fees","https://www.airindia.com/in/en/manage/request-refund.html")+' and '+src("Smart Fares","https://www.airindia.com/in/en/book/smart-fares.html")+', read 1 Dec 2026. The “you lose” figure uses your Saver fare above with about 30% taxes (Guessing).</p></div>';
+  var OT=[
+   ["Emirates","Special","No refund; changes limited","Paid in advance; free once online check-in opens","Likely"],
+   ["","Saver","Refund and changes for a fee. Third-party guides quote about $150–300 ex-India (older figures)","Paid in advance; free at online check-in","Guessing"],
+   ["","Flex","Refund for a smaller fee (about $75–150 in older guides)","Standard seat free","Guessing"],
+   ["","Flex Plus","Free refund and changes (fare difference only)","Standard and preferred seats free","Likely"],
+   ["","Since 10 Aug 2026","Refund fees cut to $50 (Saver) and $25 (Flex), free date changes, but only on flights to Dubai, not onward to Europe","","Likely"],
+   ["Qatar Airways","Lite","No changes, no refund","Paid","Likely"],
+   ["","Classic","Changes and refund for a fee","Standard seat for a fee","Likely"],
+   ["","Convenience","One free change, then a fee","Standard seat free","Likely"],
+   ["","Comfort","Fully flexible","Standard seat free","Likely"],
+   ["Lufthansa, Swiss, Austrian","Light / Basic","Restrictive; refund mostly taxes only","Paid","Guessing"],
+   ["","Classic","Changes for a fee","Paid, or free at check-in","Guessing"],
+   ["","Flex","Free changes; free refund on tickets issued from 3 June 2026","Standard seat free","Likely"],
+   ["Turkish Airlines","EcoFly","No changes or refund","Paid","Guessing"],
+   ["","ExtraFly","Changes for a fee, no refund","Some seats free","Guessing"],
+   ["","PrimeFly","Refund with a deduction","Free","Guessing"]
+  ];
+  h+='<div class="card" style="margin-top:10px"><h3>Other airlines: what each fare allows</h3><p class="small muted">Emirates, Qatar, Lufthansa and Turkish don’t publish a rupee fee table for India–Europe; the exact amount is in the fare rules on the payment page. Use this to pick the fare, then read the exact fee before you pay.</p><div class="tbl" style="margin-top:8px"><table class="t"><thead><tr><th>Airline</th><th>Fare</th><th>Change and refund</th><th>Seat choice</th><th>How sure</th></tr></thead><tbody>'+
+   OT.map(function(r){ return '<tr><td><b>'+r[0]+'</b></td><td class="small">'+r[1]+'</td><td class="small">'+r[2]+'</td><td class="small">'+r[3]+'</td><td class="small">'+r[4]+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+   '<p class="tiny muted" style="margin-top:6px">Sources: '+src("Emirates seat selection","https://www.emirates.com/us/english/book/about-booking-online/emirates-seat-selection/")+' · '+src("Qatar fare changes, 2025","https://www.qatarairways.com/tradeportal/en-in/news-updates/2025/adjustments-to-fare-attributes.html")+' · '+src("Lufthansa Group fares","https://business.lufthansagroup.com/gb/en/travel-solutions/our-european-fares")+'. Where it says Guessing, the figure is from older third-party guides.</p></div>';
+  var lose=[["Air India Value",base,"Taxes back"],["Air India Classic",20000,"₹20,000 fee"],["Air India Flex",999,"₹999 fee"],["Any fare + MakeMyTrip Zero Cancellation (if eligible)",S.flZc,"The add-on price, plus the convenience fee"],["Emirates Flex Plus, Qatar Comfort or Lufthansa Flex",0,"Fare difference only"]];
+  h+='<div class="card" style="margin-top:10px"><h3>If the visa is refused: what cancelling costs you</h3><p class="small muted">For '+n+' traveller'+(n>1?'s':'')+' on a '+inr(F)+' return fare each. Change the fare at the top of this page.</p><div class="tbl" style="margin-top:8px"><table class="t"><thead><tr><th>Ticket</th><th>You lose, each</th><th>You lose, total</th><th>Why</th></tr></thead><tbody>'+
+   lose.map(function(r){ return '<tr><td class="small"><b>'+r[0]+'</b></td><td class="n">'+inr(r[1])+'</td><td class="n">'+inr(r[1]*n)+'</td><td class="small muted">'+r[2]+'</td></tr>'; }).join('')+'</tbody></table></div><p class="tiny muted" style="margin-top:6px">Booking-site convenience fees (about ₹200–600 each) aren’t refunded in any case. Flex fares cost more up front; the calculator at the top weighs that against the risk.</p></div>';
+  var ADD=[
+   ["Convenience fee (booking sites)","About ₹200–600 per passenger","Never refunded. Airlines’ own sites usually charge none.","Likely"],
+   ["Cancellation service fee (booking sites)","About ₹300–500 per passenger, on top of the airline’s fee","Only when you cancel through the site.","Guessing"],
+   ["Pre-ticked add-ons at checkout","₹200–1,500 each","Trip insurance, zero cancellation, donations, priority check-in. Untick what you don’t want. The site’s travel insurance does not replace your approved Schengen policy.","Likely"],
+   ["Seat selection in advance","About ₹1,000–4,000 a seat; extra legroom ₹3,000–12,000 on long flights","Free on Flex fares and on most airlines at online check-in (24–48 h before). Couples on cheap fares can still usually sit together if they check in as soon as it opens.","Guessing"],
+   ["Extra or overweight baggage","Often ₹5,000–15,000 per bag per direction at the airport","Pre-buy online, usually much cheaper. Classic and Flex fares on Air India add 5–10 kg.","Guessing"],
+   ["Meals","₹0","Included on all full-service long-haul flights (Air India, Emirates, Qatar, Lufthansa, Turkish).","Likely"],
+   ["Paying in a foreign currency","1–3.5% forex markup + 18% GST on the markup","Book on the airline’s India site in rupees, or use a zero-markup card. Refunds in foreign currency come back at that day’s rate.","Likely"],
+   ["“Pay in INR” on a foreign site (DCC)","Typically 4–7% worse than your bank’s rate","Always pay in the site’s own currency instead.","Likely"],
+   ["EMI or pay-later","Processing fee about ₹199 or more, plus interest unless no-cost","No-cost EMI on airline sites is usually fine.","Guessing"],
+   ["Name correction","Free within 24 hours on direct bookings","After that, many airlines treat it as cancel and rebook. Type names exactly as in the passport.","Likely"],
+   ["No-show","Everything except taxes","Missing the outbound flight usually cancels the return too. Always cancel before departure, even on a cheap fare, to get the taxes back.","Likely"]
+  ];
+  h+='<div class="card" style="margin-top:10px"><h3>Add-on and hidden charges</h3><div class="tbl" style="margin-top:8px"><table class="t"><thead><tr><th>Charge</th><th>Typical cost</th><th>How to avoid or reduce it</th><th>How sure</th></tr></thead><tbody>'+
+   ADD.map(function(r){ return '<tr><td class="small"><b>'+r[0]+'</b></td><td class="small">'+r[1]+'</td><td class="small">'+r[2]+'</td><td class="small">'+r[3]+'</td></tr>'; }).join('')+'</tbody></table></div><p class="tiny muted" style="margin-top:6px">Sources for booking-site fees are comparison articles, not the sites’ own schedules; the payment page always shows the real total. Check the final amount before paying.</p></div>';
+  h+='<div class="callout" style="margin-top:10px"><b>Before you pay, check four things on the payment page:</b> the change fee, the cancellation fee, the no-show rule, and the bag allowance for every leg. Screenshot them; that’s your proof if a refund goes wrong.</div></div>';
+  return h; }
+
 function viewFlights(){
   var o=OPTS[S.mi], f=flStrategies(), v=f.v, n=f.n;
   var h='<div class="vhead"><div class="eyebrow">Flights & cancellations</div><h2>Book flights so a refusal or a change costs least</h2><p class="lede">Your flights are the biggest single cost you can lose. This page works out the cheapest safe way to book for your trip, then shows each airline’s refund rules, India’s refund law, what insurance really covers, and legal ways to keep rupees from leaking.</p></div>';
@@ -2938,6 +3016,7 @@ function viewFlights(){
   h+='<div class="sec"><h2>Airline refund rules, India to Europe</h2><p class="small muted">From the airlines’ own pages and 2026 announcements. Fare names and fees change; the fare rules shown at checkout win.</p><div class="tbl" style="margin-top:8px"><table class="t"><thead><tr><th>Airline</th><th>Cheapest fare</th><th>Middle fare</th><th>Most flexible</th><th>Worth knowing</th></tr></thead><tbody>'+
    AL.map(function(a){ return '<tr><td><b>'+a[0]+'</b><div class="tiny">'+src("Official site",a[5])+cf(a[6])+'</div></td><td class="small">'+a[1]+'</td><td class="small">'+a[2]+'</td><td class="small">'+a[3]+'</td><td class="small">'+a[4]+'</td></tr>'; }).join('')+'</tbody></table></div>'+
    '<p class="tiny muted">Sources: '+src("Emirates, Aug 2026","https://www.emirates.com/media-centre/five-ways-emirates-is-helping-customers-travel-with-greater-confidence/")+' · '+src("Emirates Hold my fare","https://emirates.com/english/book/about-booking-online/hold-my-fare")+' · '+src("Qatar fare families","https://www.qatarairways.com/tradeportal/en-in/news-updates/2025/adjustments-to-fare-attributes.html")+' · '+src("Lufthansa Group refund fees","https://business.lufthansagroup.com/gb/en/news/lufthansa-group-adjusts-refund-fees---and-largely-restores-famil")+' · '+src("Air India Smart Fares","https://www.airindia.com/in/en/book/smart-fares.html")+' · '+src("Turkish fare rules","https://www.turkishairlines.com/en-int/any-questions/fare-rules/")+'</p></div>';
+  h+=flFeesHTML(f);
   // 4. India's rules
   h+='<div class="sec grid g2"><div class="card"><h3>India’s refund rules (DGCA, from 26 March 2026)</h3><ul class="clean small" style="margin-top:6px">'+
    '<li><b>48-hour look-in:</b> cancel or change free within 48 hours of booking, if you booked on the airline’s own website or app. For international flights, only when departure is at least 15 days away.'+cf("L")+'</li>'+
@@ -3967,11 +4046,118 @@ function viewBudget(){
   return h+pager("budget");
 }
 
+
+/* ================= VISA CHECKLIST (per country; Germany first) ================= */
+/* o = on the official checklist of the German missions in India (india.diplo.de, tourism checklist, page dated 3 Sep 2024, read 1 Dec 2026); r = recommended by this site.
+   w(t) decides whether an item applies to traveller t = {st: employed|self|retired|student|none, pay: self|spouse|parent|company|host, mar: bool, rel: bool (passport address outside Bangalore jurisdiction), tr: bool (non-English documents)} */
+var VSTAT=[["employed","Employed"],["self","Self-employed or business owner"],["retired","Retired"],["student","Student"],["none","Not working / homemaker"]];
+var VPAY=[["self","Pays for their own trip"],["spouse","Spouse pays"],["parent","Parent pays"],["company","Company in India pays"],["host","Host or company in Germany pays"]];
+var GDE="https://india.diplo.de/in-en/2674158-2674158";
+var VREQ={DE:{name:"Germany", src:GDE, srcName:"German missions in India: Schengen tourism checklist",
+ steps:[
+  {id:"s_dates", t:"Fix dates and the main country", d:"Germany must be where you sleep the most nights (see above). Apply no earlier than 6 months and no later than 15 working days before you travel; aim for 2–3 months ahead.", o:1},
+  {id:"s_appt", t:"Book a VFS appointment for the Bangalore centre", d:"Slots for summer and December go early, so book as soon as the 6-month window opens. Skip the optional paid extras (SMS, courier, lounge) unless you want them.", o:0, link:["VFS Global Germany (India)","https://visa.vfsglobal.com/ind/en/deu/"]},
+  {id:"s_videx", t:"Fill in the application online on VIDEX", d:"Print every page, including the barcodes, and sign it. Names must match the passport exactly.", o:1, link:["VIDEX","https://videx.diplo.de/videx/"]},
+  {id:"s_decl", t:"Download and sign the two declarations", d:"“True and complete information” and “Travel with valid medical insurance”. Both are linked from the official checklist page.", o:1, link:["Official checklist","https://india.diplo.de/in-en/2674158-2674158"]},
+  {id:"s_ins", t:"Buy Schengen insurance from an approved Indian insurer", d:"At least €30,000 medical cover, valid in all Schengen countries, for every day of the trip. Germany accepts only insurers on its approved list.", o:1, link:["Approved insurers","https://india.diplo.de/in-en/service/-/1984578"]},
+  {id:"s_book", t:"Book refundable hotels for every night, and a flight reservation", d:"One hotel per night in every country you visit. See Flights for the cheapest safe way to hold a flight before the visa.", o:1, link:["Flights & cancellations","#flights"]},
+  {id:"s_bank", t:"Get 3 months of bank statements stamped by your bank", d:"Passbook copies are not accepted. Keep the balance steady; large unexplained deposits just before applying raise questions.", o:1},
+  {id:"s_leave", t:"Ask your employer for a leave sanction letter", d:"On company letterhead, with your role, salary, joining date and the approved leave dates, signed by HR.", o:1, w:function(t){return t.st==="employed";}},
+  {id:"s_letter", t:"Write the covering letter and day-by-day itinerary", d:"Purpose, dates, cities and nights per city, who pays, your job and why you’ll return. It must match the hotels and flights exactly.", o:1},
+  {id:"s_photo", t:"Get biometric photos taken", d:"35 × 45 mm, plain light background, taken in the last 6 months, no glasses. Bring 2 per person.", o:0},
+  {id:"s_order", t:"Print the official checklist, tick it and put your papers in its order", d:"Copies are enough unless stated; the visa section keeps any original you hand in without a copy. Anything not in English or German needs a translation.", o:1},
+  {id:"s_go", t:"Appointment day: fingerprints, fees, signature", d:"Give fingerprints (needed if none were taken for a Schengen visa in the last 59 months, and taken anyway when you apply in person). Pay the €90 visa fee and the VFS service charge, and sign the applicant declaration.", o:1},
+  {id:"s_wait", t:"Wait about 15 working days (plus up to 2 for transfer)", d:"Status questions aren’t answered within that time. A booked flight doesn’t speed things up.", o:1},
+  {id:"s_after", t:"When the passport is back: check the visa sticker", d:"Name, passport number, dates valid, number of entries and days allowed. Then buy or confirm the flights.", o:0}
+ ],
+ docs:[
+  {g:"Every traveller"},
+  {id:"d_form", t:"Application form from VIDEX", d:"All pages with barcodes, signed.", o:1},
+  {id:"d_decl1", t:"Signed declaration of true and complete information", o:1},
+  {id:"d_decl2", t:"Signed declaration of travel with valid medical insurance", o:1},
+  {id:"d_pass", t:"Passport, plus a copy of the photo page and the address page", d:"Issued in the last 10 years, valid at least 3 months after you return, with at least 2 blank visa pages, and no observations written on the front data page.", o:1},
+  {id:"d_old", t:"Old passports and copies of earlier Schengen, UK or US visas", d:"Not required, but travel history strengthens a first application.", o:0},
+  {id:"d_photo", t:"2 biometric photos (35 × 45 mm)", o:0},
+  {id:"d_cover", t:"Covering letter with the travel plan", d:"Purpose, route, dates, who pays, ties to India.", o:1},
+  {id:"d_itin", t:"Detailed day-by-day itinerary", d:"Or a travel agency certificate if it’s an organised tour.", o:1},
+  {id:"d_hotel", t:"Hotel reservations for every night, in every country", d:"Staying with friends or family instead? The host’s signed confirmation, proof of their address, and a copy of their passport or German ID.", o:1},
+  {id:"d_flight", t:"Flight reservation (return)", o:1},
+  {id:"d_ins", t:"Travel medical insurance certificate", d:"€30,000+, all Schengen countries, every day of the trip, from an approved Indian insurer.", o:1},
+  {id:"d_res", t:"Proof you live in Bangalore", d:"Aadhaar, the rental agreement and a recent utility bill or bank statement with the address. Needed when the passport shows an address outside the consulate’s area.", o:0, w:function(t){return t.rel;}},
+  {id:"d_mar", t:"Marriage certificate", d:"Proof of civil status. Not needed if single.", o:1, w:function(t){return t.mar;}},
+  {id:"d_tr", t:"English or German translations of other-language documents", d:"Untranslated documents count as missing.", o:1, w:function(t){return t.tr;}},
+  {g:"Work and money: employed"},
+  {id:"e_pay", t:"Pay slips for the last 3 months", o:1, w:function(t){return t.st==="employed";}},
+  {id:"e_con", t:"Employment contract", o:1, w:function(t){return t.st==="employed";}},
+  {id:"e_leave", t:"Leave sanction letter from the employer", o:1, w:function(t){return t.st==="employed";}},
+  {id:"e_itr", t:"ITR acknowledgement for the last 2 assessment years, or Form 16", o:1, w:function(t){return t.st==="employed"||t.st==="self";}},
+  {g:"Work and money: self-employed"},
+  {id:"b_reg", t:"Company registration certificate with the GST number", o:1, w:function(t){return t.st==="self";}},
+  {g:"Work and money: retired"},
+  {id:"p_pen", t:"Pension statements for the last 3 months, and/or proof of income from property or business", o:1, w:function(t){return t.st==="retired";}},
+  {g:"Work and money: student"},
+  {id:"u_enr", t:"Enrolment certificate from the school or university", o:1, w:function(t){return t.st==="student";}},
+  {id:"u_noc", t:"No-objection certificate from the school or university", o:1, w:function(t){return t.st==="student";}},
+  {g:"Bank statements"},
+  {id:"m_bank", t:"Your own bank statements for the last 3 months, stamped by the bank", d:"Needed even when someone else pays for the trip. Passbook copies are not accepted.", o:1},
+  {g:"If someone else pays"},
+  {id:"y_letter", t:"Sponsor’s letter and a copy of their passport", o:1, w:function(t){return t.pay!=="self";}},
+  {id:"y_bank", t:"Sponsor’s bank statements for the last 3 months, stamped", d:"Passbook copies are not accepted.", o:1, w:function(t){return t.pay==="spouse"||t.pay==="parent";}},
+  {id:"y_mar", t:"Marriage certificate (spouse sponsoring)", o:1, w:function(t){return t.pay==="spouse"&&!t.mar;}},
+  {id:"y_birth", t:"Your birth certificate (parent sponsoring)", o:1, w:function(t){return t.pay==="parent";}},
+  {id:"y_citr", t:"Company’s ITR acknowledgements for the last 3 years", o:1, w:function(t){return t.pay==="company";}},
+  {id:"y_vpf", t:"Formal obligation letter (Verpflichtungserklärung) if the host provides one, and their German residence permit if they aren’t German", o:1, w:function(t){return t.pay==="host";}}
+ ],
+ fees:[["Visa fee, adult","€90","Set by the Schengen Visa Code. Not refunded if refused."],["VFS service charge","about ₹2,000–2,500","Paid at the centre. Not refunded."],["Optional VFS extras","₹0","SMS updates, courier, premium lounge, form help: all optional."]]
+}};
+var VOTHER=[["FR","France","https://france-visas.gouv.fr/"],["IT","Italy","https://visa.vfsglobal.com/ind/en/ita/"],["AT","Austria","https://www.bmeia.gv.at/en/austrian-embassy-new-delhi/"],["NL","Netherlands","https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa"],["CH","Switzerland","https://www.eda.admin.ch/countries/india/en/home/visa.html"],["CZ","Czechia","https://mzv.gov.cz/newdelhi/en/"],["HU","Hungary","https://newdelhi.mfa.gov.hu/eng"]];
+var VCK_KEY="eurofirst-visa-checklist";
+function vckGet(){ var d=null; try{ d=JSON.parse(localStorage.getItem(VCK_KEY)||"null"); }catch(e){} d=d||{}; d.cc=d.cc||"DE"; d.c=d.c||{}; d.who=d.who||[]; return d; }
+function vckPut(d){ try{ localStorage.setItem(VCK_KEY, JSON.stringify(d)); }catch(e){} }
+function vckWho(d, n){ for(var i=0;i<n;i++){ if(!d.who[i]) d.who[i]={nm:"", st:"employed", pay:"self", mar:n>1, rel:false, tr:false}; } return d.who.slice(0,n); }
+function vckApplies(it, t){ return !it.w || it.w(t); }
+function vckCount(R, who, d){ return who.map(function(t,i){ var tot=0, done=0; R.steps.concat(R.docs).forEach(function(it){ if(!it.id||!vckApplies(it,t)) return; tot++; if(d.c[it.id]&&d.c[it.id][i]) done++; }); return {tot:tot, done:done}; }); }
+function vckRow(it, who, d){ var any=false, all=true;
+  var boxes=who.map(function(t,i){ if(!vckApplies(it,t)) return '<label><span class="na" aria-hidden="true">–</span>'+esc(t.nm||("Traveller "+(i+1)))+'</label>'; any=true; var on=!!(d.c[it.id]&&d.c[it.id][i]); if(!on) all=false;
+    return '<label><input type="checkbox" class="vck-box" data-id="'+it.id+'" data-i="'+i+'"'+(on?' checked':'')+' aria-label="'+esc(it.t)+' – '+esc(t.nm||("Traveller "+(i+1)))+'">'+esc(t.nm||("Traveller "+(i+1)))+'</label>'; }).join('');
+  if(!any) return '';
+  return '<div class="vck-row'+(all?' done':'')+'"><div><h5>'+it.t+(it.o?'<span class="vck-src o" title="On the official German checklist">Official</span>':'<span class="vck-src r" title="Recommended by this site, not on the official list">Recommended</span>')+'</h5>'+(it.d?'<p>'+it.d+'</p>':'')+(it.link?'<p>'+(it.link[1].charAt(0)==="#"?'<a href="'+it.link[1]+'">'+it.link[0]+'</a>':src(it.link[0],it.link[1]))+'</p>':'')+'</div><div class="vck-boxes">'+boxes+'</div></div>'; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function visaChecklist(v){
+  var d=vckGet(), n=Math.max(1,Math.min(4,S.trav||2)), who=vckWho(d,n), R=VREQ.DE;
+  var h='<div class="sec card" id="vck"><div class="between"><h3>Visa checklist: '+R.name+'</h3><span class="tiny muted">Ticks are saved in this browser only</span></div>';
+  h+='<div class="vck-tabs"><button type="button" class="chip" aria-pressed="true">Germany</button>'+VOTHER.map(function(x){ return '<a class="chip" style="opacity:.6; text-decoration:none" href="'+x[2]+'" target="_blank" rel="noopener" title="Checklist coming later; opens the official site">'+x[1]+' ↗</a>'; }).join('')+'</div>';
+  if(v.cc && v.cc!=="DE") h+='<div class="callout small" style="margin:6px 0 10px">Your trip’s visa country is <b>'+CO[v.cc].n+'</b>. This is Germany’s list; most countries ask for nearly the same papers, but use the official site for '+CO[v.cc].n+' before you apply.</div>';
+  h+='<p class="small muted">Built from the official checklist of the '+src("German missions in India",R.src)+' (Schengen visa for tourism), plus a few recommended extras marked as such. Set up each traveller and the list adjusts.'+cf("L")+'</p>';
+  h+='<div class="vck-who">'+who.map(function(t,i){ return '<div class="card"><label class="tiny muted" for="vckN'+i+'">Traveller '+(i+1)+' (label only)</label><input type="text" id="vckN'+i+'" class="vck-in" data-f="nm" data-i="'+i+'" maxlength="16" placeholder="e.g. Me" value="'+esc(t.nm)+'">'+
+     '<label class="tiny muted" for="vckS'+i+'" style="display:block; margin-top:8px">Work status</label><select id="vckS'+i+'" class="vck-in" data-f="st" data-i="'+i+'">'+VSTAT.map(function(o){ return '<option value="'+o[0]+'"'+(t.st===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select>'+
+     '<label class="tiny muted" for="vckP'+i+'" style="display:block; margin-top:8px">Who pays</label><select id="vckP'+i+'" class="vck-in" data-f="pay" data-i="'+i+'">'+VPAY.map(function(o){ return '<option value="'+o[0]+'"'+(t.pay===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select>'+
+     '<div style="display:grid; gap:4px; margin-top:8px" class="small"><label><input type="checkbox" class="vck-in" data-f="mar" data-i="'+i+'"'+(t.mar?' checked':'')+'> Married</label><label><input type="checkbox" class="vck-in" data-f="rel" data-i="'+i+'"'+(t.rel?' checked':'')+'> Passport shows an address in another city or state</label><label><input type="checkbox" class="vck-in" data-f="tr" data-i="'+i+'"'+(t.tr?' checked':'')+'> Some documents aren’t in English</label></div></div>'; }).join('')+'</div>';
+  var cnt=vckCount(R,who,d);
+  h+='<div class="vck-prog" id="vckProg">'+who.map(function(t,i){ var c=cnt[i], p=c.tot?Math.round(c.done/c.tot*100):0; return '<div class="vck-bar"><div class="between small"><b>'+esc(t.nm||("Traveller "+(i+1)))+'</b><span class="mono">'+c.done+' / '+c.tot+'</span></div><div class="track"><i style="width:'+p+'%"></i></div></div>'; }).join('')+'</div>';
+  h+='<div class="grid g2 vck-sec" style="align-items:start"><div><h4 style="margin:0 0 4px">1 · Steps, in order</h4>'+R.steps.map(function(it){ return vckRow(it,who,d); }).join('')+'</div>';
+  var grp='', body='';
+  R.docs.forEach(function(it){ if(it.g){ grp=it.g; return; } var row=vckRow(it,who,d); if(row){ if(grp){ body+='<div class="vck-grp">'+grp+'</div>'; grp=''; } body+=row; } });
+  h+='<div><h4 style="margin:0 0 4px">2 · Documents to bring</h4>'+body+'</div></div>';
+  h+='<div class="vck-sec"><h4 style="margin:0 0 6px">Fees, per adult</h4><div class="tbl"><table class="t"><tbody>'+R.fees.map(function(r){ return '<tr><td class="small"><b>'+r[0]+'</b></td><td class="n">'+r[1]+(r[1]==="€90"?' (about '+inr(90*S.fx)+')':'')+'</td><td class="small muted">'+r[2]+'</td></tr>'; }).join('')+'</tbody></table></div></div>';
+  h+='<div class="row" style="gap:8px; margin-top:12px"><button type="button" class="btn ghost sm" data-vckreset="1">Clear all ticks</button>'+src("Official checklist",R.src)+'</div>';
+  h+='<p class="tiny muted" style="margin-top:8px">“Official” items are on the German missions’ tourism checklist (page dated 3 Sep 2024, checked 1 Dec 2026). The missions can ask for more, and a complete file doesn’t guarantee a visa. Always use the latest version from the official page before your appointment.</p></div>';
+  return h; }
+function vckRefresh(){ var el=document.getElementById("vck"); if(!el) return; var tmp=document.createElement("div"); tmp.innerHTML=visaChecklist(visaFor(tripStops())); var nw=tmp.firstChild; el.parentNode.replaceChild(nw, el); }
+if(typeof document!=="undefined"){
+document.addEventListener("change", function(e){ var t=e.target; if(!t.classList) return;
+  if(t.classList.contains("vck-box")){ var d=vckGet(), id=t.dataset.id, i=+t.dataset.i; d.c[id]=d.c[id]||[]; d.c[id][i]=t.checked?1:0; vckPut(d); vckRefresh(); return; }
+  if(t.classList.contains("vck-in")){ var d2=vckGet(), n=Math.max(1,Math.min(4,S.trav||2)); vckWho(d2,n); var w=d2.who[+t.dataset.i], fk=t.dataset.f; w[fk]=t.type==="checkbox"?t.checked:t.value; vckPut(d2); if(fk!=="nm") vckRefresh(); else { var lab=document.querySelectorAll('#vck .vck-bar b')[+t.dataset.i]; if(lab) lab.textContent=t.value||("Traveller "+(+t.dataset.i+1)); } }
+});
+document.addEventListener("focusout", function(e){ var t=e.target; if(t.classList&&t.classList.contains("vck-in")&&t.dataset.f==="nm") vckRefresh(); });
+document.addEventListener("click", function(e){ var b=e.target.closest&&e.target.closest("[data-vckreset]"); if(!b) return; var d=vckGet(); d.c={}; vckPut(d); vckRefresh(); });
+}
+
 function viewVisa(){
   var st=tripStops(), v=visaFor(st), o=OPTS[S.mi];
   var dep=o.y*12+o.m, apply=dep-((o.m>=4&&o.m<=8)?3:2);
   var h='<div class="vhead"><div class="eyebrow">Visa</div><h2>One Schengen visa, applied for in Bangalore</h2><p class="lede">France, Italy, Switzerland, Germany, Austria, the Netherlands, Belgium, Czechia, Hungary, Spain, Portugal, Greece, Croatia, Poland, Slovakia, Slovenia and Norway are all covered by one short-stay Schengen visa. The UK needs its own visa.</p></div>';
-  h+='<div class="board"><div class="board-head"><span>Your application · '+tripName()+'</span><span>'+o.long+'</span></div><table><tr><td>Apply to</td><td><span class="flap">'+(v.cc?CO[v.cc].n:'—')+'</span><div class="note">'+(v.cc?v.reason:'')+'</div></td></tr><tr><td>Where</td><td><span class="flap">'+(v.cc?CO[v.cc].app:'—')+'</span></td></tr><tr><td>Odds</td><td><span class="flap">'+(v.cc?refTxt(v.cc):'—')+'</span><div class="note">India average in 2025: 15.8%</div></td></tr><tr><td>Submit in</td><td><span class="flap">'+MONL[apply%12]+' '+Math.floor(apply/12)+'</span><div class="note">Slots open 6 months before travel ('+MONL[(dep-6)%12]+' '+Math.floor((dep-6)/12)+')</div></td></tr>'+(v.hasUK?'<tr><td>Also</td><td><span class="flap">UK visit visa</span><div class="note">Separate application, fee and biometrics</div></td></tr>':'')+'</table></div>'+fixBlock(st, S.trip, S.trip==="custom"?"Apply in Build your own":"Copy to Build your own with this change");
+  h+='<div class="board"><div class="board-head"><span>Your application · '+tripName()+'</span><span>'+o.long+'</span></div><table><tr><td>Apply to</td><td><span class="flap">'+(v.cc?CO[v.cc].n:'—')+'</span><div class="note">'+(v.cc?v.reason:'')+'</div></td></tr><tr><td>Where</td><td><span class="flap">'+(v.cc?CO[v.cc].app:'—')+'</span></td></tr><tr><td>Odds</td><td><span class="flap">'+(v.cc?refTxt(v.cc):'—')+'</span><div class="note">India average in 2025: 15.8%</div></td></tr><tr><td>Submit in</td><td><span class="flap">'+MONL[apply%12]+' '+Math.floor(apply/12)+'</span><div class="note">Slots open 6 months before travel ('+MONL[(dep-6)%12]+' '+Math.floor((dep-6)/12)+')</div></td></tr>'+(v.hasUK?'<tr><td>Also</td><td><span class="flap">UK visit visa</span><div class="note">Separate application, fee and biometrics</div></td></tr>':'')+'</table></div>'+fixBlock(st, S.trip, S.trip==="custom"?"Apply in Build your own":"Copy to Build your own with this change")+visaChecklist(v);
   h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Jurisdiction: you apply in Bangalore</h3><ul class="clean small"><li>Jurisdiction follows <b>where you live now</b>, not the address in your passport. A passport showing an address in another city is fine.</li><li>Prove Bangalore residence with your Aadhaar, the rental agreement, and a utility bill or a bank statement showing the address.</li><li>Some missions want <b>6+ months</b> of residence (reported for Italy’s Bangalore consulate, Switzerland and Spain).</li><li>You can fly out of Mumbai; the departure city doesn’t matter.</li></ul></div>'+
    '<div class="card" style="border:2px solid var(--sun)"><h3>Your lease renewal next month</h3><ul class="clean small"><li>Register or e-stamp the renewed agreement, with both names on it if possible.</li><li><b>Keep the old agreement too</b>, so together they show continuous residence.</li><li>Change your bank KYC address to Bangalore so the statements match.</li><li>Keep 2–3 recent utility bills.</li><li>If you’re married and one of you sponsors the other, carry the marriage certificate.</li></ul></div>'+
    '<div class="card"><h3>Refusal rates for Indians, 2025'+cf("C")+'</h3><div style="display:grid; gap:7px; margin-top:8px">'+[["Germany",10.5],["Italy",12.7],["Switzerland",13.6],["France",15.7],["India average",15.8],["Netherlands",20.6],["Austria",21.6],["Croatia",27.1],["Greece",33],["Bulgaria",37],["Slovenia",46.1]].map(function(x){ var col=x[1]<=13?"var(--good)":x[1]<=16?"var(--warn)":"var(--bad)"; return '<div class="barrow"><span>'+x[0]+'</span><div class="track"><i style="width:'+(x[1]/50*100)+'%; background:'+col+'"></i></div><span class="v">'+x[1]+'%</span></div>'; }).join('')+'</div><p class="small muted" style="margin-top:8px">No 2025 figure was found for Czechia, Hungary or Poland, so don’t assume they’re low. Most refusals come from weak paperwork, so a strong file matters more than the country.</p></div>'+
