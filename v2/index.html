@@ -529,6 +529,26 @@ body.is-map footer{display:none}
 .undo-bar{position:fixed; left:50%; bottom:108px; transform:translate(-50%,10px); z-index:950; display:flex; gap:12px; align-items:center; padding:7px 7px 7px 16px; border-radius:999px; font-weight:600; font-size:.9rem; opacity:0; pointer-events:none; transition:opacity .3s, transform .4s var(--spring)}
 .undo-bar.on{opacity:1; transform:translate(-50%,0); pointer-events:auto}
 .undo-bar button{font:inherit; font-weight:700; border:0; border-radius:999px; padding:7px 14px; background:var(--accent); color:var(--accent-ink); cursor:pointer}
+
+.idea{display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; padding:12px 14px; border-radius:16px; background:var(--glass-3); border:1px solid var(--glass-b)}
+.idea .ii{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent)}
+.idea .ii svg{width:18px; height:18px}
+.idea.warn .ii{background:var(--sun-soft); color:var(--sun)}
+.idea h4{font-size:.92rem; margin:0 0 2px; text-transform:none; letter-spacing:0; color:var(--ink)}
+.idea p{font-size:.82rem; color:var(--muted); line-height:1.45}
+.idea .acts{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center}
+.idea .eff{font-size:.74rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.ideas-banner{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-radius:16px; background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 25%,transparent); font-size:.88rem; font-weight:600}
+.seg button .n{display:inline-grid; place-items:center; min-width:18px; height:18px; margin-left:5px; border-radius:9px; background:var(--accent); color:var(--accent-ink); font-size:.68rem; padding:0 5px}
+.hotels{display:grid; gap:6px}
+.hrow{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 10px; border-radius:12px; background:var(--glass-3); border:1px solid var(--glass-b)}
+.hrow .hb{font-size:.68rem; font-weight:700; padding:3px 8px; border-radius:999px; color:#fff; white-space:nowrap}
+.hb.Accor{background:#b07a2a} .hb.Marriott{background:#a3253b} .hb.Hilton{background:#1f4e8c}
+.hrow .hn{font-size:.86rem; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.hrow .hn small{display:block; font-weight:500; color:var(--muted); font-size:.72rem}
+.hrow .hp{text-align:right; font-size:.74rem; color:var(--muted); line-height:1.35; font-variant-numeric:tabular-nums}
+.hrow .hp b{color:var(--ink); font-size:.84rem}
+.hotel-dot{width:12px; height:12px; border-radius:50%; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -3037,13 +3057,14 @@ function viewTrips2(){
 function mapData(st){ return encodeURIComponent(JSON.stringify(st)); }
 function tpTab(st,tab,r){
   var c=cost(st,S.mi), v=c.visaInfo;
-  if(tab==="stops") return stopSummary(st,S.mi,c.alloc);
+  if(tab==="ideas") return ideasHTML(st);
+  if(tab==="stops") return stopSummary(st,S.mi,c.alloc)+'<div style="display:grid; gap:10px; margin-top:12px">'+st.map(function(x){ return hotelsBlock(x[0],'Where to stay in '+CITIES[x[0]].name); }).join('')+'</div>';
   if(tab==="costs"){ var pp=passPlan(st,S.mi); return costBlock(c)+(pp?'<div class="card small"><b>Regional transport:</b> '+pp.best.name+' is cheapest ('+inr(pp.best.eur*S.fx)+' for '+S.trav+'). <a href="#transport" data-goto-passes="1">Compare passes</a></div>':''); }
   if(tab==="visa") return '<div class="card" style="display:grid; gap:10px"><dl class="kv"><dt>Apply to</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Where</dt><dd>'+(v.cc?CO[v.cc].app:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd></dl>'+fixBlock(st, r?r.id:"custom")+'<div class="row" style="gap:8px"><a class="btn ghost sm" href="#visa">Visa guide</a><a class="btn ghost sm" href="#flights">Book flights safely</a></div></div>';
   if(tab==="travel"){ var out=''; for(var i=1;i<st.length;i++){ var a=st[i-1][0], b=st[i][0], L=getLeg(a,b); out+='<div class="legrow"><div class="between"><b>'+CITIES[a].name+' → '+CITIES[b].name+'</b>'+pill(L.mode, L.night?"night":"")+'</div><div class="small muted">'+L.op+'</div><div class="tiny mono">'+(L.night?'Overnight':fmtH(L.h))+' · €'+L.eur[0]+'–'+L.eur[1]+' each</div>'+bookHTML(a,b,L)+'<a class="tiny" href="#transport" data-gofrom="'+a+'" data-goto="'+b+'">Compare every way →</a></div>'; } return '<div style="display:grid; gap:8px">'+(out||'<p class="small muted">One stop, no journeys between cities.</p>')+'</div>'; }
   return itineraryBlock(st,S.mi);
 }
-var TP_TABS=[["days","Days"],["stops","Stops"],["costs","Costs"],["visa","Visa"],["travel","Travel"]];
+var TP_TABS=[["days","Days"],["ideas","Ideas"],["stops","Stops"],["costs","Costs"],["visa","Visa"],["travel","Travel"]];
 function tpSheet(st, r){
   var c=cost(st,S.mi), f=fitScore(st,S.mi), v=c.visaInfo, o=OPTS[S.mi], w=warnings(st,S.mi), ot=orderTotals(st), days=buildDays(st,S.mi), tab=S.ttab||"days";
   var h='<div class="tp-crumb">'+(r?'<a href="#trips">Trips</a> · '+r.tag:'<a href="#build">Edit stops</a> · Your custom trip')+'</div><h1 class="tp-title">'+(r?r.name:customTitle())+'</h1>'+(r?'<p class="tp-sum">'+r.sum+'</p>':'');
@@ -3056,7 +3077,9 @@ function tpSheet(st, r){
    '<div class="tp-stat wide"><span class="k">On the move</span><b>'+ot.h.toFixed(1)+' h between '+st.length+' stops</b><small>'+st.map(function(x){return CITIES[x[0]].name;}).join(' → ')+'</small></div></div>';
   if(w.length) h+='<details class="tp-notes card" style="padding:12px 16px"><summary>'+w.length+' thing'+(w.length>1?'s':'')+' to know</summary><div class="warn-list" style="margin-top:8px">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div></details>';
   h+=saveRow(st,r);
-  h+='<div class="seg" role="tablist">'+TP_TABS.map(function(t){ return '<button type="button" data-ttab="'+t[0]+'" aria-pressed="'+(tab===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div><div id="tpTab" style="display:grid; gap:12px">'+tpTab(st,tab,r)+'</div>';
+  var nIdeas=tripIdeas(st).filter(function(o){return o.act;}).length;
+  if(nIdeas && tab!=="ideas") h+='<div class="ideas-banner"><span>'+nIdeas+' idea'+(nIdeas>1?'s':'')+' to improve this trip</span><button class="btn sm" type="button" data-ttab="ideas">See ideas</button></div>';
+  h+='<div class="seg" role="tablist">'+TP_TABS.map(function(t){ return '<button type="button" data-ttab="'+t[0]+'" aria-pressed="'+(tab===t[0])+'">'+t[1]+(t[0]==="ideas"&&nIdeas?'<span class="n">'+nIdeas+'</span>':'')+'</button>'; }).join('')+'</div><div id="tpTab" style="display:grid; gap:12px">'+tpTab(st,tab,r)+'</div>';
   return h;
 }
 function viewTrip2(id){
@@ -3092,7 +3115,7 @@ function cityHero(c,m){
    '<div class="hero-glass glass"><div class="eyebrow"><a href="#cities">Cities</a> · '+CO[c.cc].n+(c.near?' · base for '+CITIES[c.near].name:'')+'</div><h1>'+c.name+'</h1>'+
    '<div class="pills">'+pill(rLabel(rating(c,m))+' in '+MON[m],rCls(rating(c,m)))+pill(c.hi[m]+'° / '+c.lo[m]+'°')+pill('Sunset '+sunTxt(c,m))+pill('€'+Math.round(nightly(c,m))+' a night')+'</div>'+
    '<div class="row" style="gap:8px"><button class="btn sm" type="button" data-add="'+c.id+'">Add to my trip</button><a class="btn ghost sm" href="#weather" data-wxcity="'+c.id+'">Weather by month</a></div></div></section>'+
-   '<div class="sech"><h2>Four seasons in '+c.name+'</h2><span class="small muted">Averages for 2016–2025</span></div>'+seasonBlock(c)+'<div class="sec"></div>';
+   '<div class="sech"><h2>Four seasons in '+c.name+'</h2><span class="small muted">Averages for 2016–2025</span></div>'+seasonBlock(c)+'<div class="sec">'+hotelsBlock(c.id)+'</div>';
 }
 /* maps */
 function lineStyle(mode){ mode=(mode||"").toLowerCase();
@@ -3125,7 +3148,10 @@ function mountMaps(){
       mk.bindPopup('<b>'+c.name+'</b><br>'+x[1]+' night'+(x[1]>1?'s':'')+' · from '+fmtD(stays[i].from)+'<br><a href="#city-'+c.id+'">City guide</a>'); el._mk[c.id]=mk; });
     var padTL=big && window.innerWidth>900 ? [560,90] : [40,40];
     map.fitBounds(L.latLngBounds(ll).pad(st.length>1?0.15:2), {paddingTopLeft:padTL, paddingBottomRight:[50,50], maxZoom:st.length>1?9:11});
-    if(big){ var lg=document.createElement("div"); lg.className="map-legend glass"; lg.innerHTML='<span><i></i>Train</span><span><i style="border-top-style:dotted; border-color:#d9822b"></i>Bus</span><span><i style="border-top-style:dotted; border-color:#6b72e0"></i>Night train</span><span><i style="border-top-style:dashed; border-color:#2f86d6"></i>Ferry</span><span><i style="border-top-style:dashed; border-color:#8a8f98"></i>Flight</span><span><i style="border-top-width:2px; border-top-style:dashed; border-color:#43535c"></i>Day trip</span>'; el.appendChild(lg); }
+    if(big && typeof HOTELS!=="undefined"){ var hl=L.layerGroup(), COL={Accor:"#b07a2a",Marriott:"#a3253b",Hilton:"#1f4e8c"};
+      st.forEach(function(x){ hotelsFor(x[0],12).forEach(function(ho){ L.marker([ho.lat,ho.lon],{icon:L.divIcon({className:"pin-wrap", html:'<div class="hotel-dot" style="background:'+COL[ho.c]+'"></div>', iconSize:[12,12], iconAnchor:[6,6]})}).bindTooltip(ho.n+' · '+ho.b+' · '+ho.d.toFixed(1)+' km',{direction:"top"}).addTo(hl); }); });
+      var syncH=function(){ if(map.getZoom()>=11){ if(!map.hasLayer(hl)) hl.addTo(map); } else if(map.hasLayer(hl)) map.removeLayer(hl); }; map.on("zoomend", syncH); syncH(); }
+    if(big){ var lg=document.createElement("div"); lg.className="map-legend glass"; lg.innerHTML='<span><i></i>Train</span><span><i style="border-top-style:dotted; border-color:#d9822b"></i>Bus</span><span><i style="border-top-style:dotted; border-color:#6b72e0"></i>Night train</span><span><i style="border-top-style:dashed; border-color:#2f86d6"></i>Ferry</span><span><i style="border-top-style:dashed; border-color:#8a8f98"></i>Flight</span><span><i style="border-top-width:2px; border-top-style:dashed; border-color:#43535c"></i>Day trip</span><span style="margin-top:2px">Zoom in for Accor, Marriott and Hilton hotels</span>'; el.appendChild(lg); }
     el._m=map; window.__tmap=el; setTimeout(function(){ map.invalidateSize(); },60);
   });
 }
@@ -3243,6 +3269,122 @@ function showUndo(msg, fn){
   el.querySelector("span").textContent=msg; el._fn=fn; el.classList.add("on");
   el.querySelector("button").onclick=function(){ el.classList.remove("on"); if(el._fn) el._fn(); };
   clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove("on"); },8000);
+}
+
+/* ================= TRIP IDEAS ================= */
+function stopsCopy(st){ return JSON.parse(JSON.stringify(st)); }
+function applyIdea(st, act){
+  var a=act.split(":"), x=stopsCopy(st), i=+a[1];
+  if(a[0]==="order") return bestOrder(x,"time",S.fixFirst,S.fixLast);
+  if(a[0]==="ins"){ x.splice(i,0,[a[2],+a[3]||2]); return x; }
+  if(a[0]==="night"){ if(x[i]) x[i][1]=Math.max(1,x[i][1]+(+a[2])); return x; }
+  if(a[0]==="del"){ x.splice(i,1); return x; }
+  if(a[0]==="swap"){ if(x[i]) x[i][0]=a[2]; return x; }
+  if(a[0]==="fix"){ var f=visaFix(x); return f?f.stops:x; }
+  if(a[0]==="merge"){ var j=+a[2]; if(x[i]&&x[j]){ x[j][1]+=x[i][1]; x.splice(i,1); } return x; }
+  return x;
+}
+function tripIdeas(st){
+  var out=[]; if(!st.length) return out;
+  var m=M(), mo=MON[m], base=cost(st,S.mi), baseT=orderTotals(st), inTrip=st.map(function(x){return x[0];}), nights=base.nights, stays=stayDates(st,S.mi);
+  function eff(act){ if(act.indexOf("month:")===0) return ""; var n2=applyIdea(st,act), c2=cost(n2,S.mi), t2=orderTotals(n2), dc=c2.total-base.total, dh=t2.h-baseT.h, bits=[];
+    if(Math.abs(dc)>=1000) bits.push((dc>0?'+':'−')+inr(Math.abs(dc)));
+    if(Math.abs(dh)>=0.3) bits.push((dh>0?'+':'−')+Math.abs(dh).toFixed(1)+' h travel');
+    var dn=c2.nights-nights; if(dn) bits.push((dn>0?'+':'')+dn+' night'+(Math.abs(dn)>1?'s':''));
+    return bits.join(' · '); }
+  function add(o){ o.eff=o.act?eff(o.act):''; out.push(o); }
+  var wet=function(id,mm){ var w=WX[id]; return w?w.wet[mm]:null; }, snowD=function(id,mm){ var w=WX[id]; return w?w.dSnow[mm]:0; };
+  var shared=function(a,b){ return a.tags.filter(function(t){ return t!=="value" && b.tags.indexOf(t)>-1; }).length; };
+
+  /* ---------- Cheaper and similar ---------- */
+  var swaps=[];
+  st.forEach(function(x,i){ var c=CITIES[x[0]], pc=nightly(c,m)*CO[c.cc].idx;
+    CITY_ORDER.forEach(function(id){ if(inTrip.indexOf(id)>-1||id===x[0]) return; var C=CITIES[id]; if(C.near) return; var d=hav(c,C); if(C.cc!==c.cc && (d>250 || shared(c,C)<2)) return; if(d>650) return;
+      if(shared(c,C)<1 || rating(C,m)<rating(c,m)) return; var pC=nightly(C,m)*CO[C.cc].idx; if(pC>pc*0.8) return;
+      var sv=base.total-cost(applyIdea(st,"swap:"+i+":"+id),S.mi).total; if(sv>3000) swaps.push({i:i,id:id,sv:sv,d:d}); }); });
+  swaps.sort(function(a,b){return b.sv-a.sv;}); var usedI={};
+  swaps.forEach(function(o){ if(usedI[o.i]||Object.keys(usedI).length>=3) return; usedI[o.i]=1; var c=CITIES[st[o.i][0]], C=CITIES[o.id];
+    add({cat:"cheaper", ic:"coins", t:"Similar to "+c.name+", for less: "+C.name, w:C.name+" ("+Math.round(o.d)+" km away) shares "+c.name+"’s character ("+c.tags.filter(function(t){return C.tags.indexOf(t)>-1&&t!=="value";}).join(", ")+") and is "+rLabel(rating(C,m)).toLowerCase()+" in "+mo+", with cheaper hotels and daily costs.", act:"swap:"+o.i+":"+o.id, lab:"Swap in "+C.name}); });
+  if(base.total>S.bmax){ var cands=[];
+    st.forEach(function(x,i){ CITY_ORDER.forEach(function(id){ var C=CITIES[id]; if(C.near===x[0] && inTrip.indexOf(id)<0) cands.push({act:"swap:"+i+":"+id, t:"Sleep in "+C.name+" instead of "+CITIES[x[0]].name, w:C.name+" is "+C.nearH+" away, so you still spend your days in "+CITIES[x[0]].name+"."}); }); if(x[1]>=3) cands.push({act:"night:"+i+":-1", t:"One night less in "+CITIES[x[0]].name, w:"Keeps the route and trims the most expensive nights."}); });
+    cands.forEach(function(o){ o.save=base.total-cost(applyIdea(st,o.act),S.mi).total; }); cands.sort(function(a,b){return b.save-a.save;});
+    if(cands.length && cands[0].save>2000) add({cat:"cheaper", ic:"wallet", warn:true, t:inr(base.total-S.bmax)+" over your budget: "+cands[0].t.charAt(0).toLowerCase()+cands[0].t.slice(1), w:cands[0].w+" Saves about "+inr(cands[0].save)+".", act:cands[0].act, lab:"Apply"}); }
+
+  /* ---------- Transport and practicality ---------- */
+  if(st.length>=3){ var bo=bestOrder(st,"time",S.fixFirst,S.fixLast); if(!sameOrder(bo,st)){ var sv=baseT.h-orderTotals(bo).h; if(sv>=0.8) add({cat:"transport", ic:"mytrip", t:"Reorder to cut "+sv.toFixed(1)+" h of travel", w:"Your route doubles back. Suggested order: "+bo.map(function(x){return CITIES[x[0]].name;}).join(" → ")+"."+((m===10||m===11)?" Check that Christmas markets and events still line up with the new dates.":""), act:"order:time", lab:"Use this order"}); } }
+  for(var i=1;i<st.length;i++){ var A=CITIES[st[i-1][0]], B=CITIES[st[i][0]], L=getLeg(A.id,B.id);
+    if(L.night || legH(L)<5) continue;
+    var direct=hav(A,B), best=null;
+    CITY_ORDER.forEach(function(id){ if(inTrip.indexOf(id)>-1) return; var C=CITIES[id]; if(rating(C,m)<2) return; var d=hav(A,C)+hav(C,B); if(d>direct*1.25) return; var h1=legH(getLeg(A.id,id)), h2=legH(getLeg(id,B.id)), worst=Math.max(h1,h2); if(worst>=legH(L)-0.5) return; var sc=worst-rating(C,m)*0.4; if(!best||sc<best.sc) best={id:id, sc:sc, h1:h1, h2:h2}; });
+    if(best) add({cat:"transport", ic:"train", t:"Break the "+fmtH(legH(L))+" journey with "+CITIES[best.id].name, w:A.name+" → "+CITIES[best.id].name+" ("+fmtH(best.h1)+") → "+B.name+" ("+fmtH(best.h2)+"). "+CITIES[best.id].name+" is "+rLabel(rating(CITIES[best.id],m)).toLowerCase()+" in "+mo+".", act:"ins:"+i+":"+best.id+":2", lab:"Add 2 nights there"});
+    else add({cat:"transport", ic:"train", warn:true, t:A.name+" → "+B.name+" takes about "+fmtH(legH(L)), w:"Consider a night train, a flight, or reordering.", link:'<a class="btn ghost sm" href="#transport" data-gofrom="'+A.id+'" data-goto="'+B.id+'">Compare every way</a>'});
+  }
+  for(i=0;i<st.length;i++) for(var j=0;j<st.length;j++){ if(i===j) continue; var Ci=CITIES[st[i][0]], Cj=CITIES[st[j][0]], dd=hav(Ci,Cj);
+    if(dd<75 && st[i][1]<=2 && st[j][1]>=st[i][1] && legH(getLeg(Ci.id,Cj.id))<=1.5){ add({cat:"transport", ic:"bed", t:"See "+Ci.name+" as a day trip from "+Cj.name, w:"They’re "+fmtH(legH(getLeg(Ci.id,Cj.id)))+" apart. Moving "+Ci.name+"’s nights to "+Cj.name+" saves a hotel change and a packing day.", act:"merge:"+i+":"+j, lab:"Merge into "+Cj.name}); i=st.length; break; } }
+  st.forEach(function(x,i){ if(x[1]===1 && st.length>1) add({cat:"transport", ic:"bed", warn:true, t:CITIES[x[0]].name+" has only 1 night", w:"That’s half a day once you’ve checked in. Give it a second night, or drop it.", act:"night:"+i+":1", lab:"Add a night", act2:"del:"+i, lab2:"Drop it"}); });
+  if(st.length>Math.ceil(nights/2.6) && st.length>2){ var weak=st.map(function(x,i){ return {i:i, sc:x[1]*2+rating(CITIES[x[0]],m)}; }).sort(function(a,b){return a.sc-b.sc;})[0];
+    add({cat:"transport", ic:"mytrip", warn:true, t:st.length+" bases in "+nights+" nights is a rush", w:"Aim for 3–4 nights per base. The weakest fit is "+CITIES[st[weak.i][0]].name+".", act:"del:"+weak.i, lab:"Drop "+CITIES[st[weak.i][0]].name}); }
+  var first=CITIES[st[0][0]], last=CITIES[st[st.length-1][0]], gate=st.filter(function(x){ return isNonstop(CITIES[x[0]]); }).map(function(x){return CITIES[x[0]].name;});
+  if(!isNonstop(first) && !isNonstop(last) && gate.length) add({cat:"transport", ic:"plane", t:"Start or end in "+gate[0]+" for a nonstop flight", w:gate.join(", ")+" "+(gate.length>1?"have":"has")+" nonstop flights to Bangalore or Mumbai. Flying into one city and out of another usually costs about the same as a return."});
+
+  /* ---------- Weather and timing ---------- */
+  st.forEach(function(x,i){ var c=CITIES[x[0]]; if(rating(c,m)>0) return; var alt=null; CITY_ORDER.forEach(function(id){ if(inTrip.indexOf(id)>-1) return; var C=CITIES[id], d=hav(c,C); if(d>350||rating(C,m)<2||C.near) return; var sc=d-rating(C,m)*80-shared(c,C)*60; if(!alt||sc<alt.sc) alt={id:id,sc:sc,d:d}; });
+    add({cat:"weather", ic:"calendar", warn:true, t:c.name+" is mostly closed in "+mo, w:alt?CITIES[alt.id].name+" ("+Math.round(alt.d)+" km away) is "+rLabel(rating(CITIES[alt.id],m)).toLowerCase()+" in "+mo+".":"Swap it, or pick another month.", act:alt?"swap:"+i+":"+alt.id:"del:"+i, lab:alt?"Swap for "+CITIES[alt.id].name:"Remove it"}); });
+  st.forEach(function(x,i){ var c=CITIES[x[0]], wd=wet(x[0],m); if(wd==null||wd<15) return; var alt=null;
+    CITY_ORDER.forEach(function(id){ if(inTrip.indexOf(id)>-1||C===c) return; var C=CITIES[id], w2=wet(id,m); if(w2==null||w2>wd-5||rating(C,m)<rating(c,m)||shared(c,C)<1||C.near) return; var d=hav(c,C); if(d>450) return; if(!alt||d<alt.d) alt={id:id,d:d,w:w2}; });
+    add({cat:"weather", ic:"weather", warn:!alt, t:c.name+" averages "+Math.round(wd)+" wet days in "+mo, w:alt?CITIES[alt.id].name+" ("+Math.round(alt.d)+" km) has about "+Math.round(alt.w)+" and a similar feel.":"Plan museums and covered markets for wet days; carry a compact umbrella.", act:alt?"swap:"+i+":"+alt.id:null, lab:alt?"Swap for drier "+CITIES[alt.id].name:null}); });
+  var fNow=fitScore(st,S.mi), bestM=null; OPTS.forEach(function(o){ if(o.out) return; var f=fitScore(st,o.i); if(!bestM||f.fit>bestM.f.fit) bestM={o:o,f:f}; });
+  if(bestM && bestM.f.fit-fNow.fit>=1.5) add({cat:"weather", ic:"calendar", t:"This trip fits "+bestM.o.long+" best ("+bestM.f.fit+"/10 vs "+fNow.fit+" now)", w:"Weather and openings score higher then: "+bestM.f.hi+"° / "+bestM.f.lo+"° with "+bestM.f.d.toFixed(1)+" h of light after 10:30, against "+fNow.hi+"° / "+fNow.lo+"° and "+fNow.d.toFixed(1)+" h now.", act:"month:"+bestM.o.i, lab:"Switch to "+MON[bestM.o.m]});
+  if(fNow.d<6.5) add({cat:"weather", ic:"weather", t:"Short days: about "+fNow.d.toFixed(1)+" h of light after 10:30", w:"Put palaces, mountains and day trips in the morning, and markets, baths, concerts and dinners after dark. Day trips over 2 hours should leave by 8:00."});
+
+  /* ---------- Experiences ---------- */
+  var evAll=[]; stays.forEach(function(sy){ var c=CITIES[sy.id]; EVENTS.forEach(function(e){ if(e.d>=sy.from && e.d<=addDays(sy.to,1) && (e.c==="mk"?!!MK[sy.id]:e.c.indexOf(sy.id)>-1)) evAll.push("<b>"+fmtD(e.d)+", "+c.name+":</b> "+e.t); }); });
+  if(evAll.length) add({cat:"experience", ic:"calendar", t:evAll.length+" event"+(evAll.length>1?"s":"")+" on during your trip", w:evAll.join("<br>")});
+  if(m===10||m===11){ var mkNear=[]; Object.keys(MK).forEach(function(id){ if(inTrip.indexOf(id)>-1) return; var C=CITIES[id], bi=-1, bd=1e9; st.forEach(function(x,i){ var d=hav(CITIES[x[0]],C); if(d<bd){bd=d;bi=i;} }); if(bd<200) mkNear.push({id:id,i:bi,d:bd}); });
+    mkNear.sort(function(a,b){return a.d-b.d;}).slice(0,2).forEach(function(n){ add({cat:"experience", ic:"plan", t:"Add a Christmas market: "+CITIES[n.id].name, w:MK[n.id].list[0][0]+", from about "+fmtDM(MK[n.id].list[0][1])+". "+Math.round(n.d)+" km from "+CITIES[st[n.i][0]].name+".", act:"ins:"+(n.i+1)+":"+n.id+":2", lab:"Add 2 nights"}); }); }
+  var hasNature=st.some(function(x){ var t=CITIES[x[0]].tags; return t.indexOf("nature")>-1||t.indexOf("alps")>-1||t.indexOf("beach")>-1; }), hasCity=st.some(function(x){ return CITIES[x[0]].tags.indexOf("city")>-1; });
+  function nearestWith(test){ var b=null; CITY_ORDER.forEach(function(id){ if(inTrip.indexOf(id)>-1) return; var C=CITIES[id]; if(!test(C)||rating(C,m)<2) return; st.forEach(function(x,i){ var d=hav(CITIES[x[0]],C); var sc=d-rating(C,m)*40; if(!b||sc<b.sc) b={id:id,i:i,d:d,sc:sc}; }); }); return b; }
+  if(!hasNature){ var nb=nearestWith(function(C){ return C.tags.indexOf("nature")>-1||C.tags.indexOf("alps")>-1; }); if(nb) add({cat:"experience", ic:"plan", t:"Add some nature: "+CITIES[nb.id].name, w:"Your trip is all cities. "+CITIES[nb.id].name+" is "+Math.round(nb.d)+" km from "+CITIES[st[nb.i][0]].name+": "+CITIES[nb.id].exclusive, act:"ins:"+(nb.i+1)+":"+nb.id+":2", lab:"Add 2 nights"}); }
+  if(!hasCity && st.length>1){ var cb=nearestWith(function(C){ return C.tags.indexOf("city")>-1; }); if(cb) add({cat:"experience", ic:"cities", t:"Add a city break: "+CITIES[cb.id].name, w:CITIES[cb.id].name+" is "+Math.round(cb.d)+" km from "+CITIES[st[cb.i][0]].name+".", act:"ins:"+(cb.i+1)+":"+cb.id+":2", lab:"Add 2 nights"}); }
+  var near=[]; CITY_ORDER.forEach(function(id){ if(inTrip.indexOf(id)>-1) return; var C=CITIES[id]; if(rating(C,m)<3||C.near) return; var bi=-1, bd=1e9; st.forEach(function(x,i){ var d=hav(CITIES[x[0]],C); if(d<bd){ bd=d; bi=i; } }); if(bd<170) near.push({id:id, i:bi, d:bd}); });
+  near.sort(function(a,b){return a.d-b.d;}).slice(0,3).forEach(function(n){ var C=CITIES[n.id], X=CITIES[st[n.i][0]], day=n.d<70;
+    add({cat:"experience", ic:"plan", t:"Nearby and great in "+mo+": "+C.name+" ("+Math.round(n.d)+" km from "+X.name+")", w:(C.exclusive||"")+(day?" Close enough for a day trip from "+X.name+".":""), act:"ins:"+(n.i+1)+":"+n.id+":2", lab:"Add 2 nights"}); });
+  var dts=[]; st.forEach(function(x){ PLACE_ORDER.forEach(function(pid){ var p=PLACES[pid]; if(p.hub===x[0]&&p.kind==="trip"&&!CITIES[pid]) dts.push(p.name+" from "+CITIES[x[0]].name); }); });
+  if(dts.length) add({cat:"experience", ic:"compass", t:"Day trips without moving hotel", w:dts.slice(0,6).join(" · ")+"."});
+
+  /* ---------- Visa ---------- */
+  var vf=visaFix(st); if(vf) add({cat:"visa", ic:"passport", t:"Make "+CO[vf.to].n+" your visa country", w:fixTxt(vf), act:"fix", lab:"Apply the change"});
+  return out;
+}
+var IDEA_CATS=[["cheaper","Cheaper and similar"],["transport","Transport and practicality"],["weather","Weather and timing"],["experience","Experiences"],["visa","Visa"]];
+ICONS.compass='<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>';
+function ideasHTML(st){
+  var ideas=tripIdeas(st);
+  if(!ideas.length) return '<div class="card small" style="color:var(--good)">This trip looks well balanced for '+MONL[M()]+'. No changes suggested.</div>';
+  var card=function(o){ return '<div class="idea'+(o.warn?' warn':'')+'"><span class="ii">'+icon(ICONS[o.ic]?o.ic:"plan")+'</span><div style="min-width:0"><h4>'+o.t+'</h4><p>'+o.w+'</p>'+((o.act||o.link)?'<div class="acts">'+(o.act?'<button class="btn sm" type="button" data-idea="'+o.act+'">'+(o.lab||'Apply')+'</button>':'')+(o.act2?'<button class="btn ghost sm" type="button" data-idea="'+o.act2+'">'+o.lab2+'</button>':'')+(o.link||'')+(o.eff?'<span class="eff">'+o.eff+'</span>':'')+'</div>':'')+'</div></div>'; };
+  return IDEA_CATS.map(function(cg){ var list=ideas.filter(function(o){return o.cat===cg[0];}); return list.length?'<h4 style="margin:10px 0 6px">'+cg[1]+' <span class="tiny muted">('+list.length+')</span></h4><div style="display:grid; gap:8px">'+list.map(card).join('')+'</div>':''; }).join('')+
+   '<p class="tiny muted" style="margin-top:8px">Suggestions use this site’s ratings for '+MONL[M()]+', 10-year weather, train times, costs and visa rules. Applying one changes your own copy of the trip, with Undo straight after.</p>';
+}
+
+/* ================= CHAIN HOTELS NEAR EACH STOP ================= */
+/*HT-BEGIN*/var HOTELS = {};/*HT-END*/
+var TIER=["","Budget","Economy","Midscale","Upscale"], TIERF=[0,0.62,0.8,1,1.55];
+function hotelsFor(id, n){ var h=HOTELS[id]; if(!h||!h.h) return []; var list=h.h.slice(); var pick=[], per={Accor:0,Marriott:0,Hilton:0};
+  list.forEach(function(x){ if(pick.length<(n||8) && per[x.c]<4){ pick.push(x); per[x.c]++; } }); return pick; }
+function hotelRow(x, c){
+  var m=M(), mid=nightly(c,m,"balanced")*TIERF[x.t], lo=Math.round(mid*0.85/5)*5, hi=Math.round(mid*1.2/5)*5, pts="";
+  if(x.c==="Accor") pts="Accor points: 2,000 = €40 off";
+  if(x.c==="Marriott") pts="≈ "+Math.round(mid/0.0065/1000)+"k Marriott points a night";
+  if(x.c==="Hilton") pts="≈ "+Math.round(mid/0.0048/1000)+"k Hilton points a night";
+  var q=encodeURIComponent(x.n+" "+c.name.replace(/\s*\(.*\)/,""));
+  return '<div class="hrow"><span class="hb '+x.c+'">'+x.b+'</span><div class="hn"><a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener">'+x.n.replace(/</g,"&lt;")+'</a><small>'+TIER[x.t]+' · '+x.d.toFixed(1)+' km from the centre</small></div><div class="hp"><b>€'+lo+'–'+hi+'</b><br>'+pts+'</div></div>';
+}
+function hotelsBlock(id, title){
+  var c=CITIES[id], list=hotelsFor(id,8), h=HOTELS[id];
+  if(!h) return '';
+  var head='<div class="between" style="margin-bottom:6px"><h4 style="margin:0">'+(title||'Accor, Marriott and Hilton hotels near '+c.name)+'</h4><span class="tiny muted">'+(list.length?'within '+(h.r/1000)+' km':'')+'</span></div>';
+  if(!list.length) return '<div class="card">'+head+'<p class="small muted">No Accor, Marriott or Hilton hotel within '+(h.r/1000)+' km on OpenStreetMap. Local guesthouses are the norm here.</p></div>';
+  return '<div class="card">'+head+'<div class="hotels">'+list.map(function(x){ return hotelRow(x,c); }).join('')+'</div><p class="tiny muted" style="margin-top:8px">Hotels from OpenStreetMap. Prices are this site’s estimate for '+MONL[M()]+' by brand tier, and points are rough conversions'+cf("G")+'. Book on <a href="https://all.accor.com" target="_blank" rel="noopener">Accor</a>, <a href="https://www.marriott.com" target="_blank" rel="noopener">Marriott</a> or <a href="https://www.hilton.com" target="_blank" rel="noopener">Hilton</a>.</p></div>';
 }
 
 /* ================= SUN ================= */
@@ -3686,7 +3828,7 @@ function viewBuild(){
      '<div class="tiny muted">'+(row.marN?'Marriott: '+row.marN+' nights ≈ '+Math.round(row.marPts/1000)+'k pts':row.acc?'Accor: €'+Math.round(row.acc)+' off ('+(row.accPts/1000)+'k pts)':'Paid in cash')+(ci.acc===0&&row.pay==="accor"?' · few Accor hotels here':'')+(ci.mar===0&&row.pay==="marriott"?' · few Marriott hotels here':'')+'</div></div>';
   });
   h+='<div class="card"><div class="field"><label for="addCity">Add a city</label><div class="row"><select id="addCity" class="pick" style="flex:1; min-width:0">'+nearGroup(st)+Object.keys(CO).map(function(cc){ var list=CITY_ORDER.filter(function(id){return CITIES[id].cc===cc;}); if(!list.length) return ''; return '<optgroup label="'+CO[cc].n+'">'+list.map(function(id){ var ci=CITIES[id]; return '<option value="'+id+'">'+ci.name+(ci.near?' (base for '+CITIES[ci.near].name+', '+ci.nearH+')':' · '+rLabel(rating(ci,m))+' in '+MON[m])+'</option>'; }).join('')+'</optgroup>'; }).join('')+'</select><button class="btn sm" type="button" id="addBtn">Add</button></div></div></div>';
-  h+='</div><div class="grid" style="position:sticky; top:120px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Summary</h3><dl class="kv"><dt>Visa</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Fit</dt><dd class="mono">'+f.fit+'/10 in '+OPTS[S.mi].label+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'°</dd><dt>Points left</dt><dd>Accor '+Math.round(c.alloc.accLeft/1000)+'k · Marriott '+Math.round(c.alloc.marLeft/1000)+'k</dd><dt>Between stops</dt><dd class="mono">'+orderTotals(st).h.toFixed(1)+' h · €'+Math.round(orderTotals(st).e)+' pp</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'<p class="small" style="color:var(--good)">No issues found.</p>')+fixBlock(st,"custom","Apply this change")+'</div></div></div>';
+  h+='</div><div class="grid" style="position:sticky; top:120px">'+costBlock(c)+'<div class="card" style="display:grid; gap:8px"><h3>Summary</h3><dl class="kv"><dt>Visa</dt><dd>'+(v.cc?CO[v.cc].n+' · '+v.reason:'—')+'</dd><dt>Odds</dt><dd>'+(v.cc?refTxt(v.cc):'—')+'</dd><dt>Fit</dt><dd class="mono">'+f.fit+'/10 in '+OPTS[S.mi].label+'</dd><dt>Weather</dt><dd class="mono">'+f.hi+'° / '+f.lo+'°</dd><dt>Points left</dt><dd>Accor '+Math.round(c.alloc.accLeft/1000)+'k · Marriott '+Math.round(c.alloc.marLeft/1000)+'k</dd><dt>Between stops</dt><dd class="mono">'+orderTotals(st).h.toFixed(1)+' h · €'+Math.round(orderTotals(st).e)+' pp</dd></dl>'+(w.length?'<div class="warn-list">'+w.map(function(x){return '<div class="'+x[0]+'">'+x[1]+'</div>';}).join('')+'</div>':'<p class="small" style="color:var(--good)">No issues found.</p>')+'<h4 style="margin-top:10px">Ideas for this trip</h4>'+ideasHTML(st)+'</div></div></div>';
   if(st.length) h+='<div class="sec">'+itineraryBlock(st,S.mi)+'</div>';
   return h+pager("build");
 }
@@ -3885,7 +4027,7 @@ function init(){
   });
   document.addEventListener("click", function(e){
     var tb=e.target.closest("[data-ttab]"); if(tb){ S.ttab=tb.dataset.ttab; save(); var r=route(), st, rr=null; if(r.indexOf("trip-")===0){ rr=RMAP[r.slice(5)]; st=rv(rr); } else if(S.trip==="custom"){ st=S.custom; } else { rr=RMAP[S.trip]; st=rv(rr); }
-      [].forEach.call(document.querySelectorAll("[data-ttab]"),function(b){ b.setAttribute("aria-pressed", String(b===tb)); }); var box=document.getElementById("tpTab"); if(box) box.innerHTML=tpTab(st,S.ttab,rr); return; }
+      [].forEach.call(document.querySelectorAll(".seg [data-ttab]"),function(b){ b.setAttribute("aria-pressed", String(b.dataset.ttab===S.ttab)); }); var bn=document.querySelector(".ideas-banner"); if(bn&&S.ttab==="ideas") bn.remove(); var tbx=document.getElementById("tpTab"); if(tbx&&tb.closest(".ideas-banner")) tbx.scrollIntoView({block:"start", behavior:"smooth"}); var box=document.getElementById("tpTab"); if(box) box.innerHTML=tpTab(st,S.ttab,rr); return; }
     var sc=e.target.closest(".scard"); if(sc && !e.target.closest("a")){ var cid=(route().indexOf("city-")===0)?route().slice(5):null; if(!cid) return; var p=PHOTOS[cid]&&PHOTOS[cid][sc.dataset.season]; [].forEach.call(document.querySelectorAll(".scard"),function(b){ b.setAttribute("aria-pressed", String(b===sc)); }); var img=document.getElementById("cityImg"), cr=document.getElementById("cityCredit"); if(img&&p){ img.style.opacity="0"; setTimeout(function(){ img.style.backgroundImage="url('"+p.u+"')"; img.style.opacity="1"; },280); if(cr) cr.innerHTML=phCredit(p); } window.scrollTo({top:0, behavior:"smooth"}); return; }
   });
   document.addEventListener("click", function(e){
@@ -3895,6 +4037,16 @@ function init(){
       t2=saveTrip(nm, S.custom, k==="new"?null:(S.openSaved||null)); S.openSaved=t2.id; save(); toast(k==="new"?"Saved as a new trip":"Saved"); render(true); return; }
     var sh=e.target.closest("[data-share]"); if(sh){ var t3=savedAll().filter(function(x){return x.id===sh.dataset.share;})[0]; if(t3){ var u=shareURL(t3); try{ navigator.clipboard.writeText(u).then(function(){ toast("Link copied: open it on any device to restore this trip"); }, function(){ window.prompt("Copy this link", u); }); }catch(err){ window.prompt("Copy this link", u); } } return; }
     var dl=e.target.closest("[data-delsaved]"); if(dl){ var a=savedAll().filter(function(x){return x.id!==dl.dataset.delsaved;}); var gone=savedAll().filter(function(x){return x.id===dl.dataset.delsaved;})[0]; savedPut(a); if(S.openSaved===dl.dataset.delsaved) S.openSaved=null; save(); render(true); toast(gone?"Deleted “"+gone.name+"”":"Deleted"); return; }
+  });
+  document.addEventListener("click", function(e){
+    var b=e.target.closest("[data-idea]"); if(!b) return;
+    if(b.dataset.idea.indexOf("month:")===0){ var pm=S.mi; S.mi=+b.dataset.idea.split(":")[1]; save(); render(true); showUndo("Switched to "+OPTS[S.mi].long, function(){ S.mi=pm; save(); render(true); }); return; }
+    var r=route(), rr=r.indexOf("trip-")===0?RMAP[r.slice(5)]:null, st=rr?rv(rr):S.custom, before=stopsCopy(S.custom||[]), beforeTrip=S.trip, beforeOpen=S.openSaved;
+    if(rr){ backupCustom(); S.openSaved=null; }
+    S.custom=applyIdea(st, b.dataset.idea); S.pay={}; S.trip="custom"; save();
+    var und=function(){ S.custom=before; S.trip=beforeTrip; S.openSaved=beforeOpen; save(); if(rr) location.hash="#trip-"+rr.id; else render(true); };
+    if(route()!=="mytrip"&&route()!=="build"){ location.hash="#mytrip"; } else render(true);
+    showUndo("Change applied to your trip", und);
   });
   document.addEventListener("mouseover", function(e){ var d=e.target.closest && e.target.closest(".tp-sheet [data-city]"); if(d) hotCity(d.dataset.city); });
   window.addEventListener("resize", function(){ var nav=$("#steps"), a=nav&&nav.querySelector('[aria-current="page"]'), ind=nav&&nav.querySelector(".nav-ind"); if(a&&ind){ ind.style.left=a.offsetLeft+"px"; ind.style.width=a.offsetWidth+"px"; } });
@@ -3929,7 +4081,7 @@ function init(){
   render(false);
 }
 if(HAS_DOM) init();
-if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX,passPlan:passPlan,passBlock:passBlock,bookLinks:bookLinks,viewFlights:viewFlights,flStrategies:flStrategies,viewHome2:viewHome2,viewTrips2:viewTrips2,viewTrip2:viewTrip2,viewMy:viewMy,viewTools:viewTools,tpTab:tpTab,miniRoute:miniRoute,cityHero:cityHero,PHOTOS:PHOTOS,saveTrip:saveTrip,savedAll:savedAll,backupCustom:backupCustom,savedSection:savedSection};
+if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX,passPlan:passPlan,passBlock:passBlock,bookLinks:bookLinks,viewFlights:viewFlights,flStrategies:flStrategies,viewHome2:viewHome2,viewTrips2:viewTrips2,viewTrip2:viewTrip2,viewMy:viewMy,viewTools:viewTools,tpTab:tpTab,miniRoute:miniRoute,cityHero:cityHero,PHOTOS:PHOTOS,tripIdeas:tripIdeas,applyIdea:applyIdea,hotelsBlock:hotelsBlock,saveTrip:saveTrip,savedAll:savedAll,backupCustom:backupCustom,savedSection:savedSection};
 })();
 </script>
 
