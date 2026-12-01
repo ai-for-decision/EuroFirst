@@ -4517,7 +4517,7 @@ function ptCombine(){ var P=PT.maps.points, C=PT.maps.cash, hasP=P.read&&P.kind=
       C.pins.forEach(function(q,ci){ if(!doneC[ci]) rows.push({p:"", cash:q.v, n:nameOf(gC,ci), cx:q.x, cy:q.y, city:city, why:"Only on the cash map"}); }); }
     else C.pins.forEach(function(q,ci){ rows.push({p:"", cash:q.v, n:nameOf(gC,ci), cx:q.x, cy:q.y, city:city}); }); }
   /* multi-city maps: city per hotel from the nearest site-city name on the map */
-  if(!gP&&!gC&&!single){ var src=hasP?P:C, key=hasP?"px":"cx", keyY=hasP?"py":"cy", diag=Math.hypot(src.w,src.h), labels=[];
+  if(!gP&&!gC&&!single&&vk.length){ var src=hasP?P:C, key=hasP?"px":"cx", keyY=hasP?"py":"cy", diag=Math.hypot(src.w,src.h), labels=[];
     src.words.forEach(function(wd){ var id=ptMatchCity(wd.t, CITY_ORDER.filter(function(x){ return !PT.ccs.length || PT.ccs.indexOf(CITIES[x].cc)>-1; })); if(id) labels.push({id:id,x:wd.x,y:wd.y}); });
     rows.forEach(function(r){ if(r[key]==null) return; var b=null; labels.forEach(function(l){ var d=Math.hypot(l.x-r[key], l.y-r[keyY]); if(!b||d<b.d) b={d:d,id:l.id}; }); r.city=(b&&b.d<diag*0.09)?b.id:(PT.city||"_skip"); r.why=(b&&b.d<diag*0.09)?"Near "+CITIES[b.id].name+" on the map":"Not near a city on this site"; }); }
   /* unnamed hotels: label by nearest district name */
