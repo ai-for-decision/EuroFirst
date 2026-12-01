@@ -592,6 +592,14 @@ body.is-map footer{display:none}
 .hdot.old{background:transparent; border:2px solid var(--c); width:9px; height:9px}
 .hpin{background:var(--c); color:#fff; font-weight:800; font-size:11px; line-height:20px; height:20px; padding:0 6px; border-radius:10px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,.35); white-space:nowrap; min-width:30px}
 .hpin.old,.hpin.none{width:10px; height:10px; min-width:0; padding:0; border-radius:50%; background:transparent; border:3px solid var(--c); box-shadow:none}
+
+.cpp{position:relative; height:6px; border-radius:99px; background:var(--surface-2); margin-top:4px; overflow:visible}
+.cpp i{display:block; height:100%; border-radius:99px}
+.cpp s{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); opacity:.55}
+.cpp-sum{display:grid; gap:2px; margin-top:8px; padding:10px 12px; border-radius:12px; font-size:.85rem}
+.cpp-sum.good{background:color-mix(in srgb,var(--good) 14%,transparent)}
+.cpp-sum.warn{background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.cpp-sum span{color:var(--muted); font-size:.8rem}
 </style>
 </head>
 <body>
@@ -3615,6 +3623,17 @@ var PTS={
   {n:"Hilton hotel near the Jordaan / Haarlemmerbuurt (name not shown; grey pin)", p:100000, t:4, w:"Canal ring, north-west of Dam"},
   {n:"Waldorf Astoria Amsterdam", p:427000, t:5, w:"Herengracht canal palaces; luxury"}],
   note:"One more pin near Dam was partly hidden (about 50,000 or 150,000); check it on Hilton’s site. Hilton Amsterdam (Apollolaan) showed no points price."},
+ vienna:{prog:"Hilton Honors", when:"15–16 September, 1 night, 2 guests (cash and points maps)", m:8, list:[
+  {n:"Spark by Hilton Vienna Donaustadt", p:35000, cash:93, t:2, w:"Donaustadt, by the U1; about 15 min to the centre"},
+  {n:"Hilton Garden Inn Vienna South", p:40000, cash:131, t:3, w:"Meidling / south; U6 or trams to the centre"},
+  {n:"Hampton or Spark by Hilton Vienna Messe (pins overlap)", p:35000, cash:132, t:2, w:"By the Prater and Messe, U2"},
+  {n:"Hilton Vienna Waterfront", p:45000, cash:215, t:3, w:"On the Danube, Handelskai"},
+  {n:"Hilton Vienna Park", p:60000, cash:235, t:4, w:"Stadtpark, by Wien Mitte station"},
+  {n:"Hilton Vienna Plaza", p:65000, cash:271, t:4, w:"Schottenring, Ringstrasse"},
+  {n:"Hilton hotel near MuseumsQuartier (name not shown)", p:75000, cash:290, t:4, w:"Mariahilf / MuseumsQuartier"},
+  {n:"Hotel Astoria Vienna, Curio Collection by Hilton", p:70000, cash:304, t:4, w:"Old town, by the Opera"},
+  {n:"Hilton hotel near Rathaus / Josefstadt (name not shown)", p:90000, cash:339, t:4, w:"West of the Ringstrasse"}],
+  note:"Cash and points pins paired by position on the two maps. Cash is Hilton’s map price for the night (city tax may be extra). Two of the 11 hotels showed no price."},
  brussels:{prog:"Hilton Honors", when:"15–16 September, 1 night", m:8, list:[
   {n:"Hilton Garden Inn Brussels Airport", p:36000, t:3, w:"Diegem, by the airport; about 20 min by train to the centre"},
   {n:"DoubleTree by Hilton Brussels City", p:42000, t:3, w:"Place Rogier, by Brussels-North station; walk or metro to the Grand-Place"},
@@ -3627,14 +3646,20 @@ var PT_KEY="eurofirst-points-v1";
 function ptGet(){ try{ var a=JSON.parse(localStorage.getItem(PT_KEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
 function ptPut(a){ try{ localStorage.setItem(PT_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }
 function ptCard(c, title, rows, valPt, mEst, opts){ opts=opts||{};
-  var body=rows.slice().sort(function(a,b){return a.p-b.p;}).map(function(x){
-    var be=Math.round(x.p*valPt), est=x.t?Math.round(nightly(c,mEst,"balanced")*(x.t===5?TIERF5:TIERF[x.t])/5)*5:null, cash=x.cash?+x.cash:null, verdict='';
-    if(cash){ var use=cash>be; verdict='<span style="color:'+(use?'var(--good)':'var(--warn)')+'; font-weight:700">'+(use?'Use points':'Pay cash')+'</span><div class="tiny muted">'+(cash/x.p*100).toFixed(2)+'¢ a point</div>'; }
-    var nm=String(x.n||"Hotel (name not given)"), q=encodeURIComponent(nm.replace(/\s*\(.*\)/,"")+" "+c.name.replace(/\s*\(.*\)/,"")), named=x.n && nm.indexOf("name not")<0;
-    return '<tr><td class="small"><b>'+(named?'<a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener">'+esc(nm)+'</a>':esc(nm))+'</b>'+(x.w?'<div class="tiny muted">'+esc(x.w)+'</div>':'')+'</td><td class="n">'+(+x.p).toLocaleString("en-US")+'</td><td class="n"><b>€'+be+'</b></td><td class="n">'+(cash?'€'+cash+' <span class="tiny muted">yours</span>':est?'<span class="muted">about €'+est+'</span>':'<span class="muted">—</span>')+'</td><td class="small">'+verdict+'</td></tr>'; }).join('');
-  return '<div class="card"><div class="between"><h4 style="margin:0">'+title+'</h4>'+(opts.del!=null?'<button type="button" class="btn ghost sm" data-ptdel="'+opts.del+'">Remove</button>':cf("L"))+'</div>'+
-   '<div class="tbl" style="margin-top:8px"><table class="t" style="min-width:0"><thead><tr><th>Hotel</th><th>Points</th><th>Use points if cash is above</th><th>Cash</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div>'+
-   '<p class="tiny muted" style="margin-top:6px">'+(opts.note||'')+' Break-even values points at about '+(valPt*100).toFixed(2)+' euro-cents each (Guessing): if the cash rate for the same night is higher, use points; if lower, pay cash and keep the points.</p></div>'; }
+  var vals=[], body=rows.slice().sort(function(a,b){return a.p-b.p;}).map(function(x){
+    var be=Math.round(x.p*valPt), est=x.t?Math.round(nightly(c,mEst,"balanced")*(x.t===5?TIERF5:TIERF[x.t])/5)*5:null, cash=x.cash?+x.cash:null, cpp=cash?cash/x.p*100:null; if(cpp) vals.push(cpp);
+    var nm=String(x.n||"Hotel (name not given)"), q=encodeURIComponent(nm.replace(/\s*\(.*\)/,"")+" "+c.name.replace(/\s*\(.*\)/,"")), named=x.n && nm.indexOf("name not")<0 && nm.indexOf(" or ")<0;
+    var bar=cpp?'<div class="cpp"><i style="width:'+Math.min(100,cpp/1.2*100)+'%; background:'+(cpp>=valPt*100?'var(--good)':'var(--warn)')+'"></i><s style="left:'+(valPt*100/1.2*100)+'%"></s></div>':'';
+    return '<tr><td class="small"><b>'+(named?'<a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener">'+esc(nm)+'</a>':esc(nm))+'</b>'+(x.w?'<div class="tiny muted">'+esc(x.w)+'</div>':'')+'</td>'+
+     '<td class="n">'+(+x.p).toLocaleString("en-US")+'</td>'+
+     '<td class="n">'+(cash?'<b>€'+cash+'</b>':est?'<span class="muted">~€'+est+'?</span>':'<span class="muted">—</span>')+'</td>'+
+     '<td class="small" style="min-width:120px">'+(cpp?'<b>'+cpp.toFixed(2)+'¢</b> a point'+bar:'<span class="tiny muted">worth it if cash &gt; €'+be+'</span>')+'</td>'+
+     '<td class="small">'+(cpp?'<span style="color:'+(cpp>=valPt*100?'var(--good)':'var(--warn)')+'; font-weight:700">'+(cpp>=valPt*100?'Use points':'Pay cash')+'</span>':'')+'</td></tr>'; }).join('');
+  var sum=''; if(vals.length>=2){ var sv=vals.slice().sort(function(a,b){return a-b;}), med=sv[Math.floor(sv.length/2)], best=sv[sv.length-1], good=med>=valPt*100;
+    sum='<div class="cpp-sum '+(good?'good':'warn')+'"><b>'+(good?'Points are good value here':'Pay cash here, keep your points')+'</b><span>Median '+med.toFixed(2)+'¢ a point across '+vals.length+' hotels (best '+best.toFixed(2)+'¢), against a typical '+(valPt*100).toFixed(2)+'¢. '+(good?'':'1¢ a point would need cash of about €'+Math.round(rows[0].p/100)+'+ for '+(+rows[0].p).toLocaleString("en-US")+' points.')+'</span></div>'; }
+  return '<div class="card"><div class="between"><h4 style="margin:0">'+title+'</h4>'+(opts.del!=null?'<button type="button" class="btn ghost sm" data-ptdel="'+opts.del+'">Remove</button>':cf("L"))+'</div>'+sum+
+   '<div class="tbl" style="margin-top:8px"><table class="t" style="min-width:0"><thead><tr><th>Hotel</th><th>Points</th><th>Cash</th><th>Value per point</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div>'+
+   '<p class="tiny muted" style="margin-top:6px">'+(opts.note||'')+' Value per point = cash ÷ points, in euro-cents. The line on each bar marks a typical Hilton point (about '+(valPt*100).toFixed(2)+'¢, Guessing): above it, use points; below it, pay cash and keep the points. “~€…?” is this site’s rough guess where no cash price was given.</p></div>'; }
 
 /* ================= HILTON AWARD BANDS, 2019 (Million Mile Secrets / Travel is Free “Complete map of Hilton hotels”, 8 Apr 2019) ================= */
 /* [name, band 1-8, min points, max points]. Hilton has no award chart; these were the observed standard-room ranges in 2019 and are now outdated. */
@@ -4324,7 +4349,7 @@ document.addEventListener("click", function(e){ var b=e.target.closest&&e.target
 }
 
 /* ================= POINTS FROM A SCREENSHOT (OCR runs in the browser) ================= */
-var PT={img:null, w:0, h:0, words:[], rows:[], ccs:[], city:"", prog:"hilton", ci:"", nights:1, status:"", busy:false, worker:null};
+var PT={img:null, w:0, h:0, words:[], rows:[], ccs:[], city:"", prog:"hilton", ci:"", nights:1, status:"", busy:false, worker:null, cash:null};
 function ptCityOpts(sel){ var ids=CITY_ORDER.filter(function(id){ return !PT.ccs.length || PT.ccs.indexOf(CITIES[id].cc)>-1; }).sort(function(a,b){ return CITIES[a].name.localeCompare(CITIES[b].name); });
   return '<option value="">Choose a city…</option>'+ids.map(function(id){ return '<option value="'+id+'"'+(sel===id?' selected':'')+'>'+esc(CITIES[id].name)+' · '+CO[CITIES[id].cc].n+'</option>'; }).join('')+'<option value="_skip"'+(sel==="_skip"?' selected':'')+'>Not on this site (skip)</option>'; }
 function ptCountries(){ var seen={}; CITY_ORDER.forEach(function(id){ seen[CITIES[id].cc]=1; }); return Object.keys(seen).filter(function(k){ return CO[k]; }).sort(function(a,b){ return CO[a].n.localeCompare(CO[b].n); }); }
@@ -4337,14 +4362,17 @@ function ptRowsHTML(){
     return '<tr><td><span class="pt-badge">'+(i+1)+'</span></td><td><input class="pt-in num" data-i="'+i+'" data-f="p" type="number" min="0" step="500" value="'+(r.p||'')+'" style="width:110px"></td><td><select class="pt-in" data-i="'+i+'" data-f="city" style="max-width:220px">'+ptCityOpts(r.city)+'</select>'+(r.why?'<div class="tiny muted">'+esc(r.why)+'</div>':'')+'</td><td><input class="pt-in" data-i="'+i+'" data-f="n" type="text" maxlength="90" placeholder="e.g. DoubleTree Centraal" value="'+esc(r.n||'')+'"'+(r.city&&r.city!=="_skip"?' list="ptdl-'+r.city+'"':'')+'></td><td><input class="pt-in num" data-i="'+i+'" data-f="cash" type="number" min="0" step="5" value="'+(r.cash||'')+'" style="width:90px"></td><td><button type="button" class="btn ghost sm" data-ptrm="'+i+'" aria-label="Remove row '+(i+1)+'">✕</button></td></tr>'; }).join('')+'</tbody></table></div>'; }
 function ptPrevHTML(){ if(!PT.img) return '';
   return '<div class="pt-prev"><img src="'+PT.img+'" alt="Your screenshot">'+PT.rows.map(function(r,i){ return r.x==null?'':'<span class="pt-badge pt-mark" style="left:'+(r.x/PT.w*100)+'%; top:'+(r.y/PT.h*100)+'%">'+(i+1)+'</span>'; }).join('')+'</div>'; }
+function ptCashHTML(){ var C=PT.cash;
+  return '<div class="small" style="border-top:1px dashed var(--line); padding-top:10px"><b>Optional: the cash version of the same map</b><p class="tiny muted" style="margin:2px 0 6px">On Hilton, switch the same search to cash (untick “Use points”) and screenshot it. Paste it here after the points map is read, and cash prices are matched to each hotel, so you see the value per point.</p>'+
+   (C&&C.img?'<div class="pt-prev" style="max-width:340px"><img src="'+C.img+'" alt="Your cash screenshot"></div>':'<label class="btn ghost sm" for="ptFileCash" style="cursor:pointer">Choose cash image</label>')+'<input type="file" id="ptFileCash" accept="image/*" style="position:absolute; opacity:0; width:1px; height:1px"></div>'; }
 function ptSavedHTML(){ var a=ptGet(); if(!a.length) return '<p class="small muted">Nothing saved yet.</p>';
   return '<div style="display:grid; gap:6px">'+a.map(function(sn,i){ var by={}; sn.rows.forEach(function(r){ by[r.city]=(by[r.city]||0)+1; });
     return '<div class="between card" style="padding:10px 12px"><div class="small"><b>'+(PROGS[sn.prog]||PROGS.other)[0]+'</b> · '+esc(sn.when||'dates not given')+'<div class="tiny muted">'+Object.keys(by).map(function(id){ return '<a href="#city-'+id+'">'+esc(CITIES[id]?CITIES[id].name:id)+'</a> ('+by[id]+')'; }).join(' · ')+'</div></div><button type="button" class="btn ghost sm" data-ptdel="'+i+'">Remove</button></div>'; }).join('')+'</div>'; }
-function ptRefresh(){ var a=document.getElementById("ptRows"); if(a) a.innerHTML=ptRowsHTML(); var b=document.getElementById("ptPrev"); if(b) b.innerHTML=ptPrevHTML(); var s=document.getElementById("ptStatus"); if(s) s.textContent=PT.status; var v=document.getElementById("ptSaved"); if(v) v.innerHTML=ptSavedHTML(); var sv=document.getElementById("ptSave"); if(sv) sv.disabled=!PT.rows.some(function(r){ return r.p>0&&r.city&&r.city!=="_skip"; }); }
+function ptRefresh(){ var a=document.getElementById("ptRows"); if(a) a.innerHTML=ptRowsHTML(); var b=document.getElementById("ptPrev"); if(b) b.innerHTML=ptPrevHTML(); var s=document.getElementById("ptStatus"); if(s) s.textContent=PT.status; var cb=document.getElementById("ptCashBox"); if(cb) cb.innerHTML=ptCashHTML(); var v=document.getElementById("ptSaved"); if(v) v.innerHTML=ptSavedHTML(); var sv=document.getElementById("ptSave"); if(sv) sv.disabled=!PT.rows.some(function(r){ return r.p>0&&r.city&&r.city!=="_skip"; }); }
 function viewPoints(){
   var h='<div class="vhead"><div class="eyebrow">Toolbox</div><h2>Hotel points from a screenshot</h2><p class="lede">Paste a screenshot of a hotel points map or list (Hilton, Marriott, Accor and others). The numbers are read in your browser, you confirm the city and hotel for each, and they appear on those cities’ pages with a points-or-cash verdict.</p></div>';
   h+='<div class="grid g2" style="align-items:start"><div style="display:grid; gap:12px">';
-  h+='<div class="card pt-drop" id="ptDrop" tabindex="0" aria-label="Paste or drop a screenshot here"><b>1 · Paste, drop or choose a screenshot</b><p class="small muted" style="margin:4px 0 8px">Press '+(/Mac/.test(navigator.platform||"")?'⌘V':'Ctrl+V')+' anywhere on this page, drag an image here, or</p><label class="btn sm" for="ptFile" style="cursor:pointer">Choose image</label><input type="file" id="ptFile" accept="image/*" style="position:absolute; opacity:0; width:1px; height:1px"><div id="ptPrev" style="margin-top:10px">'+ptPrevHTML()+'</div><div class="tiny muted" id="ptStatus" role="status" aria-live="polite" style="margin-top:6px">'+esc(PT.status)+'</div></div>';
+  h+='<div class="card pt-drop" id="ptDrop" tabindex="0" aria-label="Paste or drop a screenshot here"><b>1 · Paste, drop or choose a screenshot</b><p class="small muted" style="margin:4px 0 8px">Press '+(/Mac/.test(navigator.platform||"")?'⌘V':'Ctrl+V')+' anywhere on this page, drag an image here, or</p><label class="btn sm" for="ptFile" style="cursor:pointer">Choose image</label><input type="file" id="ptFile" accept="image/*" style="position:absolute; opacity:0; width:1px; height:1px"><div id="ptPrev" style="margin-top:10px">'+ptPrevHTML()+'</div><div id="ptCashBox" style="margin-top:10px">'+ptCashHTML()+'</div><div class="tiny muted" id="ptStatus" role="status" aria-live="polite" style="margin-top:6px">'+esc(PT.status)+'</div></div>';
   h+='<div class="card"><b>2 · What is it?</b><div class="go-set" style="margin-top:8px"><div class="field"><label for="ptProg">Programme</label><select id="ptProg">'+Object.keys(PROGS).map(function(k){ return '<option value="'+k+'"'+(PT.prog===k?' selected':'')+'>'+PROGS[k][0]+'</option>'; }).join('')+'</select></div><div class="field"><label for="ptCi">Check-in</label><input type="date" id="ptCi" value="'+esc(PT.ci)+'"></div><div class="field"><label for="ptN">Nights</label><input type="number" id="ptN" min="1" max="30" value="'+PT.nights+'"></div></div>'+
    '<div class="small" style="margin-top:10px"><b>Which country or countries does it show?</b> <span class="muted">Limits the city suggestions.</span></div><div class="vck-tabs">'+ptCountries().map(function(k){ return '<button type="button" class="chip" data-ptcc="'+k+'" aria-pressed="'+(PT.ccs.indexOf(k)>-1)+'">'+CO[k].n+'</button>'; }).join('')+'</div>'+
    '<div class="field" style="margin-top:6px"><label for="ptCity">Default city for numbers with no nearby place name</label><select id="ptCity">'+ptCityOpts(PT.city)+'</select></div></div>';
@@ -4356,35 +4384,71 @@ function viewPoints(){
 function ptLoadScript(){ return new Promise(function(res, rej){ if(window.Tesseract) return res(); var s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.onload=function(){ res(); }; s.onerror=function(){ rej(new Error("Couldn’t load the text reader. Check your connection.")); }; document.head.appendChild(s); }); }
 function ptCanvas(img, scale, invert){ var c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*scale); c.height=Math.round(img.naturalHeight*scale); var x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(img,0,0,c.width,c.height);
   var d=x.getImageData(0,0,c.width,c.height), p=d.data; for(var i=0;i<p.length;i+=4){ var l=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2]; if(invert) l=255-l; l=l<128?Math.max(0,l*0.6):Math.min(255,l*1.15); p[i]=p[i+1]=p[i+2]=l; } x.putImageData(d,0,0); return c; }
-function ptMatchCity(word, cands){ var w=foldTxt(word).replace(/[^a-z]/g,""); if(w.length<4) return null; var best=null;
+var PT_ALIAS={wien:"vienna",munchen:"munich",muenchen:"munich",praha:"prague",koln:"cologne",bruxelles:"brussels",brussel:"brussels",firenze:"florence",venezia:"venice",roma:"rome",milano:"milan",napoli:"naples",lisboa:"lisbon",warszawa:"warsaw",nurnberg:"nuremberg",kobenhavn:"copenhagen",zurich:"zurich",geneve:"montreux",sevilla:"seville",athina:"athens",krakow:"krakow"};
+function ptMatchCity(word, cands){ var w=foldTxt(word).replace(/[^a-z]/g,""); if(w.length<4) return null; if(PT_ALIAS[w] && cands.indexOf(PT_ALIAS[w])>-1) return PT_ALIAS[w]; var best=null;
   cands.forEach(function(id){ var nm=foldTxt(CITIES[id].name.replace(/\s*\(.*\)/,"")), parts=nm.split(/[^a-z]+/).filter(function(p){ return p.length>=4 && ["lake","fjords","the","and"].indexOf(p)<0; }), joined=nm.replace(/[^a-z]/g,"");
     var hit=w===joined || w===id || parts.some(function(p){ return w===p || (w.length>=5 && (w.indexOf(p)===0 || p.indexOf(w)===0)); }) || (joined.length>=6 && w.indexOf(joined)===0);
     if(hit && (!best || joined.length>best.len)) best={id:id, len:joined.length}; });
   return best&&best.id; }
 function ptPins(img){ var W=img.naturalWidth, H=img.naturalHeight, c=document.createElement("canvas"); c.width=W; c.height=H; var x=c.getContext("2d"); x.drawImage(img,0,0); var p=x.getImageData(0,0,W,H).data, m=new Uint8Array(W*H);
   for(var i=0,j=0;i<p.length;i+=4,j++){ var r=p[i],g=p[i+1],b=p[i+2], l=0.299*r+0.587*g+0.114*b, sat=Math.max(r,g,b)-Math.min(r,g,b); m[j]=(l<135 && (sat>25 || l<125))?1:0; }
-  var seen=new Uint8Array(W*H), out=[], st=new Int32Array(W*H);
-  for(var k=0;k<W*H;k++){ if(!m[k]||seen[k]) continue; var top=0, x0=W, x1=0, y0=H, y1=0, n=0; st[top++]=k; seen[k]=1;
-    while(top){ var q=st[--top], qx=q%W, qy=(q-qx)/W; n++; if(qx<x0)x0=qx; if(qx>x1)x1=qx; if(qy<y0)y0=qy; if(qy>y1)y1=qy;
+  var seen=new Uint8Array(W*H), out=[], st=new Int32Array(W*H), lum=new Float32Array(W*H); for(var i2=0,j2=0;i2<p.length;i2+=4,j2++) lum[j2]=0.299*p[i2]+0.587*p[i2+1]+0.114*p[i2+2];
+  for(var k=0;k<W*H;k++){ if(!m[k]||seen[k]) continue; var top=0, x0=W, x1=0, y0=H, y1=0, n=0, ls=0; st[top++]=k; seen[k]=1;
+    while(top){ var q=st[--top], qx=q%W, qy=(q-qx)/W; n++; ls+=lum[q]; if(qx<x0)x0=qx; if(qx>x1)x1=qx; if(qy<y0)y0=qy; if(qy>y1)y1=qy;
       if(qx>0&&m[q-1]&&!seen[q-1]){seen[q-1]=1;st[top++]=q-1;} if(qx<W-1&&m[q+1]&&!seen[q+1]){seen[q+1]=1;st[top++]=q+1;} if(qy>0&&m[q-W]&&!seen[q-W]){seen[q-W]=1;st[top++]=q-W;} if(qy<H-1&&m[q+W]&&!seen[q+W]){seen[q+W]=1;st[top++]=q+W;} }
-    var w=x1-x0+1, hh=y1-y0+1; if(w>=40 && w<=360 && hh>=16 && hh<=140 && w>hh*1.15 && n/(w*hh)>0.38) out.push({x0:x0,y0:y0,x1:x1,y1:y1}); }
+    var w=x1-x0+1, hh=y1-y0+1; if(w>=40 && w<=420 && hh>=16 && hh<=160 && w>hh*0.9 && n/(w*hh)>0.38) out.push({x0:x0,y0:y0,x1:x1,y1:y1,l:ls/n}); }
   return out; }
+/* Read every number in a (possibly merged) pin and place each one: side by side if the blob is wide, stacked if tall. */
+function ptSplit(b, vals, medW){ var n=vals.length, w=b.x1-b.x0, hh=b.y1-b.y0; if(n<=1) return n?[{v:vals[0], x:(b.x0+b.x1)/2, y:b.y0+Math.min(30,hh/2), ty:b.y1}]:[];
+  var horiz = w > Math.max(medW*1.45, hh*1.6); return vals.map(function(v,k){ return horiz ? {v:v, x:b.x0+(k+0.5)*w/n, y:b.y0+Math.min(30,hh/2), ty:b.y1} : {v:v, x:(b.x0+b.x1)/2, y:b.y0+(k+0.5)*hh/n, ty:b.y0+(k+1)*hh/n}; }); }
+function ptPick(a, b){ if(!a||!a.length) return b||[]; if(!b||!b.length) return a; if(a.length!==b.length) return a.length>b.length?a:b;
+  return a.map(function(x,i){ var y=b[i], sa=String(x), sb=String(y); return x===y?x:(sb.length>sa.length&&sb.slice(-sa.length)===sa)?x:(sa.length>sb.length&&sa.slice(-sb.length)===sb)?y:y; }); }
 function ptCrop(img, b, mode){ var top=mode===1 && (b.y1-b.y0)>=45, inset=mode===1?4:0, pad=3, sc=3, thr=mode===1?190:165;
   var sx=b.x0-pad+inset, w=b.x1-b.x0+1+pad*2-inset*2, hh=Math.round((b.y1-b.y0+1)*(top?0.62:1))+pad*2, c=document.createElement("canvas"); c.width=w*sc; c.height=hh*sc; var x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(img, sx, b.y0-pad, w, hh, 0, 0, c.width, c.height);
   var d=x.getImageData(0,0,c.width,c.height), p=d.data; for(var i=0;i<p.length;i+=4){ var l=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2], s=Math.max(p[i],p[i+1],p[i+2])-Math.min(p[i],p[i+1],p[i+2]); var v=(l>thr&&s<60)?0:255; p[i]=p[i+1]=p[i+2]=v; } x.putImageData(d,0,0); return c; }
+/* ================= AUTO-IDENTIFY HOTELS BY MAP POSITION =================
+   The pins on a hotel map form a pattern. We know where every Hilton is (OpenStreetMap), so we find the scale and offset that lays the
+   known hotels over the pins (north-up maps, Web Mercator), then name each pin after the hotel under it. Works for any crop or zoom. */
+function mercXY(lat,lon){ var r=Math.PI/180; return {x:lon*r, y:-Math.log(Math.tan(Math.PI/4+lat*r/2))}; }
+function geoFit(P, G, diag, W, H){ if(P.length<3||G.length<3) return null; var tol=diag*0.022, best=null; W=W||1e9; H=H||1e9;
+  for(var i=0;i<P.length;i++) for(var j=i+1;j<P.length;j++){ var dpx=P[j].x-P[i].x, dpy=P[j].y-P[i].y, dp=Math.hypot(dpx,dpy); if(dp<30) continue; var ap=Math.atan2(dpy,dpx);
+    for(var k=0;k<G.length;k++) for(var l=0;l<G.length;l++){ if(k===l) continue; var dgx=G[l].x-G[k].x, dgy=G[l].y-G[k].y, dg=Math.hypot(dgx,dgy); if(dg<=0) continue;
+      var da=Math.abs(ap-Math.atan2(dgy,dgx)); if(da>Math.PI) da=2*Math.PI-da; if(da>0.12) continue;
+      var s=dp/dg, tx=P[i].x-s*G[k].x, ty=P[i].y-s*G[k].y, inl=0, err=0;
+      for(var a=0;a<P.length;a++){ var m=1e9; for(var b=0;b<G.length;b++){ var d=Math.hypot(s*G[b].x+tx-P[a].x, s*G[b].y+ty-P[a].y); if(d<m) m=d; } if(m<tol){ inl++; err+=m; } }
+      if(inl<3) continue; var miss=0; for(var b2=0;b2<G.length;b2++){ var X=s*G[b2].x+tx, Y=s*G[b2].y+ty; if(X<0||Y<0||X>W||Y>H) continue; var m2=1e9; for(var a2=0;a2<P.length;a2++){ var d2=Math.hypot(P[a2].x-X,P[a2].y-Y); if(d2<m2) m2=d2; } if(m2>tol*1.5) miss++; }
+      var sc=inl-0.6*miss; if(!best || sc>best.sc || (sc===best.sc && err<best.err)) best={s:s,tx:tx,ty:ty,inl:inl,err:err,sc:sc,miss:miss}; } }
+  if(!best) return null;
+  for(var it=0; it<3; it++){ var PR=[]; P.forEach(function(p){ var m=null; G.forEach(function(g){ var d=Math.hypot(best.s*g.x+best.tx-p.x, best.s*g.y+best.ty-p.y); if(d<tol && (!m||d<m.d)) m={g:g,d:d}; }); if(m) PR.push([p,m.g]); });
+    if(PR.length<2) break; var n=PR.length, gx=0, gy=0, px=0, py=0; PR.forEach(function(q){ gx+=q[1].x; gy+=q[1].y; px+=q[0].x; py+=q[0].y; }); gx/=n; gy/=n; px/=n; py/=n;
+    var num=0, den=0; PR.forEach(function(q){ var u=q[1].x-gx, v=q[1].y-gy; num+=u*(q[0].x-px)+v*(q[0].y-py); den+=u*u+v*v; }); if(den<=0) break; var s2=num/den; best={s:s2, tx:px-s2*gx, ty:py-s2*gy, inl:n, err:best.err, sc:best.sc, miss:best.miss}; tol*=0.85; }
+  var cand=[]; P.forEach(function(p,a){ G.forEach(function(g,b){ var d=Math.hypot(best.s*g.x+best.tx-p.x, best.s*g.y+best.ty-p.y); if(d<diag*0.035) cand.push({a:a,b:b,d:d}); }); });
+  cand.sort(function(x,y){ return x.d-y.d; }); var ua={}, ub={}, pairs=[]; cand.forEach(function(c){ if(ua[c.a]||ub[c.b]) return; ua[c.a]=ub[c.b]=1; pairs.push([c.a,c.b]); });
+  best.pairs=pairs; best.inl=pairs.length; return best; }
+function geoHotels(ids){ var G=[]; ids.forEach(function(id){ ((HHOT.H||{})[id]||[]).forEach(function(x){ if(x.lat==null) return; var m=mercXY(x.lat,x.lon); G.push({x:m.x, y:m.y, n:x.n, city:id}); }); }); return G; }
+/* District and neighbourhood names within 14 km of each city (OpenStreetMap), used to recognise which city a map shows even when the city's own name is hidden. */
+var GAZ=/*GZ-BEGIN*/{}/*GZ-END*/;
+function ptCityVotes(words){ var votes={}, seen={};
+  words.forEach(function(wd){ var w=foldTxt(wd.t).replace(/[^a-z]/g,""); if(w.length<5||seen[w]) return; seen[w]=1;
+    Object.keys(GAZ).forEach(function(id){ if(GAZ[id].indexOf(w)>-1 || (w.length>=7 && GAZ[id].some(function(g){ return g.length>=7 && (g.indexOf(w)===0||w.indexOf(g)===0); }))) votes[id]=(votes[id]||0)+1; });
+    var cid=ptMatchCity(wd.t, CITY_ORDER); if(cid) votes[cid]=(votes[cid]||0)+3; });
+  return votes; }
+function ptGeoName(P, w, h, only){ var diag=Math.hypot(w,h); if(P.length<3) return null;
+  var ids=(only&&only.length?only:Object.keys(HHOT.H||{})).filter(function(id){ return CITIES[id] && (HHOT.H||{})[id] && (!PT.ccs.length || PT.ccs.indexOf(CITIES[id].cc)>-1); }), best=null;
+  ids.forEach(function(id){ var G=geoHotels([id]); if(G.length<3) return; var f=geoFit(P,G,diag,w,h); if(f && f.inl>=3 && (!best || f.sc>best.f.sc || (f.sc===best.f.sc && f.err<best.f.err))) best={id:id, f:f, G:G}; });
+  if(!best || best.f.inl < Math.max(3, Math.ceil(P.length*(only&&only.length?0.3:0.6)))) return null; return best; }
 async function ptOCR(){ if(!PT.img||PT.busy) return; PT.busy=true; PT.status="Loading the text reader…"; ptRefresh();
   try{ await ptLoadScript(); if(!PT.worker){ PT.status="Preparing the text reader (first time only)…"; ptRefresh(); PT.worker=await Tesseract.createWorker("eng"); }
     var img=new Image(); img.src=PT.img; await img.decode(); var sc=Math.min(3, Math.max(1, 2200/img.naturalWidth)), words=[], nums=[];
-    function addNum(v,x,y){ if(v<1000||v>3000000) return; if(nums.some(function(n){ return n.p===v && Math.abs(n.x-x)<30 && Math.abs(n.y-y)<25; })) return; nums.push({p:v,x:x,y:y}); }
+    function addNum(v,x,y,ty){ if(v<1000||v>3000000) return; if(nums.some(function(n){ return n.p===v && Math.abs(n.x-x)<30 && Math.abs(n.y-y)<25; })) return; nums.push({p:v,x:x,y:y,ty:ty!=null?ty:y+20}); }
     var NUMRX=/\d{1,3}(?:[,.]\d{3})+/g;
     // 1. find coloured price pins and read each one
     var pins=ptPins(img), reads=[];
     for(var mode=0; mode<2; mode++){ await PT.worker.setParameters({tessedit_pageseg_mode:mode?"7":"6", tessedit_char_whitelist:"0123456789,."});
       for(var i=0;i<pins.length;i++){ PT.status="Reading price pins ("+(mode*pins.length+i+1)+" of "+(pins.length*2)+")…"; ptRefresh();
-        var r=await PT.worker.recognize(ptCrop(img,pins[i],mode)); var m1=((r.data.text||"").replace(/\s+/g,"").match(/\d{1,3}(?:[,.]\d{3})+/)||[])[0]; reads[i]=reads[i]||[]; reads[i][mode]=m1?+m1.replace(/[,.]/g,""):null; } }
-    pins.forEach(function(b,i){ var a=reads[i][0], c2=reads[i][1], v=null;
-      if(a&&c2){ var sa=String(a), sb=String(c2); v = a===c2 ? a : (sb.length>sa.length && sb.slice(-sa.length)===sa) ? a : (sa.length>sb.length && sa.slice(-sb.length)===sb) ? c2 : c2; }
-      else v=a||c2; if(v) addNum(v, (b.x0+b.x1)/2, b.y0+Math.min(30,(b.y1-b.y0)/2)); });
+        var r=await PT.worker.recognize(ptCrop(img,pins[i],mode)); var ms=(r.data.text||"").replace(/\s+/g," ").match(/\d{1,3}(?:[,.]\d{3})+/g)||[]; reads[i]=reads[i]||[]; reads[i][mode]=ms.map(function(z){ return +z.replace(/[,.]/g,""); }); } }
+    var medW=pins.map(function(b){ return b.x1-b.x0; }).sort(function(a,b){return a-b;})[Math.floor(pins.length/2)]||100;
+    pins.forEach(function(b,i){ ptSplit(b, ptPick(reads[i][0], reads[i][1]), medW).forEach(function(q){ addNum(q.v, q.x, q.y, q.ty); }); });
     // 2. read the whole image for place names (and any prices not in coloured pins)
     await PT.worker.setParameters({tessedit_pageseg_mode:"11", tessedit_char_whitelist:""});
     PT.status="Reading place names…"; ptRefresh();
@@ -4396,17 +4460,60 @@ async function ptOCR(){ if(!PT.img||PT.busy) return; PT.busy=true; PT.status="Lo
     var diag=Math.hypot(img.naturalWidth, img.naturalHeight), uniq={}; labels.forEach(function(l){ uniq[l.id]=1; }); var only=Object.keys(uniq).length===1?Object.keys(uniq)[0]:""; if(only && !PT.city) PT.city=only;
     PT.w=img.naturalWidth; PT.h=img.naturalHeight;
     PT.rows=nums.map(function(n){ var best=null; labels.forEach(function(l){ var d=Math.hypot(l.x-n.x, l.y-n.y); if(!best||d<best.d) best={l:l, d:d}; });
-      var near=best && best.d<diag*0.18; return {p:n.p, x:n.x, y:n.y, city: near?best.l.id:(PT.city||""), why: near?'Near “'+best.l.t+'” on the map':(PT.city?'Default city':'No place name nearby: choose a city'), n:"", cash:""}; });
-    PT.status=PT.rows.length?("Found "+PT.rows.length+" points figure"+(PT.rows.length>1?"s":"")+". Check them against the image; partly hidden pins may need fixing by hand."):"No points figures found. Try a sharper screenshot, or add rows by hand.";
+      var near=best && best.d<diag*0.18; return {p:n.p, x:n.x, y:n.y, ty:n.ty, city: near?best.l.id:(PT.city||""), why: near?'Near “'+best.l.t+'” on the map':(PT.city?'Default city':'No place name nearby: choose a city'), n:"", cash:""}; });
+    var votes=ptCityVotes(words), vk=Object.keys(votes).filter(function(id){ return !PT.ccs.length || PT.ccs.indexOf(CITIES[id].cc)>-1; }).sort(function(a,b){ return votes[b]-votes[a]; }), top=vk[0], single=top && votes[top]>=2 && (!vk[1] || votes[top]>=2*votes[vk[1]]);
+    var geo=ptGeoName(PT.rows.map(function(r){ return {x:r.x, y:r.ty!=null?r.ty:r.y}; }), PT.w, PT.h, single?[top]:vk.filter(function(id){ return votes[id]>=2; })); PT.geo=geo||null;
+    if(!geo && single){ PT.city=top; PT.rows.forEach(function(r){ if(!r.city || /No place name|Default/.test(r.why||"")){ r.city=top; r.why="Recognised from district names on the map"; } }); }
+    if(geo){ PT.city=geo.id; PT.rows.forEach(function(r){ r.city=geo.id; r.why="Identified by map position"; }); geo.f.pairs.forEach(function(pr){ PT.rows[pr[0]].n=geo.G[pr[1]].n; }); }
+    var cityNow=geo?geo.id:(single?top:""); if(cityNow){ var gz=GAZ[cityNow]||[], lab=words.filter(function(wd){ var w=foldTxt(wd.t).replace(/[^a-z]/g,""); return w.length>=5 && gz.indexOf(w)>-1; });
+      PT.rows.forEach(function(r){ if(r.n) return; var b=null; lab.forEach(function(l){ var d=Math.hypot(l.x-r.x,l.y-r.y); if(!b||d<b.d) b={d:d,t:l.t}; }); r.n="Hilton hotel"+(b?" near "+b.t.replace(/[^A-Za-zÀ-ÿ\-]/g,"").replace(/^(.)(.*)$/,function(m,a,c){ return a.toUpperCase()+c.toLowerCase(); }):"")+" (not identified)"; if(r.why==="Identified by map position") r.why="Not in the hotel list; named by nearest district"; }); }
+    PT.status=PT.rows.length?("Found "+PT.rows.length+" points figure"+(PT.rows.length>1?"s":"")+(PT.geo?" in "+CITIES[PT.geo.id].name+"; named "+PT.geo.f.pairs.length+" hotels from their map position":"")+". Paste the cash map too for value per point, then Save."):"No points figures found. Try a sharper screenshot, or add rows by hand.";
   }catch(err){ PT.status=(err&&err.message)||"Couldn’t read the image."; try{ if(PT.worker) await PT.worker.setParameters({tessedit_char_whitelist:""}); }catch(e2){} }
   PT.busy=false; ptRefresh(); }
+async function ptOCRCash(){ var C=PT.cash; if(!C||!C.img||PT.busy) return; PT.busy=true; PT.status="Reading the cash map…"; ptRefresh();
+  try{ await ptLoadScript(); if(!PT.worker) PT.worker=await Tesseract.createWorker("eng");
+    var img=new Image(); img.src=C.img; await img.decode(); C.w=img.naturalWidth; C.h=img.naturalHeight; var pins=ptPins(img), reads=[];
+    for(var mode=0; mode<2; mode++){ await PT.worker.setParameters({tessedit_pageseg_mode:mode?"7":"6", tessedit_char_whitelist:"0123456789€$£,."});
+      for(var i=0;i<pins.length;i++){ PT.status="Reading cash pins ("+(mode*pins.length+i+1)+" of "+(pins.length*2)+")…"; ptRefresh();
+        var r=await PT.worker.recognize(ptCrop(img,pins[i],mode)); var t=(r.data.text||"").replace(/\s+/g,""), vs=[], rx=/(\d[\d.,]{0,6})[€$£]|[€$£](\d[\d.,]{0,6})/g, mm; while((mm=rx.exec(t))){ vs.push(mm[1]||mm[2]); } if(!vs.length && pins[i].l<75){ var m2=t.match(/^(\d{2,4})\d?$/); if(m2) vs.push(m2[1]); } reads[i]=reads[i]||[]; reads[i][mode]=vs.map(function(raw){ return +raw.replace(/[.,](\d{3})/g,"$1").replace(/[.,]\d{1,2}$/,""); }).filter(function(v){ return v>=20&&v<=20000; }); } }
+    await PT.worker.setParameters({tessedit_char_whitelist:""});
+    var medW=pins.map(function(b){ return b.x1-b.x0; }).sort(function(a,b){return a-b;})[Math.floor(pins.length/2)]||100, cp=[]; pins.forEach(function(b,i){ ptSplit(b, ptPick(reads[i][0], reads[i][1]), medW).forEach(function(q){ cp.push(q); }); });
+    C.pins=cp; var n=0;
+    if(PT.geo){ var G=PT.geo.G, f=geoFit(cp.map(function(q){ return {x:q.x,y:q.ty}; }), G, Math.hypot(C.w,C.h), C.w, C.h);
+      if(f && f.inl>=3){ var usedC={}; f.pairs.forEach(function(pr){ var hn=G[pr[1]].n; PT.rows.forEach(function(r){ if(r.n===hn){ r.cash=cp[pr[0]].v; usedC[pr[0]]=1; n++; } }); });
+        /* both maps are now placed on the real map, so convert leftover cash pins into the points image and pair by distance */
+        var gp=PT.geo.f, k=gp.s/f.s, tol=Math.hypot(PT.w,PT.h)*0.03, cand=[];
+        cp.forEach(function(q,ci){ if(usedC[ci]) return; var X=k*(q.x-f.tx)+gp.tx, Y=k*(q.ty-f.ty)+gp.ty; PT.rows.forEach(function(r,ri){ if(r.cash) return; var d=Math.hypot(r.x-X,(r.ty!=null?r.ty:r.y)-Y); if(d<tol) cand.push({ci:ci,ri:ri,d:d}); }); });
+        cand.sort(function(a,b){ return a.d-b.d; }); var uc={}, ur={}; cand.forEach(function(c){ if(uc[c.ci]||ur[c.ri]) return; uc[c.ci]=ur[c.ri]=1; PT.rows[c.ri].cash=cp[c.ci].v; n++; }); } }
+    if(n<Math.min(3,cp.length)) n=ptPair(); PT.status=cp.length?("Read "+cp.length+" cash prices and matched "+n+" to points prices. Check the Cash column."):"No cash prices found on that image.";
+  }catch(err){ PT.status=(err&&err.message)||"Couldn’t read the cash image."; try{ if(PT.worker) await PT.worker.setParameters({tessedit_char_whitelist:""}); }catch(e2){} }
+  PT.busy=false; ptRefresh(); }
+/* Line up the two maps: find the scale and offset that best overlays the cash pins onto the points pins, then match each pin to its nearest partner. */
+function ptPair(){ var A=(PT.cash&&PT.cash.pins)||[], B=PT.rows.filter(function(r){ return r.x!=null; }); if(A.length<2||B.length<2) return 0;
+  var tol=Math.max(PT.w,PT.h)*0.025, best=null;
+  for(var i=0;i<A.length;i++) for(var j=0;j<A.length;j++){ if(i===j) continue; var dax=A[j].x-A[i].x, day=A[j].y-A[i].y, da=Math.hypot(dax,day); if(da<40) continue;
+    for(var k=0;k<B.length;k++) for(var l=0;l<B.length;l++){ if(k===l) continue; var dbx=B[l].x-B[k].x, dby=B[l].y-B[k].y, db=Math.hypot(dbx,dby); if(db<40) continue;
+      var s=db/da; if(s<0.3||s>4) continue; var ang=Math.abs(Math.atan2(day,dax)-Math.atan2(dby,dbx)); if(ang>0.12 && Math.abs(ang-2*Math.PI)>0.12) continue;
+      var tx=B[k].x-s*A[i].x, ty=B[k].y-s*A[i].y, inl=0, err=0;
+      A.forEach(function(p){ var X=s*p.x+tx, Y=s*p.y+ty, m=1e9; B.forEach(function(q){ var d=Math.hypot(q.x-X,q.y-Y); if(d<m) m=d; }); if(m<tol){ inl++; err+=m; } });
+      if(!best || inl>best.inl || (inl===best.inl && err<best.err)) best={s:s,tx:tx,ty:ty,inl:inl,err:err}; } }
+  if(!best||best.inl<2) return 0;
+  for(var it=0; it<2; it++){ var P2=[]; A.forEach(function(p){ var X=best.s*p.x+best.tx, Y=best.s*p.y+best.ty, m=null; B.forEach(function(q){ var d=Math.hypot(q.x-X,q.y-Y); if(d<tol && (!m||d<m.d)) m={q:q,d:d}; }); if(m) P2.push([p,m.q]); });
+    if(P2.length<2) break; var n2=P2.length, ax=0, ay=0, bx=0, by=0; P2.forEach(function(pq){ ax+=pq[0].x; ay+=pq[0].y; bx+=pq[1].x; by+=pq[1].y; }); ax/=n2; ay/=n2; bx/=n2; by/=n2;
+    var num=0, den=0; P2.forEach(function(pq){ var u=pq[0].x-ax, v=pq[0].y-ay; num+=u*(pq[1].x-bx)+v*(pq[1].y-by); den+=u*u+v*v; }); if(den<=0) break; var s2=num/den; best={s:s2, tx:bx-s2*ax, ty:by-s2*ay, inl:n2, err:0}; tol*=0.8; }
+  var pairs=[]; A.forEach(function(p,ai){ var X=best.s*p.x+best.tx, Y=best.s*p.y+best.ty; B.forEach(function(q,bi){ var d=Math.hypot(q.x-X,q.y-Y); if(d<tol*1.6) pairs.push({ai:ai,bi:bi,d:d}); }); });
+  pairs.sort(function(a,b){ return a.d-b.d; }); var ua={}, ub={}, n=0;
+  pairs.forEach(function(pr){ if(ua[pr.ai]||ub[pr.bi]) return; ua[pr.ai]=ub[pr.bi]=1; B[pr.bi].cash=A[pr.ai].v; n++; });
+  return n; }
+function ptLoadCash(file){ if(!file||!/^image\//.test(file.type)) return; var fr=new FileReader(); fr.onload=function(){ PT.cash={img:fr.result, pins:[]}; ptRefresh(); ptOCRCash(); }; fr.readAsDataURL(file); }
 function ptLoad(file){ if(!file||!/^image\//.test(file.type)) { PT.status="That isn’t an image."; ptRefresh(); return; } var fr=new FileReader(); fr.onload=function(){ PT.img=fr.result; PT.rows=[]; var im=new Image(); im.onload=function(){ PT.w=im.naturalWidth; PT.h=im.naturalHeight; ptRefresh(); var rb=document.getElementById("ptRead"); if(rb) rb.disabled=false; ptOCR(); }; im.src=PT.img; }; fr.readAsDataURL(file); }
 if(typeof document!=="undefined"){
- document.addEventListener("paste", function(e){ if(route()!=="points") return; var it=[].slice.call((e.clipboardData||{}).items||[]).find(function(x){ return x.type&&x.type.indexOf("image/")===0; }); if(it){ e.preventDefault(); ptLoad(it.getAsFile()); } });
+ document.addEventListener("paste", function(e){ if(route()!=="points") return; var it=[].slice.call((e.clipboardData||{}).items||[]).find(function(x){ return x.type&&x.type.indexOf("image/")===0; }); if(it){ e.preventDefault(); if(PT.img && PT.rows.length && !PT.busy && !(PT.cash&&PT.cash.img)) ptLoadCash(it.getAsFile()); else ptLoad(it.getAsFile()); } });
  document.addEventListener("dragover", function(e){ if(route()==="points" && e.target.closest&&e.target.closest("#ptDrop")) { e.preventDefault(); } });
  document.addEventListener("drop", function(e){ if(route()!=="points") return; var z=e.target.closest&&e.target.closest("#ptDrop"); if(!z) return; e.preventDefault(); var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) ptLoad(f); });
  document.addEventListener("change", function(e){ var t=e.target; if(!t) return;
   if(t.id==="ptFile"){ ptLoad(t.files&&t.files[0]); t.value=""; return; }
+  if(t.id==="ptFileCash"){ ptLoadCash(t.files&&t.files[0]); t.value=""; return; }
   if(t.id==="ptProg"){ PT.prog=t.value; return; } if(t.id==="ptCi"){ PT.ci=t.value; return; } if(t.id==="ptN"){ PT.nights=Math.max(1,+t.value||1); return; }
   if(t.id==="ptCity"){ PT.city=t.value; PT.rows.forEach(function(r){ if(!r.city || r.why==="Default city" || /choose a city/.test(r.why||"")){ r.city=PT.city; r.why=PT.city?"Default city":r.why; } }); ptRefresh(); return; }
   if(t.classList&&t.classList.contains("pt-in")){ var r=PT.rows[+t.dataset.i]; if(!r) return; var f=t.dataset.f; r[f]=(f==="p"||f==="cash")?(+t.value||""):t.value; if(f==="city"){ r.why=""; ptRefresh(); } else { var sv=document.getElementById("ptSave"); if(sv) sv.disabled=!PT.rows.some(function(x){ return x.p>0&&x.city&&x.city!=="_skip"; }); } } });
@@ -4416,13 +4523,13 @@ if(typeof document!=="undefined"){
   if(t.id==="ptRead"){ ptOCR(); return; }
   if(t.id==="ptAdd"){ PT.rows.push({p:"", city:PT.city||"", n:"", cash:"", x:null, y:null, why:""}); ptRefresh(); return; }
   if(t.dataset.ptrm!=null){ PT.rows.splice(+t.dataset.ptrm,1); ptRefresh(); return; }
-  if(t.id==="ptClear"){ PT.img=null; PT.rows=[]; PT.words=[]; PT.status=""; ptRefresh(); return; }
+  if(t.id==="ptClear"){ PT.img=null; PT.rows=[]; PT.words=[]; PT.cash=null; PT.status=""; ptRefresh(); return; }
   if(t.id==="ptSave"){ var rows=PT.rows.filter(function(r){ return r.p>0&&r.city&&r.city!=="_skip"&&CITIES[r.city]; }).map(function(r){ return {p:+r.p, city:r.city, n:(r.n||"").trim(), cash:r.cash?+r.cash:""}; }); if(!rows.length) return;
     var m=null; if(PT.ci){ var d=new Date(PT.ci+"T12:00:00"); if(!isNaN(d)) m=d.getMonth(); }
     var a=ptGet(); a.push({prog:PT.prog, val:PROGS[PT.prog][1], when:ptWhen(), m:m, added:new Date().toISOString().slice(0,10), rows:rows});
     var ok=ptPut(a); var cities={}; rows.forEach(function(r){ cities[r.city]=1; });
     PT.status=ok?("Saved "+rows.length+" price"+(rows.length>1?"s":"")+" to "+Object.keys(cities).map(function(id){ return CITIES[id].name; }).join(", ")+"."):"Couldn’t save: this browser is blocking storage.";
-    if(ok){ PT.rows=[]; PT.img=null; PT.words=[]; } ptRefresh(); return; }
+    if(ok){ PT.rows=[]; PT.img=null; PT.words=[]; PT.cash=null; } ptRefresh(); return; }
   if(t.dataset.ptdel!=null){ var a2=ptGet(); a2.splice(+t.dataset.ptdel,1); ptPut(a2); if(route()==="points") ptRefresh(); else render(true); return; } });
 }
 
