@@ -583,6 +583,9 @@ body.is-map footer{display:none}
 .pt-prev img{display:block; width:100%; height:auto}
 .pt-badge{display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 5px; border-radius:99px; background:var(--accent); color:var(--accent-ink); font-size:.72rem; font-weight:800}
 .pt-mark{position:absolute; transform:translate(-50%,-150%); box-shadow:0 1px 4px rgba(0,0,0,.35); pointer-events:none}
+
+.ccf .chip.sm{padding:3px 10px; font-size:.78rem}
+.ccf .chip[aria-pressed="true"] .muted{color:inherit; opacity:.75}
 </style>
 </head>
 <body>
@@ -3168,8 +3171,10 @@ function viewTrips2(){
   var o=OPTS[S.mi];
   var h='<div class="vhead"><div class="eyebrow">Ready trips</div><h1 style="font-size:clamp(2rem,4vw,3rem)">'+ROUTES.length+' trips for '+o.long+'</h1><p class="lede">Each one updates for your month: weather, prices, visa country and the day-by-day plan. Open one to see it on the map.</p><div class="row" style="margin-top:6px">'+lenBtns()+'</div></div>';
   var ranked=ROUTES.slice().sort(function(a,b){ return fitScore(rv(b),S.mi).fit-fitScore(rv(a),S.mi).fit; });
+  var rcc=function(r){ var s={}; Object.keys(r.v).forEach(function(k){ r.v[k].forEach(function(x){ if(CITIES[x[0]]) s[CITIES[x[0]].cc]=1; }); }); return Object.keys(s); }, cnt={}; ranked.forEach(function(r){ rcc(r).forEach(function(k){ cnt[k]=(cnt[k]||0)+1; }); });
+  var sel=ccSel(), shown=sel.length?ranked.filter(function(r){ var cs=rcc(r); return sel.some(function(k){ return cs.indexOf(k)>-1; }); }):ranked;
   var sv=savedSection('Your saved trips');
-  return h+sv+(sv?'<div class="sech"><h2>Ready trips</h2></div>':'')+'<div class="tgrid">'+ranked.map(tripCard2).join('')+'</div>';
+  return h+sv+'<div class="sech"><h2>Ready trips'+(sel.length?' <span class="small muted">'+shown.length+' of '+ranked.length+'</span>':'')+'</h2></div><div class="card" style="margin-bottom:12px">'+ccFilterHTML(cnt,'Filter trips by country')+'<p class="tiny muted" style="margin-top:6px">Shows trips with at least one stop in the countries you pick.</p></div>'+(shown.length?'<div class="tgrid">'+shown.map(tripCard2).join('')+'</div>':'<div class="card small muted">No ready trip visits these countries yet. <a href="#build">Build your own</a>.</div>');
 }
 function mapData(st){ return encodeURIComponent(JSON.stringify(st)); }
 function tpTab(st,tab,r){
@@ -4105,15 +4110,36 @@ function viewBuild(){
   return h+pager("build");
 }
 
+/* ================= COUNTRY FILTER (shared by Cities and Trips) ================= */
+var CREG=[["central","Central",["DE","AT","CH","CZ","HU","PL","SK","SI"]],["west","West",["FR","NL","BE","LU","GB"]],["south","South",["IT","ES","PT","GR","HR"]],["nordic","Nordic",["DK","SE","NO","FI","IS"]]];
+function ccSel(){ return Array.isArray(S.ccf)?S.ccf:[]; }
+function ccFilterHTML(counts, label){ var sel=ccSel(), keys=Object.keys(counts).filter(function(k){ return CO[k]; }).sort(function(a,b){ return CO[a].n.localeCompare(CO[b].n); });
+  var regs=CREG.filter(function(r){ return r[2].some(function(k){ return counts[k]; }); });
+  var isReg=function(r){ var ks=r[2].filter(function(k){ return counts[k]; }); return sel.length===ks.length && ks.every(function(k){ return sel.indexOf(k)>-1; }); };
+  return '<div class="ccf" role="group" aria-label="'+label+'"><div class="chips" style="margin-bottom:6px"><button class="chip" type="button" data-ccall="1" aria-pressed="'+(!sel.length)+'">All countries</button>'+regs.map(function(r){ return '<button class="chip" type="button" data-ccreg="'+r[0]+'" aria-pressed="'+isReg(r)+'">'+r[1]+'</button>'; }).join('')+'</div>'+
+   '<div class="chips ccf-c">'+keys.map(function(k){ return '<button class="chip sm" type="button" data-ccf="'+k+'" aria-pressed="'+(sel.indexOf(k)>-1)+'">'+CO[k].n+' <span class="muted">'+counts[k]+'</span></button>'; }).join('')+'</div></div>'; }
+if(typeof document!=="undefined") document.addEventListener("click", function(e){ var t=e.target.closest&&e.target.closest("[data-ccf],[data-ccreg],[data-ccall]"); if(!t) return;
+  var sel=ccSel().slice();
+  if(t.dataset.ccall) sel=[];
+  else if(t.dataset.ccreg){ var r=CREG.filter(function(x){ return x[0]===t.dataset.ccreg; })[0], have={}; document.querySelectorAll("[data-ccf]").forEach(function(b){ have[b.dataset.ccf]=1; }); var ks=r[2].filter(function(k){ return have[k]; }); var same=sel.length===ks.length && ks.every(function(k){ return sel.indexOf(k)>-1; }); sel=same?[]:ks; }
+  else { var k=t.dataset.ccf, i=sel.indexOf(k); if(i>-1) sel.splice(i,1); else sel.push(k); }
+  S.ccf=sel; save(); render(true); });
+if(typeof document!=="undefined") document.addEventListener("input", function(e){ if(e.target.id!=="citySearch") return; S.cq=e.target.value; var pos=e.target.selectionStart; render(true); var n=document.getElementById("citySearch"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } });
+
 function viewCities(){
   var m=M(), o=OPTS[S.mi];
   var F=[["all","All"],["trip","In my trip"],["great","Great in "+MON[m]],["nature","Nature"],["alps","Alps"],["sea","Sea & sun"],["winter","Winter magic"],["value","Good value"]];
   var SO=[["best","Best this month"],["warm","Warmest"],["cheap","Cheapest"],["sunset","Latest sunset"],["az","A–Z"]];
   var inTrip=tripStops().map(function(s){return s[0];});
   var list=CITY_ORDER.map(function(id){return CITIES[id];}).filter(function(c){ var f=S.filt; if(f==="all") return true; if(f==="trip") return inTrip.indexOf(c.id)>-1; if(f==="great") return rating(c,m)===3; if(f==="value") return c.base<=150 || CO[c.cc].idx<=0.8; return c.tags.indexOf(f)>-1; });
+  var base=list.slice(), cnt={}; base.forEach(function(c){ cnt[c.cc]=(cnt[c.cc]||0)+1; }); var sel=ccSel(), q=foldTxt(S.cq||"").trim();
+  if(sel.length) list=list.filter(function(c){ return sel.indexOf(c.cc)>-1; });
+  if(q) list=list.filter(function(c){ return foldTxt(c.name+" "+CO[c.cc].n+" "+c.tags.join(" ")+" "+c.prof+" "+(c.exclusive||"")+" "+(c.hidden||[]).join(" ")).indexOf(q)>-1; });
   list.sort(function(a,b){ if(S.sort==="warm") return b.hi[m]-a.hi[m]; if(S.sort==="cheap") return nightly(a,m)-nightly(b,m); if(S.sort==="sunset") return (sun(b,m).set||0)-(sun(a,m).set||0); if(S.sort==="az") return a.name.localeCompare(b.name); return rating(b,m)-rating(a,m) || b.hi[m]-a.hi[m]; });
-  var h='<div class="vhead"><div class="eyebrow">Cities</div><h2>35 places in '+o.long+'</h2><p class="lede">Status, weather, sunset and hotel price are for your month. Each card has an offbeat list and one special experience. Open a city for its 12-month table and day ideas, or add it to your custom trip.</p></div>';
+  var h='<div class="vhead"><div class="eyebrow">Cities</div><h2>'+(list.length===CITY_ORDER.length?CITY_ORDER.length+' places':list.length+' of '+CITY_ORDER.length+' places')+' in '+o.long+'</h2><p class="lede">Status, weather, sunset and hotel price are for your month. Each card has an offbeat list and one special experience. Open a city for its 12-month table and day ideas, or add it to your custom trip.</p></div>';
+  h+='<div class="card" style="display:grid; gap:10px; margin-bottom:12px"><div class="field"><label for="citySearch">Search</label><input type="search" id="citySearch" placeholder="City, country or theme (e.g. lake, alps)" value="'+esc(S.cq||"")+'" autocomplete="off"></div>'+ccFilterHTML(cnt,'Filter by country')+'</div>';
   h+='<div class="between" style="margin-bottom:12px"><div class="chips" role="group" aria-label="Filter">'+F.map(function(f){return '<button class="chip" type="button" data-filt="'+f[0]+'" aria-pressed="'+(S.filt===f[0])+'">'+f[1]+'</button>';}).join('')+'</div><div class="field" style="min-width:180px"><label for="sortSel">Sort</label><select id="sortSel">'+SO.map(function(s){return '<option value="'+s[0]+'"'+(S.sort===s[0]?' selected':'')+'>'+s[1]+'</option>';}).join('')+'</select></div></div>';
+  if(!list.length) h+='<div class="card small muted">No places match. <button class="btn ghost sm" type="button" data-ccall="1">Show all countries</button></div>';
   h+='<div class="grid g3">'+list.map(function(c){ var r=rating(c,m), se=seasonFor(c,m), cp=ph(c.id,m); return '<article class="card" style="display:grid; gap:8px">'+(cp?'<a href="#city-'+c.id+'" class="tcard-media" style="border-radius:16px; overflow:hidden; aspect-ratio:16/9; display:block; background-image:url(\''+cp.u+'\')" aria-label="'+c.name+'"></a>':'')+'<div class="between"><div><h3><a href="#city-'+c.id+'">'+c.name+'</a></h3><div class="tiny muted">'+CO[c.cc].n+(CO[c.cc].sch?'':' · separate visa')+'</div></div>'+pill(rLabel(r),rCls(r))+'</div><div class="stats"><div class="stat"><div class="eyebrow">°C</div><b>'+c.hi[m]+' / '+c.lo[m]+'</b></div><div class="stat"><div class="eyebrow">Sunset</div><b>'+sunTxt(c,m)+'</b></div><div class="stat"><div class="eyebrow">€/night</div><b>'+Math.round(nightly(c,m))+'</b></div></div>'+(se.length?'<div class="small"><b>'+MON[m]+':</b> '+se.map(function(x){return x.t;}).join(' · ')+'</div>':'')+'<div class="xp"><div><em>Hidden</em><span>'+c.hidden.slice(0,3).join(' · ')+'</span></div><div><em>Must-do</em><span>'+c.must.slice(0,3).join(' · ')+'</span></div><div><em>Veg pick</em><span>'+(c.veg.t[0]||'')+'</span></div><div><em>Special</em><span>'+c.exclusive+'</span></div><div><em>Day trips</em><span>'+c.trips+'</span></div></div><div class="row"><a class="btn ghost sm" href="#city-'+c.id+'">Open</a><button class="btn sm" type="button" data-add="'+c.id+'">'+(S.custom.some(function(s){return s[0]===c.id;})?'In custom trip ✓':'+ Add to custom trip')+'</button></div></article>'; }).join('')+'</div>';
   return h+pager("cities");
 }
