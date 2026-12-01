@@ -4490,7 +4490,8 @@ function ptCombine(){ var P=PT.maps.points, C=PT.maps.cash, hasP=P.read&&P.kind=
   if(!hasP&&!hasC){ PT.rows=[]; PT.status=""; return; }
   var words=(hasP?P.words:[]).concat(hasC?C.words:[]);
   var votes=ptCityVotes(words), vk=Object.keys(votes).filter(function(id){ return !PT.ccs.length || PT.ccs.indexOf(CITIES[id].cc)>-1; }).sort(function(a,b){ return votes[b]-votes[a]; }), top=vk[0], single=top && votes[top]>=2 && (!vk[1] || votes[top]>=2*votes[vk[1]]), cand=single?[top]:vk.filter(function(id){ return votes[id]>=2; });
-  var gP=hasP?ptGeoName(P.pins.map(function(q){ return {x:q.x,y:q.ty}; }), P.w, P.h, cand):null, gC=hasC?ptGeoName(C.pins.map(function(q){ return {x:q.x,y:q.ty}; }), C.w, C.h, gP?[gP.id]:cand):null;
+  if(PT.city&&PT.city!=="_skip"&&!cand.length) cand=[PT.city]; var evidence=cand.length||PT.ccs.length;
+  var gP=(hasP&&evidence)?ptGeoName(P.pins.map(function(q){ return {x:q.x,y:q.ty}; }), P.w, P.h, cand):null, gC=(hasC&&(evidence||gP))?ptGeoName(C.pins.map(function(q){ return {x:q.x,y:q.ty}; }), C.w, C.h, gP?[gP.id]:cand):null;
   if(gP&&gC&&gC.id!==gP.id) gC=ptGeoName(C.pins.map(function(q){ return {x:q.x,y:q.ty}; }), C.w, C.h, [gP.id]);
   var city=(gP&&gP.id)||(gC&&gC.id)||(single?top:"")||PT.city||"", rows=[];
   var nameOf=function(g, idx){ if(!g) return ""; var pr=g.f.pairs.filter(function(x){ return x[0]===idx; })[0]; return pr?g.G[pr[1]].n:""; };
@@ -4513,7 +4514,7 @@ function ptCombine(){ var P=PT.maps.points, C=PT.maps.cash, hasP=P.read&&P.kind=
   rows.forEach(function(r){ if(r.n||!r.city||r.city==="_skip") return; var gz=GAZ[r.city]||[], src=r.px!=null?P:C, x=r.px!=null?r.px:r.cx, y=r.px!=null?r.py:r.cy, b=null;
     (src.words||[]).forEach(function(wd){ var w=foldTxt(wd.t).replace(/[^a-z]/g,""); if(w.length<5||gz.indexOf(w)<0) return; var d=Math.hypot(wd.x-x, wd.y-y); if(!b||d<b.d) b={d:d,t:wd.t}; });
     r.n="Hilton hotel"+(b?" near "+b.t.replace(/[^A-Za-zÀ-ÿ\-]/g,"").replace(/^(.)(.*)$/,function(m,a,c){ return a.toUpperCase()+c.toLowerCase(); }):"")+" (not identified)"; });
-  rows.forEach(function(r){ if(!r.why) r.why=r.n&&r.n.indexOf("not identified")<0?"Identified by map position":(r.city?"":"Choose the city"); });
+  rows.forEach(function(r){ if(!r.why) r.why=r.n&&r.n.indexOf("not identified")<0?"Identified by map position":(r.city?"":"City not recognised: pick it here, or set it once under Details"); });
   PT.rows=rows; if(city&&!PT.city) PT.city=city;
   var nPaired=rows.filter(function(r){ return r.p&&r.cash; }).length, nNamed=rows.filter(function(r){ return r.n&&r.n.indexOf("not identified")<0; }).length;
   PT.status=rows.length+" hotel"+(rows.length>1?"s":"")+(city&&city!=="_skip"?" in "+CITIES[city].name:"")+" · "+nNamed+" identified"+(hasP&&hasC?" · "+nPaired+" with both points and cash":"")+". Check, then Save."; }
@@ -4527,7 +4528,7 @@ if(typeof document!=="undefined"){
  document.addEventListener("change", function(e){ var t=e.target; if(!t) return;
   if(t.dataset&&t.dataset.ptfile){ ptAdd(t.dataset.ptfile, t.files&&t.files[0]); t.value=""; return; }
   if(t.id==="ptProg"){ PT.prog=t.value; return; } if(t.id==="ptCi"){ PT.ci=t.value; return; } if(t.id==="ptN"){ PT.nights=Math.max(1,+t.value||1); return; }
-  if(t.id==="ptCity"){ PT.city=t.value; PT.rows.forEach(function(r){ if(!r.city||r.city==="_skip"){ r.city=PT.city; } }); ptRefresh(); return; }
+  if(t.id==="ptCity"){ PT.city=t.value; ptCombine(); PT.rows.forEach(function(r){ if(!r.city||r.city==="_skip"){ r.city=PT.city; } }); ptRefresh(); return; }
   if(t.classList&&t.classList.contains("pt-in")){ var r=PT.rows[+t.dataset.i]; if(!r) return; var f=t.dataset.f; r[f]=(f==="p"||f==="cash")?(+t.value||""):t.value; if(f==="city"){ r.why=""; ptRefresh(); } else { var sv=document.getElementById("ptSave"); if(sv) sv.disabled=!ptCanSave(); } } });
  document.addEventListener("click", function(e){ var box=e.target.closest&&e.target.closest("[data-ptbox]"); if(box && !e.target.closest("button,label,input,a")){ PT.active=box.dataset.ptbox; ptRefresh(); return; }
   var t=e.target.closest&&e.target.closest("button,a"); if(!t) return;
