@@ -4353,7 +4353,7 @@ function ptRowsHTML(){
 function ptPrevHTML(){ if(!PT.img) return '';
   return '<div class="pt-prev"><img src="'+PT.img+'" alt="Your screenshot">'+PT.rows.map(function(r,i){ return r.x==null?'':'<span class="pt-badge pt-mark" style="left:'+(r.x/PT.w*100)+'%; top:'+(r.y/PT.h*100)+'%">'+(i+1)+'</span>'; }).join('')+'</div>'; }
 function ptCashHTML(){ var C=PT.cash;
-  return '<div class="small" style="border-top:1px dashed var(--line); padding-top:10px"><b>Optional: the cash version of the same map</b><p class="tiny muted" style="margin:2px 0 6px">On Hilton, switch the same search to cash (untick “Use points”) and screenshot it. Paste it here after the points map is read, and cash prices are matched to each hotel, so you see the value per point.</p>'+
+  return '<div class="small" style="border-top:1px dashed var(--line); padding-top:10px"><b>Optional: the cash version of the same map</b><p class="tiny muted" style="margin:2px 0 6px">On Hilton, switch the same search to cash (untick “Use points”) and screenshot it. Once the points map is read, your next paste or drop goes here automatically, or choose the file. Cash prices are then matched to each hotel, so you see the value per point.</p>'+(PT.img&&PT.rows.length&&!(C&&C.img)?'<div class="pill acc" style="margin-bottom:6px">Next paste: cash map</div>':'')+
    (C&&C.img?'<div class="pt-prev" style="max-width:340px"><img src="'+C.img+'" alt="Your cash screenshot"></div>':'<label class="btn ghost sm" for="ptFileCash" style="cursor:pointer">Choose cash image</label>')+'<input type="file" id="ptFileCash" accept="image/*" style="position:absolute; opacity:0; width:1px; height:1px"></div>'; }
 function ptSavedHTML(){ var a=ptGet(); if(!a.length) return '<p class="small muted">Nothing saved yet.</p>';
   return '<div style="display:grid; gap:6px">'+a.map(function(sn,i){ var by={}; sn.rows.forEach(function(r){ by[r.city]=(by[r.city]||0)+1; });
@@ -4500,7 +4500,7 @@ function ptLoad(file){ if(!file||!/^image\//.test(file.type)) { PT.status="That 
 if(typeof document!=="undefined"){
  document.addEventListener("paste", function(e){ if(route()!=="points") return; var it=[].slice.call((e.clipboardData||{}).items||[]).find(function(x){ return x.type&&x.type.indexOf("image/")===0; }); if(it){ e.preventDefault(); if(PT.img && PT.rows.length && !PT.busy && !(PT.cash&&PT.cash.img)) ptLoadCash(it.getAsFile()); else ptLoad(it.getAsFile()); } });
  document.addEventListener("dragover", function(e){ if(route()==="points" && e.target.closest&&e.target.closest("#ptDrop")) { e.preventDefault(); } });
- document.addEventListener("drop", function(e){ if(route()!=="points") return; var z=e.target.closest&&e.target.closest("#ptDrop"); if(!z) return; e.preventDefault(); var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) ptLoad(f); });
+ document.addEventListener("drop", function(e){ if(route()!=="points") return; var z=e.target.closest&&e.target.closest("#ptDrop"); if(!z) return; e.preventDefault(); var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(!f) return; var toCash=(e.target.closest&&e.target.closest("#ptCashBox")) || (PT.img && PT.rows.length && !PT.busy && !(PT.cash&&PT.cash.img)); if(toCash) ptLoadCash(f); else ptLoad(f); });
  document.addEventListener("change", function(e){ var t=e.target; if(!t) return;
   if(t.id==="ptFile"){ ptLoad(t.files&&t.files[0]); t.value=""; return; }
   if(t.id==="ptFileCash"){ ptLoadCash(t.files&&t.files[0]); t.value=""; return; }
