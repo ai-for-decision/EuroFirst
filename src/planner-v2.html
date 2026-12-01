@@ -3570,9 +3570,42 @@ function hotelRow(x, c){
   var q=encodeURIComponent(x.n+" "+c.name.replace(/\s*\(.*\)/,""));
   return '<div class="hrow"><span class="hb '+x.c+'">'+x.b+'</span><div class="hn"><a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener">'+x.n.replace(/</g,"&lt;")+'</a><small>'+TIER[x.t]+' · '+x.d.toFixed(1)+' km from the centre</small></div><div class="hp"><b>€'+lo+'–'+hi+'</b><br>'+pts+'</div></div>';
 }
+
+/* ================= HOTEL POINTS PRICES YOU CHECKED (Hilton Honors map screenshots, 1 Dec 2026) ================= */
+/* m = month index used for the cash estimate; t = brand tier (2 economy .. 4 upscale, 5 luxury). Names matched to pins by map position; unmatched pins are labelled by area. */
+var PTS={
+ amsterdam:{prog:"Hilton Honors", when:"mid-August, 1 night", m:7, list:[
+  {n:"Hampton by Hilton Amsterdam / Arena Boulevard", p:39000, t:2, w:"Bijlmer, by the Johan Cruijff Arena; about 20 min by metro to the centre"},
+  {n:"Hilton hotel in Amsterdam-Noord (name not shown)", p:50000, t:3, w:"North bank of the IJ; free ferries from Centraal"},
+  {n:"DoubleTree by Hilton Amsterdam – NDSM Wharf", p:60000, t:3, w:"NDSM wharf, Noord; free ferry to Centraal about 15 min"},
+  {n:"DoubleTree by Hilton Amsterdam Centraal Station", p:65000, t:3, w:"Next to Centraal Station: best for trains and day trips"},
+  {n:"Hampton by Hilton Amsterdam Centre East", p:65000, t:2, w:"Panamalaan, eastern docklands; tram to the centre"},
+  {n:"Tapestry: Hotel Satori Amsterdam", p:86000, t:3, w:"Vondelstraat, by Vondelpark and the museums"},
+  {n:"Hilton hotel near Plantage / Oosterpark (name not shown)", p:95000, t:3, w:"East of the centre"},
+  {n:"Hilton hotel near the Jordaan / Haarlemmerbuurt (name not shown; grey pin)", p:100000, t:4, w:"Canal ring, north-west of Dam"},
+  {n:"Waldorf Astoria Amsterdam", p:427000, t:5, w:"Herengracht canal palaces; luxury"}],
+  note:"One more pin near Dam was partly hidden (about 50,000 or 150,000); check it on Hilton’s site. Hilton Amsterdam (Apollolaan) showed no points price."},
+ brussels:{prog:"Hilton Honors", when:"15–16 September, 1 night", m:8, list:[
+  {n:"Hilton Garden Inn Brussels Airport", p:36000, t:3, w:"Diegem, by the airport; about 20 min by train to the centre"},
+  {n:"DoubleTree by Hilton Brussels City", p:42000, t:3, w:"Place Rogier, by Brussels-North station; walk or metro to the Grand-Place"},
+  {n:"Hilton Brussels Grand Place", p:54000, t:4, w:"By Brussels-Central station, 5 min walk to the Grand-Place"}],
+  note:"A pin stacked behind DoubleTree’s didn’t show a price. Hilton Garden Inn Brussels City Centre showed no points price."}
+};
+var PTV=0.0048, TIERF5=3.2;
+function pointsBlock(id){ var P=PTS[id], c=CITIES[id]; if(!P) return '';
+  var rows=P.list.slice().sort(function(a,b){return a.p-b.p;}).map(function(x){
+    var cash=Math.round(nightly(c,P.m,"balanced")*(x.t===5?TIERF5:TIERF[x.t])/5)*5, val=Math.round(x.p*PTV), cpp=cash/x.p*100, good=cpp>=PTV*100*1.05;
+    var q=encodeURIComponent(x.n.replace(/\s*\(.*\)/,"")+" "+c.name.replace(/\s*\(.*\)/,""));
+    return '<tr><td class="small"><b>'+(x.n.indexOf("name not shown")>-1?x.n:'<a href="https://www.google.com/maps/search/?api=1&amp;query='+q+'" target="_blank" rel="noopener">'+x.n+'</a>')+'</b><div class="tiny muted">'+x.w+'</div></td><td class="n">'+x.p.toLocaleString("en-US")+'</td><td class="n"><b>€'+val+'</b></td><td class="n muted">about €'+cash+'</td></tr>'; }).join('');
+  return '<div class="card"><div class="between"><h4 style="margin:0">'+P.prog+' points you checked · '+P.when+'</h4>'+cf("L")+'</div>'+
+   '<div class="tbl" style="margin-top:8px"><table class="t" style="min-width:0"><thead><tr><th>Hotel</th><th>Points</th><th>Use points if the cash rate is above</th><th>Cash, site estimate</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<p class="tiny muted" style="margin-top:6px">Points from your Hilton map screenshot (checked 1 Dec 2026); they change daily. The break-even uses about 0.48 euro-cents a point, a typical Hilton value (Guessing): if Hilton’s cash rate for the same night is higher, points are the better deal; if lower, pay cash and keep the points. The site estimate is a rough brand-tier guess for that month, so use Hilton’s real cash rate. '+(P.note||'')+'</p></div>'; }
 function hotelsBlock(id, title){
-  var c=CITIES[id], list=hotelsFor(id,8), h=HOTELS[id];
-  if(!h) return '';
+  var c=CITIES[id], list=hotelsFor(id,8), h=HOTELS[id], pb=pointsBlock(id);
+  if(!h) return pb;
+  if(pb) return '<div style="display:grid; gap:10px">'+pb+hotelsBlock2(id,title,c,list,h)+'</div>';
+  return hotelsBlock2(id,title,c,list,h); }
+function hotelsBlock2(id,title,c,list,h){
   var head='<div class="between" style="margin-bottom:6px"><h4 style="margin:0">'+(title||'Accor, Marriott and Hilton hotels near '+c.name)+'</h4><span class="tiny muted">'+(list.length?'within '+(h.r/1000)+' km':'')+'</span></div>';
   if(!list.length) return '<div class="card">'+head+'<p class="small muted">No Accor, Marriott or Hilton hotel within '+(h.r/1000)+' km on OpenStreetMap. Local guesthouses are the norm here.</p></div>';
   return '<div class="card">'+head+'<div class="hotels">'+list.map(function(x){ return hotelRow(x,c); }).join('')+'</div><p class="tiny muted" style="margin-top:8px">Hotels from OpenStreetMap. Prices are this site’s estimate for '+MONL[M()]+' by brand tier, and points are rough conversions'+cf("G")+'. Book on <a href="https://all.accor.com" target="_blank" rel="noopener">Accor</a>, <a href="https://www.marriott.com" target="_blank" rel="noopener">Marriott</a> or <a href="https://www.hilton.com" target="_blank" rel="noopener">Hilton</a>.</p></div>';
