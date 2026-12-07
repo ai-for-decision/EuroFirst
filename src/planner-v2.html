@@ -466,6 +466,7 @@ body.is-map footer{display:none}
 .pin{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--glass-2); -webkit-backdrop-filter:blur(10px) saturate(180%); backdrop-filter:blur(10px) saturate(180%); border:1.5px solid rgba(255,255,255,.95); box-shadow:0 8px 18px rgba(0,0,0,.28), inset 0 1px 0 #fff; font-weight:750; font-size:.9rem; color:var(--accent); transition:transform .35s var(--spring), background .3s}
 .pin.hot{transform:scale(1.28); background:var(--accent); color:var(--accent-ink)}
 .pin-label{position:absolute; left:50%; top:39px; transform:translateX(-50%); white-space:nowrap; font-size:.74rem; font-weight:650; padding:3px 9px; border-radius:999px; background:var(--glass-2); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--glass-b); color:var(--ink); box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.pin-label.up{top:auto; bottom:39px}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--glass-2); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); color:var(--ink); box-shadow:var(--sh)}
 .leaflet-popup-content-wrapper{border-radius:18px}
 .leaflet-tooltip{background:var(--glass-2); border:1px solid var(--glass-b); color:var(--ink); border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.15); font:inherit; font-size:.76rem}
@@ -2506,6 +2507,15 @@ place("versailles","Versailles","FR",48.805,2.120,"paris","trip");
 place("pisa","Pisa","IT",43.716,10.401,"florence","trip");
 place("sintra","Sintra","PT",38.800,-9.381,"lisbon","trip");
 place("toledo","Toledo","ES",39.862,-4.027,"madrid","trip");
+place("oldgoa","Old Goa churches","IN",15.501,73.912,"panjim","trip");
+place("divar","Divar Island (free ferry)","IN",15.525,73.900,"panjim","trip");
+place("chorao","Salim Ali Bird Sanctuary, Chorão","IN",15.515,73.858,"panjim","trip");
+place("aguada","Fort Aguada","IN",15.488,73.763,"panjim","trip");
+place("chapora","Chapora Fort","IN",15.606,73.736,"northgoa","trip");
+place("dudhsagar","Dudhsagar Falls","IN",15.313,74.314,"southgoa","trip");
+place("caboderama","Cabo de Rama fort","IN",15.088,73.920,"southgoa","trip");
+place("chandor","Chandor (Braganza House)","IN",15.264,74.048,"southgoa","trip");
+place("galgibaga","Galgibaga turtle beach","IN",14.960,74.049,"southgoa","trip");
 function P(id){ return CITIES[id]||PLACES[id]; }
 var CHF=1.07;
 /* Curated options, per person in euros unless per:"group". cf: C certain, L likely, G guessing. */
@@ -3688,7 +3698,7 @@ function lineStyle(mode){ mode=(mode||"").toLowerCase();
   if(mode.indexOf("ferry")>-1||mode.indexOf("catamaran")>-1) return {color:"#2f86d6", weight:3, dashArray:"7 7"};
   if(mode.indexOf("flight")>-1) return {color:"#8a8f98", weight:2.5, dashArray:"3 9", lineCap:"round"};
   if(mode.indexOf("cruise")>-1||mode.indexOf("boat")>-1) return {color:"#2f86d6", weight:3, dashArray:"7 7"};
-  if(mode.indexOf("drive")>-1||mode.indexOf("car")>-1) return {color:"#b86b2a", weight:4, dashArray:"10 5"};
+  if(/drive|car|taxi|road|tuk|jeep|transfer/.test(mode)) return {color:"#b86b2a", weight:4, dashArray:"10 5"};
   if(mode.indexOf("bus")>-1||mode.indexOf("shuttle")>-1) return {color:"#d9822b", weight:3.5, dashArray:"2 8", lineCap:"round"};
   return {color:"#0b9a8a", weight:4.5, opacity:.95};
 }
@@ -3723,10 +3733,12 @@ function mountMaps(){
       mk.bindPopup('<b>'+c.name+'</b><br>'+x[1]+' night'+(x[1]>1?'s':'')+' · from '+fmtD(stays[i].from)+'<br><a href="#city-'+c.id+'">City guide</a>'); el._mk[c.id]=mk; });
     var padTL=big && window.innerWidth>900 ? [560,90] : [40,40];
     map.fitBounds(L.latLngBounds(ll).pad(st.length>1?0.15:2), {paddingTopLeft:padTL, paddingBottomRight:[50,50], maxZoom:st.length>1?9:11});
+    var deClash=function(){ var pts=st.map(function(x){ return map.latLngToContainerPoint([P(x[0]).lat,P(x[0]).lon]); }); st.forEach(function(x,i){ var lab=el._mk[x[0]]&&el._mk[x[0]].getElement(); lab=lab&&lab.querySelector(".pin-label"); if(!lab) return; var up=false; for(var j=0;j<st.length;j++){ if(j!==i && Math.abs(pts[j].x-pts[i].x)<150 && Math.abs(pts[j].y-pts[i].y)<40 && pts[j].y>pts[i].y-1 && (pts[j].y>pts[i].y||j>i)) up=true; } lab.classList.toggle("up",up); }); };
+    deClash(); map.on("zoomend",deClash);
     if(big && typeof HOTELS!=="undefined"){ var hl=L.layerGroup(), COL={Accor:"#b07a2a",Marriott:"#a3253b",Hilton:"#1f4e8c"};
       st.forEach(function(x){ hotelsFor(x[0],12).forEach(function(ho){ L.marker([ho.lat,ho.lon],{icon:L.divIcon({className:"pin-wrap", html:'<div class="hotel-dot" style="background:'+COL[ho.c]+'"></div>', iconSize:[12,12], iconAnchor:[6,6]})}).bindTooltip(ho.n+' · '+ho.b+' · '+ho.d.toFixed(1)+' km',{direction:"top"}).addTo(hl); }); });
       var syncH=function(){ if(map.getZoom()>=11){ if(!map.hasLayer(hl)) hl.addTo(map); } else if(map.hasLayer(hl)) map.removeLayer(hl); }; map.on("zoomend", syncH); syncH(); }
-    if(big){ var lg=document.createElement("div"); lg.className="map-legend glass"; lg.innerHTML='<span><i></i>Train</span><span><i style="border-top-style:dotted; border-color:#d9822b"></i>Bus</span><span><i style="border-top-style:dotted; border-color:#6b72e0"></i>Night train</span><span><i style="border-top-style:dashed; border-color:#2f86d6"></i>Ferry</span><span><i style="border-top-style:dashed; border-color:#8a8f98"></i>Flight</span><span><i style="border-top-width:2px; border-top-style:dashed; border-color:#43535c"></i>Day trip</span><span style="margin-top:2px">Zoom in for Accor, Marriott and Hilton hotels</span>'; el.appendChild(lg); }
+    if(big){ var lg=document.createElement("div"); lg.className="map-legend glass"; lg.innerHTML='<span><i></i>Train</span><span><i style="border-top-style:dotted; border-color:#d9822b"></i>Bus</span><span><i style="border-top-style:dashed; border-color:#b86b2a"></i>Road / taxi</span><span><i style="border-top-style:dotted; border-color:#6b72e0"></i>Night train</span><span><i style="border-top-style:dashed; border-color:#2f86d6"></i>Ferry</span><span><i style="border-top-style:dashed; border-color:#8a8f98"></i>Flight</span><span><i style="border-top-width:2px; border-top-style:dashed; border-color:#43535c"></i>Day trip</span><span style="margin-top:2px">Zoom in for Accor, Marriott and Hilton hotels</span>'; el.appendChild(lg); }
     el._m=map; window.__tmap=el; setTimeout(function(){ map.invalidateSize(); },60);
   });
 }
