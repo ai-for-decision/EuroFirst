@@ -6,6 +6,20 @@ This wraps it in a full HTML document. Run:  python3 build.py  (or: python3 buil
 from pathlib import Path
 import sys
 
+# Offline cache for the v2 site: the page is network-first (falls back to the cached copy when offline or slow),
+# data.js (versioned by hash) and the CDN files are cache-first.
+SW = """const C="ef-__VER__";
+self.addEventListener("install",e=>self.skipWaiting());
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
+ const same=u.origin===location.origin, cdn=/(^|\\.)(cdnjs\\.cloudflare\\.com|fonts\\.googleapis\\.com|fonts\\.gstatic\\.com)$/.test(u.hostname);
+ if(!same&&!cdn)return;
+ if(r.mode==="navigate"){e.respondWith(caches.open(C).then(c=>{const net=fetch(r).then(x=>{if(x.ok)c.put("page",x.clone());return x;});
+   const slow=new Promise(res=>setTimeout(res,3000)).then(()=>c.match("page"));
+   return Promise.race([net.catch(()=>c.match("page")),slow.then(h=>h||net)]).then(x=>x||net);}));return;}
+ e.respondWith(caches.open(C).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok||x.type==="opaque")c.put(r,x.clone());return x;}))));});
+"""
+
 root = Path(__file__).parent
 src_path = root / (sys.argv[1] if len(sys.argv) > 1 else "src/planner.html")
 out_path = root / (sys.argv[2] if len(sys.argv) > 2 else "index.html")
@@ -29,6 +43,32 @@ doc = (
     "<meta name=\"description\" content=\"Interactive first-trip Europe planner: months, trips, day-by-day itineraries, veg food, transport, budget and visa.\">\n"
     + icon + "\n" + base + "\n" + head + "\n</head>\n<body>\n" + body + "\n</body>\n</html>\n"
 )
+# v2: move the big place and hotel data into data.js (loaded after first paint) and add an offline cache.
+if "--split" in sys.argv:
+    import re, hashlib, json
+    D = {}
+    pats = [
+        ("OFFB", r"(/\*OB-BEGIN\*/var OFFB = )(\{.*?\})(;/\*OB-END\*/)"),
+        ("HOTELS", r"(/\*HT-BEGIN\*/var HOTELS = )(.*?)(;/\*HT-END\*/)"),
+        ("HHOT", r"(var HHOT=/\*HH-BEGIN\*/)(.*?)(/\*HH-END\*/;)"),
+        ("STAYS", r"(/\*ST-BEGIN\*/var STAYS = )(\{.*?\})(;/\*ST-END\*/)"),
+        ("FAMT", r"(/\*FT-BEGIN\*/var FAMT = )(\{.*?\})(;/\*FT-END\*/)"),
+    ]
+    for name, pat in pats:
+        m = re.search(pat, doc, re.S)
+        if not m:
+            raise SystemExit("split: block not found: " + name)
+        D[name] = m.group(2)
+        doc = doc[:m.start()] + m.group(1) + "{}" + m.group(3) + doc[m.end():]
+    data = "window.__D={" + ",".join('"%s":%s' % (k, v) for k, v in D.items()) + "};if(window.__dReady)window.__dReady();\n"
+    h = hashlib.sha1(data.encode("utf-8")).hexdigest()[:10]
+    (out_path.parent / "data.js").write_text(data, encoding="utf-8")
+    sw = (out_path.parent / "sw.js")
+    sw.write_text(SW.replace("__VER__", h), encoding="utf-8")
+    tail = ('<script src="data.js?v=%s" async></script>\n'
+            '<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>\n' % h)
+    doc = doc.replace("\n</body>", "\n" + tail + "</body>", 1)
+    print("data.js", len(data), "bytes; page without data", len(doc))
 out_path.parent.mkdir(parents=True, exist_ok=True)
 out_path.write_text(doc, encoding="utf-8")
 print("wrote", out_path.relative_to(root), len(doc), "bytes")

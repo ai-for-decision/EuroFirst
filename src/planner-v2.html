@@ -5404,6 +5404,10 @@ function init(){
   window.addEventListener("hashchange", function(){ render(false); window.scrollTo(0,0); if(window.__goScroll){ var el=document.getElementById(window.__goScroll); window.__goScroll=null; if(el) el.scrollIntoView({block:"start"}); } });
   render(false);
 }
+/* Built pages load the big place/hotel data from data.js after the first screen paints (see build.py). */
+function __takeData(){ var D=typeof window!=="undefined"&&window.__D; if(!D||D.__used) return false; D.__used=1;
+  if(D.OFFB) OFFB=D.OFFB; if(D.HOTELS) HOTELS=D.HOTELS; if(D.HHOT) HHOT=D.HHOT; if(D.STAYS) STAYS=D.STAYS; if(D.FAMT) FAMT=D.FAMT; return true; }
+if(HAS_DOM){ __takeData(); window.__dReady=function(){ if(__takeData() && /^(city-|trip|mytrip|points|build|transport|plan|hotels)/.test(route())) render(true); }; }
 if(HAS_DOM) init();
 if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX,passPlan:passPlan,passBlock:passBlock,bookLinks:bookLinks,viewFlights:viewFlights,flStrategies:flStrategies,viewHome2:viewHome2,viewTrips2:viewTrips2,viewTrip2:viewTrip2,viewMy:viewMy,viewTools:viewTools,tpTab:tpTab,miniRoute:miniRoute,cityHero:cityHero,PHOTOS:PHOTOS,tripIdeas:tripIdeas,applyIdea:applyIdea,hotelsBlock:hotelsBlock,saveTrip:saveTrip,savedAll:savedAll,backupCustom:backupCustom,savedSection:savedSection};
 })();
