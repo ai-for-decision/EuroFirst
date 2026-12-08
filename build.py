@@ -14,9 +14,11 @@ self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
  const same=u.origin===location.origin, cdn=/(^|\\.)(cdnjs\\.cloudflare\\.com|fonts\\.googleapis\\.com|fonts\\.gstatic\\.com)$/.test(u.hostname);
  if(!same&&!cdn)return;
- if(r.mode==="navigate"){e.respondWith(caches.open(C).then(c=>{const net=fetch(r).then(x=>{if(x.ok)c.put("page",x.clone());return x;});
-   const slow=new Promise(res=>setTimeout(res,3000)).then(()=>c.match("page"));
-   return Promise.race([net.catch(()=>c.match("page")),slow.then(h=>h||net)]).then(x=>x||net);}));return;}
+ if(r.mode==="navigate"){const net=fetch(r),cP=caches.open(C);
+   e.respondWith(cP.then(c=>c.match("page")).then(h=>h||net.then(x=>x.clone())).catch(()=>net));
+   e.waitUntil(Promise.all([cP,net]).then(async([c,x])=>{if(!x.ok)return;const h=await c.match("page");
+     const changed=h&&(h.headers.get("etag")||"")!==(x.headers.get("etag")||"");await c.put("page",x.clone());
+     if(changed)(await self.clients.matchAll({type:"window",includeUncontrolled:true})).forEach(k=>k.postMessage("ef-updated"));}).catch(()=>{}));return;}
  e.respondWith(caches.open(C).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok||x.type==="opaque")c.put(r,x.clone());return x;}))));});
 """
 
@@ -66,7 +68,7 @@ if "--split" in sys.argv:
     sw = (out_path.parent / "sw.js")
     sw.write_text(SW.replace("__VER__", h), encoding="utf-8")
     tail = ('<script src="data.js?v=%s" async></script>\n'
-            '<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>\n' % h)
+            '<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data!=="ef-updated"||document.getElementById("efUpd"))return;var d=document.createElement("button");d.id="efUpd";d.type="button";d.textContent="A newer version is ready · Refresh";d.style.cssText="position:fixed;left:50%%;bottom:84px;transform:translateX(-50%%);z-index:9999;padding:10px 16px;border-radius:999px;border:0;background:#1c6a5b;color:#fff;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer";d.onclick=function(){location.reload();};document.body.appendChild(d);});</script>\n' % h)
     doc = doc.replace("\n</body>", "\n" + tail + "</body>", 1)
     print("data.js", len(data), "bytes; page without data", len(doc))
 out_path.parent.mkdir(parents=True, exist_ok=True)

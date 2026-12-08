@@ -3565,7 +3565,7 @@ function viewFlights(){
 var SEAS=[["winter","Winter","Dec–Feb",[11,0,1],["#c9dbe8","#7d97b5"]],["spring","Spring","Mar–May",[2,3,4],["#cfe6c4","#7fb59b"]],["summer","Summer","Jun–Aug",[5,6,7],["#f6dfa6","#e59a62"]],["autumn","Autumn","Sep–Nov",[8,9,10],["#f1cfa6","#b56b4a"]]];
 function seasonOf(m){ for(var i=0;i<SEAS.length;i++) if(SEAS[i][3].indexOf(m)>-1) return SEAS[i]; return SEAS[0]; }
 function ph(id,m,strict){ var p=PHOTOS[id]; if(!p) return null; var k=seasonOf(m)[0]; return p[k]||(strict?null:(p.summer||p.autumn||p.spring||p.winter||null)); }
-function phU(p,w){ if(!p) return ''; var u=p.u; if(!w) w=(HAS_DOM&&(window.innerWidth||1200)*(window.devicePixelRatio||1)<=1400)?1280:1920; return /\/1920px-/.test(u)?u.replace('/1920px-','/'+w+'px-'):u; }
+function phU(p,w){ if(!p) return ''; var u=p.u; if(!w){ var vw=HAS_DOM?(window.innerWidth||1200):1200, px=vw*(HAS_DOM?(window.devicePixelRatio||1):1); w=vw<=600||px<=1000?960:px<=1500?1280:1920; } return /\/1920px-/.test(u)?u.replace('/1920px-','/'+w+'px-'):u; }
 function phCredit(p){ return p?'Photo: '+(p.a||'Wikimedia Commons')+' · '+p.l+' · <a href="'+p.p+'" target="_blank" rel="noopener">Wikimedia Commons</a>':''; }
 function photoFor(stops,m,strictOnly){ for(var i=0;i<stops.length;i++){ var p=ph(stops[i][0],m,true); if(p) return p; } if(strictOnly) return null; for(i=0;i<stops.length;i++){ p=ph(stops[i][0],m); if(p) return p; } return null; }
 var ICONS={shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -5444,13 +5444,13 @@ function init(){
 function __takeData(){ var D=typeof window!=="undefined"&&window.__D; if(!D||D.__used) return false; D.__used=1;
   if(D.OFFB) OFFB=D.OFFB; if(D.HOTELS) HOTELS=D.HOTELS; if(D.HHOT) HHOT=D.HHOT; if(D.STAYS) STAYS=D.STAYS; if(D.FAMT) FAMT=D.FAMT; return true; }
 if(HAS_DOM) document.addEventListener("click",function(e){ var j=e.target.closest&&e.target.closest("[data-jump]"); if(!j) return; var el=document.getElementById(j.dataset.jump); if(el){ e.preventDefault(); el.scrollIntoView({behavior:"smooth",block:"start"}); } });
-if(HAS_DOM){ __takeData(); window.__dReady=function(){ if(__takeData() && /^(city-|trip|mytrip|points|build|transport|plan|hotels)/.test(route())) render(true); }; }
+if(HAS_DOM){ __takeData(); window.__dReady=function(){ if(__takeData() && /^(city-|points|hotels)/.test(route())) render(true); }; }
 if(HAS_DOM) init();
 if(typeof module!=="undefined") module.exports={ROUTES:ROUTES,CITIES:CITIES,cost:cost,fitScore:fitScore,buildDays:buildDays,visaFor:visaFor,sun:sun,S:S,OPTS:OPTS,getLeg:getLeg,inr:inr,visaFix:visaFix,fixTxt:fixTxt,MK:MK,EVENTS:EVENTS,stayDates:stayDates,mkStay:mkStay,warnings:warnings,startDate:startDate,dayHTML:dayHTML,allocate:allocate,nightlyAt:nightlyAt,rv:rv,WX:WX,wxBody:wxBody,wxWidget:wxWidget,wxCompare:wxCompare,viewWeather:viewWeather,wxCond:wxCond,goOptions:goOptions,goPlanner:goPlanner,commuteCalc:commuteCalc,PLACES:PLACES,LEGX:LEGX,passPlan:passPlan,passBlock:passBlock,bookLinks:bookLinks,viewFlights:viewFlights,flStrategies:flStrategies,viewHome2:viewHome2,viewTrips2:viewTrips2,viewTrip2:viewTrip2,viewMy:viewMy,viewTools:viewTools,tpTab:tpTab,miniRoute:miniRoute,cityHero:cityHero,PHOTOS:PHOTOS,tripIdeas:tripIdeas,applyIdea:applyIdea,hotelsBlock:hotelsBlock,saveTrip:saveTrip,savedAll:savedAll,backupCustom:backupCustom,savedSection:savedSection};
 })();
 </script>
 
 <script src="data.js?v=5dbbb44441" async></script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data!=="ef-updated"||document.getElementById("efUpd"))return;var d=document.createElement("button");d.id="efUpd";d.type="button";d.textContent="A newer version is ready · Refresh";d.style.cssText="position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:999px;border:0;background:#1c6a5b;color:#fff;font:600 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer";d.onclick=function(){location.reload();};document.body.appendChild(d);});</script>
 </body>
 </html>
