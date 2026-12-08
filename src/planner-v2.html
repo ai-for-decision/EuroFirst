@@ -469,7 +469,7 @@ body.is-map footer{display:none}
 .jumpbar::-webkit-scrollbar{display:none}
 .jumpbar .glass-chip{white-space:nowrap; flex:none; text-decoration:none; color:var(--ink)}
 .jumpbar>span{white-space:nowrap; flex:none}
-#view h2{scroll-margin-top:130px}
+#view h2,#view h3[data-jhead]{scroll-margin-top:130px}
 .pin-label{position:absolute; left:50%; top:39px; transform:translateX(-50%); white-space:nowrap; font-size:.74rem; font-weight:650; padding:3px 9px; border-radius:999px; background:var(--glass-2); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--glass-b); color:var(--ink); box-shadow:0 3px 10px rgba(0,0,0,.14)}
 .pin-label.up{top:auto; bottom:39px}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--glass-2); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); color:var(--ink); box-shadow:var(--sh)}
@@ -3735,7 +3735,7 @@ function viewShop(){
   var cats=[]; shFor(cur,g).forEach(function(x){ if(cats.indexOf(x.c)<0) cats.push(x.c); });
   h+='<div class="grid g2">'+cats.map(function(c){ var I=shFor(cur,g).filter(function(x){ return x.c===c; });
     var sub=0,left=0; I.forEach(function(x){ var v=shVal(x,g); sub+=v; if(!st[cur.id+"|"+shKey(x)]) left+=v; });
-    return '<div class="card cv" style="contain-intrinsic-size:auto 360px"><div class="between"><h3 style="margin:0">'+esc(c)+'</h3><span class="tiny muted">'+inr(left)+' left of '+inr(sub)+'</span></div><div style="display:grid; gap:8px; margin-top:8px">'+I.map(function(x){ var k=cur.id+"|"+shKey(x), on=!!st[k], c2=x.cost||[0,0];
+    return '<div class="card cv" style="contain-intrinsic-size:auto 360px"><div class="between"><h3 style="margin:0" data-jhead="1">'+esc(c)+'</h3><span class="tiny muted">'+inr(left)+' left of '+inr(sub)+'</span></div><div style="display:grid; gap:8px; margin-top:8px">'+I.map(function(x){ var k=cur.id+"|"+shKey(x), on=!!st[k], c2=x.cost||[0,0];
       return '<label class="small" style="display:grid; grid-template-columns:22px 1fr auto; gap:8px; align-items:start; cursor:pointer'+(on?'; opacity:.6':'')+'"><input type="checkbox" data-shk="'+esc(k)+'"'+(on?' checked':'')+' style="margin-top:3px"><span><b>'+esc(x.n)+'</b>'+(x.q>1?' × '+x.q:'')+(g==="b"&&x.per&&(!x.who||x.who==="all")?' <span class="tiny muted">(each of you)</span>':'')+(x.who&&x.who!=="all"?' <span class="tiny muted">('+(x.who==="f"?"woman":"man")+')</span>':'')+(x.must?' '+pill('Essential','good'):'')+(x.w?'<div class="tiny muted">'+esc(x.w)+'</div>':'')+(x.buy?'<div class="tiny">Buy: '+esc(x.buy)+'</div>':'')+'</span><span class="mono tiny" style="white-space:nowrap">'+(c2[0]?inr(c2[0])+(c2[1]&&c2[1]!==c2[0]?'–'+inr(c2[1]):''):'—')+(x.q>1?' each':'')+'</span></label>'; }).join('')+'</div></div>'; }).join('')+'</div>';
   var R=(SHOP.rentals||{})[cur.region];
   if(R&&R.length) h+='<div class="sec"><div class="sech"><h2>Getting around: rentals and costs</h2><span class="small muted">'+esc(cur.regionName||cur.region)+'</span></div><div class="grid g2">'+R.map(function(x){ return '<div class="card"><div class="between"><h3 style="margin:0">'+esc(x.t)+'</h3>'+(x.cost?'<span class="small mono">'+esc(x.cost)+'</span>':'')+'</div><p class="small" style="margin:6px 0 0">'+esc(x.d)+(x.k?cf(x.k):'')+'</p>'+(x.s?'<div class="tiny muted" style="margin-top:4px">'+src((function(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return 'source'; } })(x.s),x.s)+'</div>':'')+'</div>'; }).join('')+'</div></div>';
@@ -5387,7 +5387,7 @@ function pager(id){
 
 /* ================= APP ================= */
 function route(){ var h=(location.hash||"#home").slice(1); return h||"home"; }
-function jumpBar(v){ if(v.querySelector(".tp")) return; var hs=[].slice.call(v.querySelectorAll("h2")).filter(function(h){ return h.textContent.trim().length>1; }); if(hs.length<4) return;
+function jumpBar(v){ if(v.querySelector(".tp")) return; var hs=[].slice.call(v.querySelectorAll("h2,h3[data-jhead]")).filter(function(h){ var t=h.textContent.trim(); return t.length>1 && !/^[₹€\d]/.test(t) && !h.classList.contains("nojump"); }); if(hs.length<4) return;
   var seen={}, items=[]; hs.forEach(function(h,i){ var t=h.textContent.replace(/\s+/g," ").trim(); t=t.length>28?t.slice(0,26)+"…":t; if(seen[t]) return; seen[t]=1; if(!h.id) h.id="j"+i; items.push('<a class="glass-chip" href="#'+route()+'" data-jump="'+h.id+'">'+esc(t)+'</a>'); });
   var nav=document.createElement("nav"); nav.className="jumpbar"; nav.setAttribute("aria-label","Sections on this page"); nav.innerHTML='<span class="tiny muted">Jump to</span>'+items.join('');
   var after=v.querySelector(".vhead,.city-hero,.hero")||v.firstElementChild; if(after&&after.parentNode===v) v.insertBefore(nav,after.nextSibling); else v.insertBefore(nav,v.firstChild); }
