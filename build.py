@@ -10,11 +10,11 @@ import sys
 # data.js (versioned by hash) and the CDN files are cache-first.
 SW = """const C="ef-__VER__";
 self.addEventListener("install",e=>self.skipWaiting());
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="ef-page").map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
  const same=u.origin===location.origin, cdn=/(^|\\.)(cdnjs\\.cloudflare\\.com|fonts\\.googleapis\\.com|fonts\\.gstatic\\.com)$/.test(u.hostname);
  if(!same&&!cdn)return;
- if(r.mode==="navigate"){const net=fetch(r),cP=caches.open(C);
+ if(r.mode==="navigate"){const net=fetch(r),cP=caches.open("ef-page");
    e.respondWith(cP.then(c=>c.match("page")).then(h=>h||net.then(x=>x.clone())).catch(()=>net));
    e.waitUntil(Promise.all([cP,net]).then(async([c,x])=>{if(!x.ok)return;const h=await c.match("page");
      const changed=h&&(h.headers.get("etag")||"")!==(x.headers.get("etag")||"");await c.put("page",x.clone());
